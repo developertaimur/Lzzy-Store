@@ -4,7 +4,7 @@ import { browserStorage } from "./storage";
 
 /**
  * Cart lines hold only the product id and quantity. Price and stock are always read fresh
- * from src/lib/api.ts, never trusted from storage. (Full cart logic arrives in Phase 5.)
+ * from src/lib/api.ts, never trusted from storage.
  * WooCommerce equivalent: the session cart / Store API `GET /cart`.
  */
 export type CartItem = { productId: number; quantity: number };
@@ -14,6 +14,8 @@ type CartState = {
   add: (productId: number, quantity?: number) => void;
   setQuantity: (productId: number, quantity: number) => void;
   remove: (productId: number) => void;
+  /** Put a removed line back where it was ("Undo"). */
+  restore: (item: CartItem, index: number) => void;
   clear: () => void;
 };
 
@@ -40,6 +42,13 @@ export const useCartStore = create<CartState>()(
               : state.items.map((item) => (item.productId === productId ? { ...item, quantity } : item)),
         })),
       remove: (productId) => set((state) => ({ items: state.items.filter((item) => item.productId !== productId) })),
+      restore: (item, index) =>
+        set((state) => {
+          if (state.items.some((i) => i.productId === item.productId)) return state;
+          const items = [...state.items];
+          items.splice(Math.min(index, items.length), 0, item);
+          return { items };
+        }),
       clear: () => set({ items: [] }),
     }),
     {

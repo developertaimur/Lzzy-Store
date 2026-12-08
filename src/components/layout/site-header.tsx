@@ -22,12 +22,15 @@ export function isActivePath(pathname: string, href: string): boolean {
 function CartButton() {
   const hydrated = useHydrated();
   const count = useCartStore(selectCartCount);
+  const open = useUiStore((s) => s.open);
   const shown = hydrated ? count : 0;
   return (
-    <Link
-      href="/cart"
+    <button
+      type="button"
+      onClick={() => open("cart")}
       className="icon-btn"
       data-cart-icon
+      aria-haspopup="dialog"
       aria-label={shown === 1 ? "Cart, 1 item" : `Cart, ${shown} items`}
     >
       <ShoppingBag className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
@@ -39,7 +42,7 @@ function CartButton() {
           {shown > 99 ? "99+" : shown}
         </span>
       )}
-    </Link>
+    </button>
   );
 }
 

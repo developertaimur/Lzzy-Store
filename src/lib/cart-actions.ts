@@ -1,7 +1,10 @@
 import type { WooProduct } from "@/types/woo";
 import { useCartStore } from "@/store/cart-store";
 import { toast } from "@/store/toast-store";
+import { useUiStore } from "@/store/ui-store";
 import { maxPurchasable } from "./stock";
+
+const openCart = () => useUiStore.getState().open("cart");
 
 export type CartProduct = Pick<WooProduct, "id" | "name" | "stock_quantity" | "stock_status" | "low_stock_amount">;
 
@@ -23,7 +26,7 @@ export function addToCart(product: CartProduct, quantity = 1, source?: HTMLEleme
   if (addable === 0) {
     toast(max === 0 ? `${product.name} is out of stock.` : `You already have all ${max} available in your cart.`, {
       tone: "error",
-      action: max === 0 ? undefined : { label: "View cart", href: "/cart" },
+      action: max === 0 ? undefined : { label: "View cart", onClick: openCart },
     });
     return 0;
   }
@@ -33,7 +36,7 @@ export function addToCart(product: CartProduct, quantity = 1, source?: HTMLEleme
     addable < quantity
       ? `Only ${addable} more could be added. That is all the stock we have.`
       : `${product.name} added to your cart.`,
-    { tone: "success", action: { label: "View cart", href: "/cart" } },
+    { tone: "success", action: { label: "View cart", onClick: openCart } },
   );
   window.dispatchEvent(
     new CustomEvent<CartAddDetail>(CART_ADD_EVENT, { detail: { productId: product.id, quantity: addable, source } }),

@@ -72,7 +72,16 @@ npm run dev        # http://localhost:3000
   it for full screen (← → keys, Escape). The quantity stepper stops at the stock (try `/product/logitech-mx-master-3s`,
   2 left). “Order on WhatsApp” opens a pre-filled message. Reviews tab: rating breakdown and a review form that saves
   in this browser only. “Recently viewed” appears after you open a second product.
-- Stock simulator, animations, cart and checkout are added in later phases and documented here.
+- **Cart:** the bag icon opens the mini-cart drawer (also “View cart” in the toast after adding). Remove an item and
+  press **Undo** in the toast. Delivery is Rs 250 below Rs 10,000 and free above; the progress bar shows how much is
+  left. `/cart` is the full cart page.
+- **Checkout (`/checkout`):** Cash on Delivery only. Try submitting empty, a phone like `12345`, then a valid
+  `03001234567` or `+92 300 1234567`; type “lah” in City and press Enter. Place order goes to `/order-success`.
+- **Stock simulator (`?debugStock=1`):** open any page with `?debugStock=1` (e.g. `/cart?debugStock=1`) to show a
+  small panel bottom-left. Add a product to the cart, press “Leave 1” or “Sell out”: the cart shows what changed with
+  an **Update my cart** button, and checkout blocks Place order until you accept. “Reset all stock” undoes it;
+  `?debugStock=0` or × hides the panel.
+- Animations are added in Phase 6 and documented here.
 
 ## Frontend-only boundary
 

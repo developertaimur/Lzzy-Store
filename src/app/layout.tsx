@@ -8,6 +8,8 @@ import { SearchOverlay } from "@/components/layout/search-overlay";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeScript } from "@/components/layout/theme-script";
+import { CartDrawer } from "@/components/cart/cart-drawer";
+import { StockSimulatorPanel } from "@/components/cart/stock-simulator-panel";
 import { NotifyMeDialog } from "@/components/product/notify-me-dialog";
 import { Toaster } from "@/components/ui/toaster";
 import { StoreHydration } from "@/store/store-hydration";
@@ -72,8 +74,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <MobileMenu />
         <SearchOverlay />
+        <CartDrawer />
         <NotifyMeDialog />
         <Toaster />
+        <StockSimulatorPanel />
         <StoreHydration />
       </body>
     </html>

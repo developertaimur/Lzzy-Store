@@ -26,9 +26,9 @@ variable block into `style.css` and reuse the Tailwind classes by compiling Tail
 | `/brands` | ✅ (3) | Page with the `[product_brand_list]` shortcode or a custom loop over `product_brand` terms | Brands are part of WooCommerce core since 9.6. |
 | `/brand/[slug]` | ✅ (3) | `taxonomy-product_brand.php` / `taxonomy-product_brand.html` | Default brand base is `/brand/`, which matches. |
 | `/deals` | ✅ (3) | Page with the **On Sale Products** block (or `[sale_products orderby="…"]`) + a “Deal of the week” template part | Sorting by discount % needs a small `pre_get_posts` / meta query or a computed meta field. The deal banner shows the on-sale product that has a sale **end date** (General tab → Schedule); the countdown reads `date_on_sale_to`. |
-| `/cart` + mini-cart drawer | 🚧 (5) | Cart page: **Cart block** or `[woocommerce_cart]`; drawer: **Mini-Cart block** or a custom drawer fed by cart fragments | |
-| `/checkout` | 🚧 (5) | Checkout page: classic `[woocommerce_checkout]` recommended (see §6) | |
-| `/order-success` | 🚧 (5) | Checkout endpoint `order-received` → `woocommerce/checkout/thankyou.php` | URL becomes `/checkout/order-received/{id}/?key=…`. |
+| `/cart` + mini-cart drawer | ✅ (5) | Cart page: **Cart block** or `[woocommerce_cart]`; drawer: **Mini-Cart block** or a custom drawer fed by cart fragments | |
+| `/checkout` | ✅ (5) | Checkout page: classic `[woocommerce_checkout]` recommended (see §6) | |
+| `/order-success` | ✅ (5) | Checkout endpoint `order-received` → `woocommerce/checkout/thankyou.php` | URL becomes `/checkout/order-received/{id}/?key=…`. |
 | `/contact` | 🚧 (7) | Page + forms plugin | |
 | `/wishlist` | 🚧 (7) | Wishlist plugin page | |
 | `/about`, `/faq`, `/shipping-returns` | 🚧 (7) | Normal pages (FAQ accordion: core **Details** block) | |
@@ -174,7 +174,7 @@ exist, and a calm placeholder (category icon + name) otherwise. `npm run dev`/`b
 
 ## 5. Stock setup
 
-🚧 Detailed in Phase 5. Summary:
+✅ Built in Phase 5.
 
 1. WooCommerce → Settings → Products → Inventory: **Enable stock management**, **Low stock threshold = 5**,
    **Out of stock threshold = 0**, choose whether to hide out-of-stock items (the demo shows them with a badge and
@@ -184,6 +184,16 @@ exist, and a calm placeholder (category icon + name) otherwise. `npm run dev`/`b
 4. The demo's cart/checkout re-checks (`getStock()`) map to WooCommerce's own validation: Woo re-validates stock when
    the cart loads and again when the order is placed, and shows notices. Headless route: the Store API returns errors
    on `POST /cart/add-item` and `POST /checkout` when stock is short.
+
+How the demo behaves (copy this UX into the theme):
+
+| Moment | Demo | WooCommerce |
+|---|---|---|
+| Add to cart | Never more than stock (counting what is already in the cart); toast explains the limit. | Core: “You cannot add that amount… we have N in stock”. |
+| Mini-cart opens, then every 60 s | `useStockCheck` re-reads stock; an alert lists each change with **Update my cart**. | Cart fragments refresh on page load; for the 60 s check add a small `setInterval` calling `?wc-ajax=get_refreshed_fragments`. |
+| Cart page | Same alert; Checkout is disabled until accepted. | Core cart shows an error notice and blocks “Proceed to checkout”. |
+| Checkout load + Place order | Re-check; Place order is **blocked** and focus moves to the alert listing *you had 2, only 1 left* / *sold out*. One click accepts. | Core blocks the order with a notice; the one-click “accept” is ~30 lines of JS posting the new quantities to `update_cart`. |
+| Demo only: `?debugStock=1` | Floating **Stock simulator** panel to lower stock live (stored in `localStorage`, `lzzy-stock-sim`). | Not ported: edit stock in the product's Inventory tab. |
 
 ## 6. Cash on Delivery setup
 
@@ -201,6 +211,13 @@ exist, and a calm placeholder (category icon + name) otherwise. `npm run dev`/`b
    `woocommerce_checkout_fields` filter (or a checkout field editor plugin). The block checkout makes turning city into
    a select harder.
 6. Phone validation: `03XXXXXXXXX` or `+923XXXXXXXXX` via `woocommerce_after_checkout_validation`.
+7. Demo checkout (✅ Phase 5) for reference: fields full name, mobile, optional email, searchable city (36 cities +
+   “Other” with a free-text city), address, optional landmark, optional notes; rules in
+   `src/components/checkout/checkout-schema.ts`. Order summary sticky on desktop, collapsible on mobile. “Send this
+   order on WhatsApp” pre-fills the cart and the details typed so far (`cartWhatsAppLink`). Order numbers look like
+   `LZ-123456`; WooCommerce uses its own order ids (a “Sequential Order Numbers” plugin can add a prefix).
+8. Order-received page: thank-you message with the first name, “keep Rs X ready”, the three next steps
+   (confirmation call → dispatch → delivery) and a “Confirm on WhatsApp” button → `checkout/thankyou.php`.
 
 ## 7. Hostinger tips
 
@@ -248,3 +265,4 @@ client's plan) and WordPress on a subdomain such as `admin.lzzy.tech`.
 | 2026-12-09 | 2 · Data | WooCommerce types (`src/types/woo.ts`), 30-product demo catalogue across 9 categories and 19 brands with specs, story panels, highlights and 87 reviews (`src/data/`), global attributes `pa_connectivity` / `pa_colour`, rolling deal-of-the-week deadline. `src/lib/api.ts` as the single data layer (filtering, sorting, facets with counts, stock re-check, COD order creation). Price helpers (`Rs 24,900`), stock helpers (in / low ≤5 / out), `?debugStock=1` stock-override storage. Product image component with placeholders and an image manifest so missing photos never 404. `scripts/image-prompts.md`. Search overlay instant results. |
 | 2026-12-09 | 3 · Catalogue | Product card (hover image swap on mouse devices, slide-up add bar, wishlist heart, sale / low-stock / sold-out badges, Notify me). Shop with URL-held filters (category, brand, dual price slider + number fields, in stock, on sale, connectivity, colour), sort (featured, newest, price, rating, discount), search box, active chips with Clear all, live result count, Load more with focus management, bottom-sheet filters on mobile. `/categories`, `/category/[slug]` and `/brand/[slug]` with charcoal heroes, `/brands`, `/deals` with the Deal of the week countdown. Wishlist, notify, recently viewed and toast stores; accessible `Sheet` dialog; aria-live toasts; breadcrumbs with BreadcrumbList JSON-LD. |
 | 2026-12-09 | 4 · Product page | Statically generated product pages: swipeable gallery with thumbnails, hover zoom and a keyboard/swipe lightbox; buy box with live stock re-check (and `?debugStock` overrides), quantity stepper capped at stock, Add to cart, Buy now, Order on WhatsApp, Notify me; delivery / COD / warranty / replacement info; “At a glance” highlights; story section (sticky on desktop); ARIA tabs for Description, Specifications and Reviews (rating breakdown, local-only review form); related products; recently viewed; Product and BreadcrumbList JSON-LD; per-product metadata. |
+| 2026-12-09 | 5 · Cart and checkout | Mini-cart drawer (header bag icon, “View cart” toast) and `/cart` page: free-delivery progress, stepper capped at stock, remove with **Undo** toast, Rs 250 delivery under Rs 10,000, WhatsApp order link. Stock re-checks when the cart opens and every 60 s; checkout on load and on Place order with a blocking alert, a per-item diff and one-click accept. COD checkout with react-hook-form + zod (Pakistani mobile format, optional email, searchable city combobox with “Other”, address, landmark, notes), sticky / collapsible summary. `/order-success` with an animated check mark and next steps. `?debugStock=1` stock simulator panel. |
