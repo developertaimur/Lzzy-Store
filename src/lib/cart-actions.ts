@@ -43,3 +43,32 @@ export function addToCart(product: CartProduct, quantity = 1, source?: HTMLEleme
   );
   return addable;
 }
+
+/**
+ * Adds one of each product (bundle / wishlist "add all"), respecting stock, with a single summary toast.
+ * Returns how many products were added.
+ */
+export function addManyToCart(products: CartProduct[], source?: HTMLElement | null): number {
+  const { add } = useCartStore.getState();
+  let added = 0;
+  const skipped: string[] = [];
+  for (const product of products) {
+    const inCart = useCartStore.getState().items.find((i) => i.productId === product.id)?.quantity ?? 0;
+    if (maxPurchasable(product) - inCart >= 1) {
+      add(product.id, 1);
+      added += 1;
+    } else {
+      skipped.push(product.name);
+    }
+  }
+  if (added > 0) {
+    toast(
+      `${added} ${added === 1 ? "item" : "items"} added to your cart.${skipped.length ? ` ${skipped.length} could not be added (stock).` : ""}`,
+      { tone: "success", action: { label: "View cart", onClick: openCart } },
+    );
+    window.dispatchEvent(new CustomEvent<CartAddDetail>(CART_ADD_EVENT, { detail: { productId: products[0].id, quantity: added, source } }));
+  } else {
+    toast("Those items are out of stock or already in your cart at the maximum.", { tone: "error" });
+  }
+  return added;
+}

@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search, ShoppingBag } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
 import { MAIN_NAV } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { useHydrated } from "@/lib/hooks";
 import { selectCartCount, useCartStore } from "@/store/cart-store";
 import { useUiStore } from "@/store/ui-store";
+import { useWishlistStore } from "@/store/wishlist-store";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -43,6 +44,28 @@ function CartButton() {
         </span>
       )}
     </button>
+  );
+}
+
+/** Hidden below 640px, where the mobile menu lists the wishlist instead. */
+function WishlistLink({ active }: { active: boolean }) {
+  const hydrated = useHydrated();
+  const count = useWishlistStore((s) => s.ids.length);
+  const shown = hydrated ? count : 0;
+  return (
+    <Link
+      href="/wishlist"
+      className="icon-btn hidden sm:inline-flex"
+      aria-current={active ? "page" : undefined}
+      aria-label={shown === 1 ? "Wishlist, 1 item" : `Wishlist, ${shown} items`}
+    >
+      <Heart className={cn("h-5 w-5", active && "fill-ink")} strokeWidth={1.75} aria-hidden="true" />
+      {shown > 0 && (
+        <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-pill bg-ink px-1 text-[11px] font-bold leading-none text-bg tabular-nums">
+          {shown > 99 ? "99+" : shown}
+        </span>
+      )}
+    </Link>
   );
 }
 
@@ -106,6 +129,7 @@ export function SiteHeader() {
             <Search className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
           </button>
           <ThemeToggle />
+          <WishlistLink active={pathname === "/wishlist"} />
           <CartButton />
         </div>
       </div>

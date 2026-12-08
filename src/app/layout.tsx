@@ -7,6 +7,7 @@ import { MobileMenu } from "@/components/layout/mobile-menu";
 import { SearchOverlay } from "@/components/layout/search-overlay";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { ThemeScript } from "@/components/layout/theme-script";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { StockSimulatorPanel } from "@/components/cart/stock-simulator-panel";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <WhatsAppFloat />
         <MobileMenu />
         <SearchOverlay />
         <CartDrawer />

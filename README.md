@@ -38,6 +38,7 @@ npm run dev        # http://localhost:3000
 | `src/components/layout` | Header, mobile menu, search overlay, footer, announcement bar, logo, theme toggle |
 | `src/components/{product,shop,cart,checkout,ui,motion}` | Feature components; `motion/` holds the GSAP + Lenis runtime and the hero |
 | `src/config/site.ts` | Store settings: **WhatsApp number**, contact details, delivery fee and free-delivery threshold, navigation |
+| `src/config/home.ts`, `faq.ts` | Editable content: hero slides, trust strip, “Build your setup” products, newsletter copy, FAQ |
 | `src/lib` | `api.ts` (the only data layer), price, stock and stock-simulator helpers, hooks |
 | `src/store` | Zustand stores: cart, wishlist, recently viewed (persisted, hydrated after mount), UI panels, toasts, notify-me |
 | `src/data`, `src/types` | Demo catalogue (30 products, 9 categories, 19 brands, reviews) and WooCommerce-shaped types |
@@ -81,6 +82,16 @@ npm run dev        # http://localhost:3000
   small panel bottom-left. Add a product to the cart, press “Leave 1” or “Sell out”: the cart shows what changed with
   an **Update my cart** button, and checkout blocks Place order until you accept. “Reset all stock” undoes it;
   `?debugStock=0` or × hides the panel.
+- **Home page:** hero, store promises, featured products, categories, Deal of the week, new arrivals, then
+  **Build your setup**: untick an item and watch the total change, then add the rest in one click. Below that the
+  brand strip, customer reviews (arrow buttons or swipe) and the newsletter form (try `bad@x`, then a real address).
+- **WhatsApp:** the green button bottom right (every page except cart and checkout, which have their own) opens a
+  chat that includes the page you were on. The number is `WHATSAPP_NUMBER` in `src/config/site.ts`.
+- **Wishlist (`/wishlist`):** heart a few products, then open the heart icon in the header (640px and up; on phones
+  it is in the menu). “Add N in stock to cart” adds everything available; “Clear wishlist” has Undo.
+- **Contact (`/contact`):** submit empty to see the messages, then fill it in: the confirmation offers to send the
+  same message on WhatsApp. Also `/about`, `/faq` (open answers with Enter or Space), `/shipping-returns`,
+  `/privacy`, `/terms`, and a custom 404 at any unknown URL, e.g. `/nothing-here`.
 - **Motion:** smooth scrolling (Lenis), the home hero (3 slides; move the mouse for parallax; Pause button
   bottom right), sections that slide in as you scroll, the header hiding while you scroll down, the “At a glance”
   numbers counting up on product pages, the story panels lighting up on desktop, the product thumbnail flying to the

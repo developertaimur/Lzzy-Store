@@ -361,3 +361,52 @@
   animation-timing-function: linear;
   animation-fill-mode: both;
 }
+
+/* Long-form pages (privacy, terms, shipping, about). */
+.prose-lz h2 {
+  margin-top: 2.25em;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  scroll-margin-top: calc(var(--lz-header-h) + 1.5rem);
+}
+.prose-lz h3 {
+  margin-top: 1.75em;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.prose-lz h2 + *,
+.prose-lz h3 + * {
+  margin-top: 0.6em;
+}
+.prose-lz a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--lz-ink) 30%, transparent);
+  text-underline-offset: 4px;
+}
+.prose-lz a:hover {
+  text-decoration-color: var(--lz-olive);
+}
+.prose-lz ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-lz ol > li {
+  padding-left: 0.25rem;
+}
+.prose-lz ol > li::before {
+  content: none;
+}
+.prose-lz ol > li::marker {
+  color: var(--lz-muted);
+}
+.prose-lz table {
+  width: 100%;
+  font-size: 0.875rem;
+}
+.prose-lz th,
+.prose-lz td {
+  border-bottom: 1px solid var(--lz-line);
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+}

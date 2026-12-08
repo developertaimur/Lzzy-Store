@@ -18,7 +18,7 @@ variable block into `style.css` and reuse the Tailwind classes by compiling Tail
 
 | Demo route | Status | WordPress / WooCommerce equivalent | Notes |
 |---|---|---|---|
-| `/` | 🚧 hero ✅ (6), full page (7) | Static front page → `front-page.php` (classic) or `templates/front-page.html` (block theme) | Sections become template parts: hero, trust strip, categories, featured, deal banner, new arrivals, brands, bundle, reviews, newsletter. |
+| `/` | ✅ (6, 7) | Static front page → `front-page.php` (classic) or `templates/front-page.html` (block theme) | Sections become template parts: hero, trust strip, featured, categories, deal banner, new arrivals, “Build your setup” bundle, brands, reviews, newsletter. See “Home page” below. |
 | `/shop` | ✅ (3) | Shop page → `woocommerce/archive-product.php` / `archive-product.html` | Filters live in the URL (see “Shop filters” below). Block theme: **Product Collection** block + **Product Filters** block (category, brand, price, stock status, attribute, active filters). Classic theme: the same widgets in a sidebar; a bottom-sheet wrapper on mobile is ~40 lines of JS. |
 | `/product/[slug]` | ✅ (4) | `woocommerce/single-product.php` / `single-product.html` | WooCommerce's default product base is already `/product/`. Statically generated for all products. See “Product page” below. |
 | `/categories` | ✅ (3) | Page using the **Product Categories List** block (or a custom page template looping `get_terms('product_cat')`) | |
@@ -29,11 +29,12 @@ variable block into `style.css` and reuse the Tailwind classes by compiling Tail
 | `/cart` + mini-cart drawer | ✅ (5) | Cart page: **Cart block** or `[woocommerce_cart]`; drawer: **Mini-Cart block** or a custom drawer fed by cart fragments | |
 | `/checkout` | ✅ (5) | Checkout page: classic `[woocommerce_checkout]` recommended (see §6) | |
 | `/order-success` | ✅ (5) | Checkout endpoint `order-received` → `woocommerce/checkout/thankyou.php` | URL becomes `/checkout/order-received/{id}/?key=…`. |
-| `/contact` | 🚧 (7) | Page + forms plugin | |
-| `/wishlist` | 🚧 (7) | Wishlist plugin page | |
-| `/about`, `/faq`, `/shipping-returns` | 🚧 (7) | Normal pages (FAQ accordion: core **Details** block) | |
-| `/privacy`, `/terms` | 🚧 (7) | Settings → Privacy page; WooCommerce → Settings → Advanced → Terms and conditions page | |
-| 404 | 🚧 (7) | `404.php` / `templates/404.html` | |
+| `/contact` | ✅ (7) | Page + forms plugin (WPForms / Fluent Forms / CF7) | Same fields and messages as `src/components/ui/contact-form.tsx`: name, mobile (PK format) or email (at least one), topic, optional order number, message. Store JSON-LD (`ComputerStore`) via Rank Math Local SEO or a small `wp_head` snippet. |
+| `/wishlist` | ✅ (7) | Wishlist plugin page (`[yith_wcwl_wishlist]` or TI Wishlist) | noindex. “Add N in stock to cart” and “Clear wishlist” (with Undo) map to the plugin’s bulk actions. Header heart shows the count (plugin fragment). |
+| `/about`, `/faq`, `/shipping-returns` | ✅ (7) | Normal pages (FAQ accordion: core **Details** block) | FAQ content lives in `src/config/faq.ts`; FAQPage JSON-LD comes from Rank Math’s FAQ block or Yoast’s FAQ block. Shipping figures come from `SHIPPING` in `src/config/site.ts` (match the WooCommerce shipping zone). |
+| `/privacy`, `/terms` | ✅ (7) | Settings → Privacy page; WooCommerce → Settings → Advanced → Terms and conditions page | Template text: have it reviewed before launch. |
+| 404 | ✅ (7) | `404.php` / `templates/404.html` | Search button (opens the search overlay), category pills and a “Popular right now” row (top-rated products). |
+| WhatsApp floating button | ✅ (7) | Footer snippet or “Click to Chat” plugin | Bottom-right on every page except cart, checkout and order received (they have their own WhatsApp button). Message includes the current page URL. Hidden on phones while a toast is showing. |
 | Header, footer, announcement bar | ✅ (1) | `header.php` / `footer.php` or `parts/header.html` / `parts/footer.html` | Nav from Appearance → Menus (classic) or Navigation block. Announcement text from the Customizer or an options field. |
 | Search overlay | ✅ (1, 2) | Product search `/?s=term&post_type=product` | Instant results (name, brand, category, price; arrow keys move through them): Store API `GET /wp-json/wc/store/v1/products?search=term&per_page=6`. In a classic theme use a small `admin-ajax`/REST endpoint, or a plugin such as FiboSearch. |
 | Theme toggle (light/dark) | ✅ (1) | Same inline script printed in `wp_head` at priority 1 + the same toggle button | See `src/components/layout/theme-script.tsx`. Storage key `lzzy-theme`. |
@@ -134,6 +135,21 @@ exist, and a calm placeholder (category icon + name) otherwise. `npm run dev`/`b
 `src/data/image-manifest.ts` so missing files never 404. Prompts and the photo brief for every product are in
 `scripts/image-prompts.md` ✅. In WordPress these become the Product image and the first Gallery image.
 
+**Home page (✅ Phases 6–7)** → `front-page.php`. Section by section:
+
+| Demo section | WordPress |
+|---|---|
+| Hero slider | ACF repeater “Hero” (eyebrow, title, body, two buttons, product) or one Cover block per slide; GSAP as in §4. Content: `HERO_SLIDES` in `src/config/home.ts`. |
+| Trust strip (COD, delivery, warranty, replacement) | Columns block / template part. Content: `TRUST_ITEMS`. |
+| Featured this week | **Product Collection** block, “Featured products” (star in the product list). |
+| Shop by category | **Product Categories List** block, first 6 by menu order. |
+| Deal of the week | Template part reading the on-sale product with a sale end date (see `/deals`). |
+| New arrivals | **Product Collection** block, “Newest”. |
+| Build your setup | ACF relationship field (products) + a small form: each ticked product posts to `?add-to-cart=ID` (or use a bundle plugin). Out-of-stock items are disabled. Content: `SETUP_BUNDLE`. |
+| Brand strip | Loop over `product_brand` terms ordered by count, first 12, text only (no third-party logos). |
+| Reviews | Latest 4–5★ product reviews, one per product (`get_comments(['type' => 'review', 'number' => 30])` then filter). Carousel = native scroll-snap row with prev/next buttons, no autoplay. |
+| Newsletter | Mailchimp for WP or MailPoet form. The demo validates and stores the address locally only. |
+
 ## 3. Plugins (keep the list short)
 
 | Plugin | Purpose | Needed? |
@@ -144,7 +160,8 @@ exist, and a calm placeholder (category icon + name) otherwise. `npm run dev`/`b
 | A WhatsApp order button plugin (e.g. "Click to Chat") | "Order on WhatsApp" with a pre-filled product/cart message. Could also be ~30 lines of theme PHP instead, see `whatsappLink()` in `src/config/site.ts`. | Optional |
 | A wishlist plugin (e.g. "TI WooCommerce Wishlist" or "YITH WooCommerce Wishlist") | `/wishlist`, heart buttons (demo: `src/store/wishlist-store.ts`, saved in the browser). | Optional |
 | A "Back In Stock Notifier"-type plugin | "Notify me" form on out-of-stock products (email or mobile), emails when restocked. Demo: `NotifyMeDialog`, requests stored locally. | Recommended |
-| A forms plugin (WPForms Lite, Fluent Forms or Contact Form 7) | Contact form, newsletter. | Required for contact |
+| A forms plugin (WPForms Lite, Fluent Forms or Contact Form 7) | Contact form (`/contact`). | Required for contact |
+| Mailchimp for WP *or* MailPoet | Newsletter sign-up on the home page (double opt-in). | Optional |
 | ACF (Advanced Custom Fields) | Warranty and story fields (§2). Free version is enough unless a repeater is used. | Recommended |
 | Reviews plugin | Not needed: WooCommerce reviews + "verified owner" label cover the demo's features. | No |
 
@@ -285,3 +302,4 @@ client's plan) and WordPress on a subdomain such as `admin.lzzy.tech`.
 | 2026-12-09 | 4 · Product page | Statically generated product pages: swipeable gallery with thumbnails, hover zoom and a keyboard/swipe lightbox; buy box with live stock re-check (and `?debugStock` overrides), quantity stepper capped at stock, Add to cart, Buy now, Order on WhatsApp, Notify me; delivery / COD / warranty / replacement info; “At a glance” highlights; story section (sticky on desktop); ARIA tabs for Description, Specifications and Reviews (rating breakdown, local-only review form); related products; recently viewed; Product and BreadcrumbList JSON-LD; per-product metadata. |
 | 2026-12-09 | 5 · Cart and checkout | Mini-cart drawer (header bag icon, “View cart” toast) and `/cart` page: free-delivery progress, stepper capped at stock, remove with **Undo** toast, Rs 250 delivery under Rs 10,000, WhatsApp order link. Stock re-checks when the cart opens and every 60 s; checkout on load and on Place order with a blocking alert, a per-item diff and one-click accept. COD checkout with react-hook-form + zod (Pakistani mobile format, optional email, searchable city combobox with “Other”, address, landmark, notes), sticky / collapsible summary. `/order-success` with an animated check mark and next steps. `?debugStock=1` stock simulator panel. |
 | 2026-12-09 | 6 · Motion | GSAP 3.15 (ScrollTrigger, SplitText, Flip) + Lenis, loaded after hydration. Hero slider (3 slides, SplitText headline reveal, mouse and scroll parallax, autoplay with pause, progress bars). Reveal-on-scroll with stagger, count-up highlights, story panel progress on desktop, header hide/show, magnetic buttons, fly-to-cart with counter bounce, Flip reordering on shop filters/sort, page fade on navigation. Reduced-motion and mobile variants. Lenis pauses for drawers and modals. Home page now starts with the hero, featured products, categories and the deal banner. |
+| 2026-12-09 | 7 · Pages | Full home page: trust strip, new arrivals, “Build your setup” bundle (tick items, live total and stock, one button adds all), brand strip, accessible reviews carousel, newsletter form. Site-wide WhatsApp floating button. New pages: `/contact` (validated form with WhatsApp hand-off, store details, ComputerStore JSON-LD), `/about`, `/faq` (Details accordion, FAQPage JSON-LD), `/wishlist` (add all in stock, clear with Undo), `/privacy`, `/terms`, `/shipping-returns`, custom 404. Wishlist heart with count in the header (640px+). |
