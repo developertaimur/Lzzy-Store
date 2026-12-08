@@ -39,7 +39,7 @@ npm run dev        # http://localhost:3000
 | `src/components/{product,shop,cart,checkout,ui,motion}` | Feature components (added phase by phase) |
 | `src/config/site.ts` | Store settings: **WhatsApp number**, contact details, delivery fee and free-delivery threshold, navigation |
 | `src/lib` | `api.ts` (the only data layer), price, stock and stock-simulator helpers, hooks |
-| `src/store` | Zustand stores (cart, UI panels) |
+| `src/store` | Zustand stores: cart, wishlist, recently viewed (persisted, hydrated after mount), UI panels, toasts, notify-me |
 | `src/data`, `src/types` | Demo catalogue (30 products, 9 categories, 19 brands, reviews) and WooCommerce-shaped types |
 | `scripts` | Image manifest generator, `image-prompts.md` (photo brief and AI prompts for every product image) |
 | `public/brand` | Logo files (SVG + PNG, light and dark) |
@@ -61,6 +61,13 @@ npm run dev        # http://localhost:3000
   price; arrow keys move through them); Enter goes to `/shop?q=…`.
 - **Product photos:** none are bundled. Cards show a calm placeholder until you add
   `public/products/<slug>-1.webp` and `-2.webp` (see `scripts/image-prompts.md`), then restart `npm run dev`.
+- **Shop (`/shop`):** filters on the left (bottom sheet on mobile via “Filters”), sort top right, search box,
+  active filter chips with “Clear all”, “Load more”. Every filter is in the URL, e.g.
+  `/shop?brand=razer&stock=in&sort=price-asc`; copy it into a new tab and the same results load.
+- **Product cards:** hover a card with a mouse for the second image and the slide-up “Add to cart”; on a phone use
+  the round + button. Sold-out products show “Notify me” (email or `03XXXXXXXXX`). The heart saves to the wishlist.
+- **Categories, brands, deals:** `/categories`, `/category/keyboards`, `/brands`, `/brand/logitech`, `/deals`
+  (Deal of the week countdown to Sunday midnight, Pakistan time).
 - Stock simulator, animations and WhatsApp ordering are added in later phases and documented here.
 
 ## Frontend-only boundary

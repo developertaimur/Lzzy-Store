@@ -8,6 +8,8 @@ import { SearchOverlay } from "@/components/layout/search-overlay";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeScript } from "@/components/layout/theme-script";
+import { NotifyMeDialog } from "@/components/product/notify-me-dialog";
+import { Toaster } from "@/components/ui/toaster";
 import { StoreHydration } from "@/store/store-hydration";
 
 const manrope = Manrope({
@@ -70,6 +72,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <MobileMenu />
         <SearchOverlay />
+        <NotifyMeDialog />
+        <Toaster />
         <StoreHydration />
       </body>
     </html>

@@ -19,13 +19,13 @@ variable block into `style.css` and reuse the Tailwind classes by compiling Tail
 | Demo route | Status | WordPress / WooCommerce equivalent | Notes |
 |---|---|---|---|
 | `/` | 🚧 (6, 7) | Static front page → `front-page.php` (classic) or `templates/front-page.html` (block theme) | Sections become template parts: hero, trust strip, categories, featured, deal banner, new arrivals, brands, bundle, reviews, newsletter. |
-| `/shop` | 🚧 (3) | Shop page → `woocommerce/archive-product.php` / `archive-product.html` | Filters and sort map to query args (`product_cat`, `product_brand`, `min_price`, `max_price`, `orderby`, `filter_<attr>`). |
+| `/shop` | ✅ (3) | Shop page → `woocommerce/archive-product.php` / `archive-product.html` | Filters live in the URL (see “Shop filters” below). Block theme: **Product Collection** block + **Product Filters** block (category, brand, price, stock status, attribute, active filters). Classic theme: the same widgets in a sidebar; a bottom-sheet wrapper on mobile is ~40 lines of JS. |
 | `/product/[slug]` | 🚧 (4) | `woocommerce/single-product.php` / `single-product.html` | WooCommerce's default product base is already `/product/`. |
-| `/categories` | 🚧 (3) | Page using the **Product Categories List** block (or a custom page template looping `get_terms('product_cat')`) | |
-| `/category/[slug]` | 🚧 (3) | `taxonomy-product_cat.php` / `taxonomy-product_cat.html` | Woo's default base is `/product-category/`. Changing it to `category` in Settings → Permalinks clashes with blog post categories; only do it if the site has no blog. Otherwise keep the default and add a redirect. |
-| `/brands` | 🚧 (3) | Page with the `[product_brand_list]` shortcode or a custom loop over `product_brand` terms | Brands are part of WooCommerce core since 9.6. |
-| `/brand/[slug]` | 🚧 (3) | `taxonomy-product_brand.php` / `taxonomy-product_brand.html` | Default brand base is `/brand/`, which matches. |
-| `/deals` | 🚧 (3) | Page with the **On Sale Products** block (or `[sale_products orderby="…"]`) | Sorting by discount % needs a small `pre_get_posts` / meta query or a computed meta field. |
+| `/categories` | ✅ (3) | Page using the **Product Categories List** block (or a custom page template looping `get_terms('product_cat')`) | |
+| `/category/[slug]` | ✅ (3) | `taxonomy-product_cat.php` / `taxonomy-product_cat.html` | Woo's default base is `/product-category/`. Changing it to `category` in Settings → Permalinks clashes with blog post categories; only do it if the site has no blog. Otherwise keep the default and add a redirect. |
+| `/brands` | ✅ (3) | Page with the `[product_brand_list]` shortcode or a custom loop over `product_brand` terms | Brands are part of WooCommerce core since 9.6. |
+| `/brand/[slug]` | ✅ (3) | `taxonomy-product_brand.php` / `taxonomy-product_brand.html` | Default brand base is `/brand/`, which matches. |
+| `/deals` | ✅ (3) | Page with the **On Sale Products** block (or `[sale_products orderby="…"]`) + a “Deal of the week” template part | Sorting by discount % needs a small `pre_get_posts` / meta query or a computed meta field. The deal banner shows the on-sale product that has a sale **end date** (General tab → Schedule); the countdown reads `date_on_sale_to`. |
 | `/cart` + mini-cart drawer | 🚧 (5) | Cart page: **Cart block** or `[woocommerce_cart]`; drawer: **Mini-Cart block** or a custom drawer fed by cart fragments | |
 | `/checkout` | 🚧 (5) | Checkout page: classic `[woocommerce_checkout]` recommended (see §6) | |
 | `/order-success` | 🚧 (5) | Checkout endpoint `order-received` → `woocommerce/checkout/thankyou.php` | URL becomes `/checkout/order-received/{id}/?key=…`. |
@@ -37,6 +37,31 @@ variable block into `style.css` and reuse the Tailwind classes by compiling Tail
 | Header, footer, announcement bar | ✅ (1) | `header.php` / `footer.php` or `parts/header.html` / `parts/footer.html` | Nav from Appearance → Menus (classic) or Navigation block. Announcement text from the Customizer or an options field. |
 | Search overlay | ✅ (1, 2) | Product search `/?s=term&post_type=product` | Instant results (name, brand, category, price; arrow keys move through them): Store API `GET /wp-json/wc/store/v1/products?search=term&per_page=6`. In a classic theme use a small `admin-ajax`/REST endpoint, or a plugin such as FiboSearch. |
 | Theme toggle (light/dark) | ✅ (1) | Same inline script printed in `wp_head` at priority 1 + the same toggle button | See `src/components/layout/theme-script.tsx`. Storage key `lzzy-theme`. |
+
+**Shop filters (✅ Phase 3).** The demo keeps every filter in the URL so a filtered view can be shared. Mapping to
+WooCommerce query args (classic theme) / Store API params (headless):
+
+| Demo URL param | WooCommerce (PHP) | Store API |
+|---|---|---|
+| `q=keyboard` | `s=keyboard&post_type=product` | `search=keyboard` |
+| `category=mice,keyboards` | `product_cat=mice,keyboards` | `category=mice,keyboards` |
+| `brand=razer` | `product_brand=razer` | `brand=razer` |
+| `min=2000&max=20000` | `min_price=2000&max_price=20000` | `min_price` / `max_price` (minor units) |
+| `stock=in` | `filter_stock_status=instock` (Product Filters block) | `stock_status[]=instock` |
+| `sale=1` | use the On Sale block / `post__in=wc_get_product_ids_on_sale()` | `on_sale=true` |
+| `connectivity=Bluetooth` | `filter_connectivity=bluetooth` (+ `query_type_connectivity=or`) | `attributes[0][attribute]=pa_connectivity&attributes[0][slug][]=bluetooth` |
+| `colour=Black` | `filter_colour=black` | `attributes[1][attribute]=pa_colour&attributes[1][slug][]=black` |
+| `sort=price-asc` | `orderby=price` (`price-desc`, `date`, `rating`, `popularity`) | `orderby=price&order=asc` |
+| `page=2` (“Load more”) | `/page/2/` or an AJAX “load more” plugin | `page=2&per_page=12` |
+
+Facet counts come from `getCollectionData(scope)` (Store API `/products/collection-data`). Filters apply instantly
+with no reload (history.replaceState); a server request with the same URL renders the same results, so links and
+the back button work.
+
+**Product card (✅ Phase 3)** → `woocommerce/content-product.php`. Main image + first gallery image on hover (mouse
+only), wishlist heart, sale % / “Only N left” / “Sold out” badges, slide-up “Add to cart” bar on desktop, round
+add button on touch, “Notify me” when out of stock. Add to cart respects stock (WooCommerce does the same
+server-side) and is announced in an aria-live toast.
 
 ## 2. Field mapping (`WooProduct` → WP admin)
 
@@ -98,8 +123,8 @@ exist, and a calm placeholder (category icon + name) otherwise. `npm run dev`/`b
 | **LiteSpeed Cache** | Page cache, CSS/JS optimisation, WebP; Hostinger runs LiteSpeed servers. | Required |
 | **Rank Math** *or* **Yoast SEO** | Sitemaps, meta, Product schema. Pick one. | Required |
 | A WhatsApp order button plugin (e.g. "Click to Chat") | "Order on WhatsApp" with a pre-filled product/cart message. Could also be ~30 lines of theme PHP instead, see `whatsappLink()` in `src/config/site.ts`. | Optional |
-| A wishlist plugin (e.g. "TI WooCommerce Wishlist" or "YITH WooCommerce Wishlist") | `/wishlist`, heart buttons. | Optional |
-| A "Back In Stock Notifier"-type plugin | "Notify me" form on out-of-stock products, emails when restocked. | Recommended |
+| A wishlist plugin (e.g. "TI WooCommerce Wishlist" or "YITH WooCommerce Wishlist") | `/wishlist`, heart buttons (demo: `src/store/wishlist-store.ts`, saved in the browser). | Optional |
+| A "Back In Stock Notifier"-type plugin | "Notify me" form on out-of-stock products (email or mobile), emails when restocked. Demo: `NotifyMeDialog`, requests stored locally. | Recommended |
 | A forms plugin (WPForms Lite, Fluent Forms or Contact Form 7) | Contact form, newsletter. | Required for contact |
 | ACF (Advanced Custom Fields) | Warranty and story fields (§2). Free version is enough unless a repeater is used. | Recommended |
 | Reviews plugin | Not needed: WooCommerce reviews + "verified owner" label cover the demo's features. | No |
@@ -202,3 +227,4 @@ client's plan) and WordPress on a subdomain such as `admin.lzzy.tech`.
 |---|---|---|
 | 2026-12-09 | 1 · Foundation | New project `lzzy-store` created from scratch (create-next-app 15, React 19, TypeScript, Tailwind 4, App Router) with all starter content removed. Design tokens (`--lz-*` CSS variables + Tailwind 4 `@theme`), light/dark theme with no-flash inline script and header toggle, Manrope + DM Sans, inline `<Logo />` from the brand mark, brand files in `public/brand/`, icon + apple icon. Layout: announcement bar, sticky header (nav, search, theme, cart count), full-height mobile drawer, search overlay shell, charcoal footer. `src/config/site.ts` (WhatsApp number, contact, shipping). Minimal persisted cart store for the header count. Temporary design-token preview as the home page. |
 | 2026-12-09 | 2 · Data | WooCommerce types (`src/types/woo.ts`), 30-product demo catalogue across 9 categories and 19 brands with specs, story panels, highlights and 87 reviews (`src/data/`), global attributes `pa_connectivity` / `pa_colour`, rolling deal-of-the-week deadline. `src/lib/api.ts` as the single data layer (filtering, sorting, facets with counts, stock re-check, COD order creation). Price helpers (`Rs 24,900`), stock helpers (in / low ≤5 / out), `?debugStock=1` stock-override storage. Product image component with placeholders and an image manifest so missing photos never 404. `scripts/image-prompts.md`. Search overlay instant results. |
+| 2026-12-09 | 3 · Catalogue | Product card (hover image swap on mouse devices, slide-up add bar, wishlist heart, sale / low-stock / sold-out badges, Notify me). Shop with URL-held filters (category, brand, dual price slider + number fields, in stock, on sale, connectivity, colour), sort (featured, newest, price, rating, discount), search box, active chips with Clear all, live result count, Load more with focus management, bottom-sheet filters on mobile. `/categories`, `/category/[slug]` and `/brand/[slug]` with charcoal heroes, `/brands`, `/deals` with the Deal of the week countdown. Wishlist, notify, recently viewed and toast stores; accessible `Sheet` dialog; aria-live toasts; breadcrumbs with BreadcrumbList JSON-LD. |

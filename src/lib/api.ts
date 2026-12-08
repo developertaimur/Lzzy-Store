@@ -219,6 +219,16 @@ export async function getDeals(): Promise<WooProduct[]> {
 }
 
 /**
+ * The "Deal of the week": the on-sale product with a scheduled sale end date
+ * (WooCommerce: General tab → Sale price → Schedule).
+ */
+export async function getDealOfTheWeek(): Promise<WooProduct | null> {
+  const { products } = await loadCatalogue();
+  const deal = products.find((p) => p.date_on_sale_to && discountPercent(p) > 0);
+  return deal ? withLiveStock(deal) : null;
+}
+
+/**
  * Filter options with counts and the price range for a scope (Store API: /products/collection-data,
  * which accepts the same query parameters as /products). Pass the page scope, e.g. { category: "mice" }.
  */
