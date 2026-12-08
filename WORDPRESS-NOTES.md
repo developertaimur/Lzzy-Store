@@ -18,7 +18,7 @@ variable block into `style.css` and reuse the Tailwind classes by compiling Tail
 
 | Demo route | Status | WordPress / WooCommerce equivalent | Notes |
 |---|---|---|---|
-| `/` | 🚧 (6, 7) | Static front page → `front-page.php` (classic) or `templates/front-page.html` (block theme) | Sections become template parts: hero, trust strip, categories, featured, deal banner, new arrivals, brands, bundle, reviews, newsletter. |
+| `/` | 🚧 hero ✅ (6), full page (7) | Static front page → `front-page.php` (classic) or `templates/front-page.html` (block theme) | Sections become template parts: hero, trust strip, categories, featured, deal banner, new arrivals, brands, bundle, reviews, newsletter. |
 | `/shop` | ✅ (3) | Shop page → `woocommerce/archive-product.php` / `archive-product.html` | Filters live in the URL (see “Shop filters” below). Block theme: **Product Collection** block + **Product Filters** block (category, brand, price, stock status, attribute, active filters). Classic theme: the same widgets in a sidebar; a bottom-sheet wrapper on mobile is ~40 lines of JS. |
 | `/product/[slug]` | ✅ (4) | `woocommerce/single-product.php` / `single-product.html` | WooCommerce's default product base is already `/product/`. Statically generated for all products. See “Product page” below. |
 | `/categories` | ✅ (3) | Page using the **Product Categories List** block (or a custom page template looping `get_terms('product_cat')`) | |
@@ -150,27 +150,45 @@ exist, and a calm placeholder (category icon + name) otherwise. `npm run dev`/`b
 
 ## 4. Porting GSAP
 
-🚧 Finalised in Phase 6. Plan:
+✅ Built in Phase 6. Only **GSAP 3.15** (core + ScrollTrigger, SplitText, Flip; all free since 3.13) and **Lenis**
+are used; no other animation library. Card hover, drawers and toasts are plain CSS transitions.
 
-- Ship **GSAP, ScrollTrigger, Flip, SplitText and Lenis as local files** inside the theme (`assets/vendor/`), not from
-  a CDN. Enqueue them in `functions.php` with `wp_enqueue_script(…, ['in_footer' => true, 'strategy' => 'defer'])`.
-- One file, `assets/js/lzzy-motion.js`, initialises everything from `data-anim` attributes so PHP templates only need
-  the same markup hooks as the React components:
+**Loading.** In the demo all motion code is loaded with a dynamic `import()` after hydration
+(`src/components/motion/motion-controller.tsx`), so it never delays the first paint. In WordPress:
 
-| Attribute | Effect | Used in (demo component → WP template) |
+- Ship `gsap.min.js`, `ScrollTrigger.min.js`, `SplitText.min.js`, `Flip.min.js` and `lenis.min.js` **as local files**
+  in the theme (`assets/vendor/`), not from a CDN.
+- Enqueue them in `functions.php` with `wp_enqueue_script(…, ['in_footer' => true, 'strategy' => 'defer'])`, plus one
+  file `assets/js/lzzy-motion.js` that is a port of `src/components/motion/motion-runtime.ts` (no React in it).
+- Only enqueue `Flip` on shop archives and `SplitText` on the front page.
+
+**Hooks (same `data-*` attributes in PHP templates):**
+
+| Attribute | Effect | Demo component → WP template |
 |---|---|---|
-| `data-anim="reveal"` | Heading slides up 24px + fades; children with `data-anim-item` stagger 0.06s. Once. | All sections → every template 🚧 |
-| `data-anim="parallax"` + `data-depth="0.2"` on layers | Hero depth planes. | Hero → `front-page.php` 🚧 |
-| `data-anim="flip-grid"` + `data-flip-id` on items | Flip reordering when filters change. | Shop grid → `archive-product.php` 🚧 |
-| `data-anim="fly-to-cart"` + `data-fly-source` image | Image flies to the header cart. | Product card / buy box → `content-product.php`, `single-product.php` 🚧 |
-| `data-cart-icon`, `data-cart-count` | Fly-to-cart target and bouncing counter. | Header ✅ → `header.php` |
-| `data-anim="story"` | Pinned product story (desktop). | Product page → `single-product.php` 🚧 |
-| `data-count-to="26000"` | Number counts up when visible. | Spec table → `single-product.php` 🚧 |
+| `data-anim="reveal"` | Section slides up 28px (16px on mobile) and fades in once at 88% of the viewport; children with `data-anim-item` stagger 0.07s. Content already on screen at load is never hidden. | Home sections, rails, highlights → every template ✅ |
+| `data-anim="parallax"` + `data-depth="0.08…0.75"` | Hero layers follow the mouse (desktop) and drift on scroll (ScrollTrigger scrub). | `HeroSlider` → `front-page.php` ✅ |
+| `data-hero-title` | Headline revealed word by word with SplitText (`mask: "words"`) on slide change; reverted after, so the text stays plain. | `HeroSlider` → `front-page.php` ✅ |
+| `data-anim="flip-grid"` + `data-flip-item` | Flip reordering when filters or sort change; new cards fade in. | `ShopView` → `archive-product.php` (wrap the loop; run Flip around the AJAX filter update) ✅ |
+| `data-fly-source` / card image | A round thumbnail flies from the card or gallery to the cart icon. | `ProductCard`, `ProductGallery` → `content-product.php`, `single-product.php` ✅ |
+| `data-cart-icon`, `data-cart-count` | Fly-to-cart target; the counter bounces. | Header → `header.php` ✅ |
+| `data-anim="story"` + `data-story-panel`, `data-story-step`, `data-story-visual` | Desktop: the visual stays pinned (CSS `position: sticky`), panels light up one by one and the step counter follows. | `ProductStory` → `single-product.php` ✅ |
+| `data-count-to="26000"` | Number counts up from 0 when visible (formatted `26,000`). Server HTML already has the final value. | `SpecHighlights` → `single-product.php` ✅ |
+| `data-site-header` | Header hides on scroll down (after 160px) and returns on scroll up; never while a panel is open or focus is inside it. | `SiteHeader` → `header.php` ✅ |
+| `data-magnetic` | Button leans up to 8px towards the cursor (mouse only). | Hero CTAs, Add to cart → templates ✅ |
+| `<main>` | Fades in on client-side navigation. WordPress does full page loads, so skip this (or use the View Transitions API). | `MotionController` ✅ |
 
-- Fly-to-cart hooks into WooCommerce's jQuery event:
+- **Lenis** smooth scrolling is synced to ScrollTrigger (`lenis.on('scroll', ScrollTrigger.update)` and
+  `gsap.ticker`). It stops while a drawer or modal is open, and lets menus, drawers and the filter sidebar scroll
+  natively (`data-lenis-prevent` / `role="dialog"`).
+- **Fly-to-cart** in WordPress hooks into WooCommerce's jQuery event:
   `jQuery(document.body).on('added_to_cart', (e, fragments, hash, $button) => { … })`. The header counter is refreshed
   through **cart fragments** (`woocommerce_add_to_cart_fragments` filter returning the `[data-cart-count]` markup).
-- Always check `prefers-reduced-motion` first and skip Lenis and all movement when it is set.
+- **Reduced motion:** with `prefers-reduced-motion: reduce` there is no Lenis, no reveals, parallax, magnetic
+  buttons, count-up or Flip, and the hero does not autoplay. Below 1024px: no mouse parallax, no story progress,
+  shorter reveal distance.
+- **Accessibility:** hero autoplay (7s) pauses on hover, keyboard focus and with the Pause button; slides are
+  `role="group"` with `aria-roledescription="slide"`.
 
 ## 5. Stock setup
 
@@ -266,3 +284,4 @@ client's plan) and WordPress on a subdomain such as `admin.lzzy.tech`.
 | 2026-12-09 | 3 · Catalogue | Product card (hover image swap on mouse devices, slide-up add bar, wishlist heart, sale / low-stock / sold-out badges, Notify me). Shop with URL-held filters (category, brand, dual price slider + number fields, in stock, on sale, connectivity, colour), sort (featured, newest, price, rating, discount), search box, active chips with Clear all, live result count, Load more with focus management, bottom-sheet filters on mobile. `/categories`, `/category/[slug]` and `/brand/[slug]` with charcoal heroes, `/brands`, `/deals` with the Deal of the week countdown. Wishlist, notify, recently viewed and toast stores; accessible `Sheet` dialog; aria-live toasts; breadcrumbs with BreadcrumbList JSON-LD. |
 | 2026-12-09 | 4 · Product page | Statically generated product pages: swipeable gallery with thumbnails, hover zoom and a keyboard/swipe lightbox; buy box with live stock re-check (and `?debugStock` overrides), quantity stepper capped at stock, Add to cart, Buy now, Order on WhatsApp, Notify me; delivery / COD / warranty / replacement info; “At a glance” highlights; story section (sticky on desktop); ARIA tabs for Description, Specifications and Reviews (rating breakdown, local-only review form); related products; recently viewed; Product and BreadcrumbList JSON-LD; per-product metadata. |
 | 2026-12-09 | 5 · Cart and checkout | Mini-cart drawer (header bag icon, “View cart” toast) and `/cart` page: free-delivery progress, stepper capped at stock, remove with **Undo** toast, Rs 250 delivery under Rs 10,000, WhatsApp order link. Stock re-checks when the cart opens and every 60 s; checkout on load and on Place order with a blocking alert, a per-item diff and one-click accept. COD checkout with react-hook-form + zod (Pakistani mobile format, optional email, searchable city combobox with “Other”, address, landmark, notes), sticky / collapsible summary. `/order-success` with an animated check mark and next steps. `?debugStock=1` stock simulator panel. |
+| 2026-12-09 | 6 · Motion | GSAP 3.15 (ScrollTrigger, SplitText, Flip) + Lenis, loaded after hydration. Hero slider (3 slides, SplitText headline reveal, mouse and scroll parallax, autoplay with pause, progress bars). Reveal-on-scroll with stagger, count-up highlights, story panel progress on desktop, header hide/show, magnetic buttons, fly-to-cart with counter bounce, Flip reordering on shop filters/sort, page fade on navigation. Reduced-motion and mobile variants. Lenis pauses for drawers and modals. Home page now starts with the hero, featured products, categories and the deal banner. |

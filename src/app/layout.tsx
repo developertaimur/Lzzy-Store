@@ -12,6 +12,7 @@ import { CartDrawer } from "@/components/cart/cart-drawer";
 import { StockSimulatorPanel } from "@/components/cart/stock-simulator-panel";
 import { NotifyMeDialog } from "@/components/product/notify-me-dialog";
 import { Toaster } from "@/components/ui/toaster";
+import { MotionController } from "@/components/motion/motion-controller";
 import { StoreHydration } from "@/store/store-hydration";
 
 const manrope = Manrope({
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Toaster />
         <StockSimulatorPanel />
         <StoreHydration />
+        <MotionController />
       </body>
     </html>
   );

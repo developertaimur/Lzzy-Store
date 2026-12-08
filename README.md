@@ -36,7 +36,7 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `src/app` | Pages (App Router), root layout, `globals.css` with all design tokens |
 | `src/components/layout` | Header, mobile menu, search overlay, footer, announcement bar, logo, theme toggle |
-| `src/components/{product,shop,cart,checkout,ui,motion}` | Feature components (added phase by phase) |
+| `src/components/{product,shop,cart,checkout,ui,motion}` | Feature components; `motion/` holds the GSAP + Lenis runtime and the hero |
 | `src/config/site.ts` | Store settings: **WhatsApp number**, contact details, delivery fee and free-delivery threshold, navigation |
 | `src/lib` | `api.ts` (the only data layer), price, stock and stock-simulator helpers, hooks |
 | `src/store` | Zustand stores: cart, wishlist, recently viewed (persisted, hydrated after mount), UI panels, toasts, notify-me |
@@ -81,7 +81,11 @@ npm run dev        # http://localhost:3000
   small panel bottom-left. Add a product to the cart, press “Leave 1” or “Sell out”: the cart shows what changed with
   an **Update my cart** button, and checkout blocks Place order until you accept. “Reset all stock” undoes it;
   `?debugStock=0` or × hides the panel.
-- Animations are added in Phase 6 and documented here.
+- **Motion:** smooth scrolling (Lenis), the home hero (3 slides; move the mouse for parallax; Pause button
+  bottom right), sections that slide in as you scroll, the header hiding while you scroll down, the “At a glance”
+  numbers counting up on product pages, the story panels lighting up on desktop, the product thumbnail flying to the
+  cart, and cards rearranging when you change sort or filters. Turn on “reduce motion” in your OS to see the calm
+  version (no movement, no autoplay).
 
 ## Frontend-only boundary
 

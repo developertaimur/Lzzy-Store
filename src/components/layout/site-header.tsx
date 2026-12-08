@@ -51,7 +51,10 @@ export function SiteHeader() {
   const open = useUiStore((s) => s.open);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/80">
+    <header
+      data-site-header
+      className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md transition-[translate] duration-300 ease-out supports-[backdrop-filter]:bg-bg/80 data-[hidden=true]:-translate-y-full"
+    >
       <div className="container-page flex h-(--lz-header-h) items-center">
         <button
           type="button"

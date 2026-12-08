@@ -127,7 +127,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
   return (
     <div className="lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:gap-10 xl:gap-14">
       <aside aria-label="Filters" className="hidden lg:block">
-        <div className="sticky top-[calc(var(--lz-header-h)+1.5rem)] max-h-[calc(100dvh-var(--lz-header-h)-3rem)] overflow-y-auto overscroll-contain pb-6 pr-3 [scrollbar-width:thin]">
+        <div data-lenis-prevent className="sticky top-[calc(var(--lz-header-h)+1.5rem)] max-h-[calc(100dvh-var(--lz-header-h)-3rem)] overflow-y-auto overscroll-contain pb-6 pr-3 [scrollbar-width:thin]">
           <h2 className="sr-only">Filters</h2>
           <FilterPanel filters={filters} facets={facets} scope={scope} onChange={change} />
         </div>

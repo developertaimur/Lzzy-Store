@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore, type RefObject } from "react";
+import { lockScroll, unlockScroll } from "./scroll-lock";
 
 const noopSubscribe = () => () => {};
 
@@ -23,9 +24,11 @@ export function useLockBodyScroll(locked: boolean) {
     const prevPadding = body.style.paddingRight;
     body.style.overflow = "hidden";
     if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
+    lockScroll();
     return () => {
       body.style.overflow = prevOverflow;
       body.style.paddingRight = prevPadding;
+      unlockScroll();
     };
   }, [locked]);
 }

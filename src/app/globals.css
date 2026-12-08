@@ -346,3 +346,18 @@
     animation: none;
   }
 }
+
+/* Hero slide progress bar (paused with the slideshow; full width when stopped). */
+@keyframes lz-hero-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+.lz-hero-progress {
+  animation-name: lz-hero-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
