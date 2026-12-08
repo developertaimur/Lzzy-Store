@@ -1,0 +1,179 @@
+# WordPress + WooCommerce conversion notes
+
+`lzzy-store` is a frontend-only Next.js demo of the Lzzy Tech store. It is built so that every page, data field and
+animation maps onto **WordPress + WooCommerce on Hostinger**. This file is the porting guide and is updated in the
+same commit as every change (see the changelog at the end).
+
+Status legend: ✅ built in the demo · 🚧 planned in a later phase (number in brackets).
+
+**Design tokens.** All colors, type sizes, radii and shadows are defined once in `src/app/globals.css`: theme colors
+as `--lz-*` CSS variables (`:root` = light, `.dark` = dark) and Tailwind 4 tokens in `@theme`. For a **block theme**,
+copy the palette, font sizes and radii into `theme.json` (`settings.color.palette`, `settings.typography.fontSizes`)
+and keep the `:root` / `.dark` variable block in `style.css` for the dark theme. For a **classic theme**, copy the
+variable block into `style.css` and reuse the Tailwind classes by compiling Tailwind against the PHP templates.
+
+---
+
+## 1. Page → WordPress mapping
+
+| Demo route | Status | WordPress / WooCommerce equivalent | Notes |
+|---|---|---|---|
+| `/` | 🚧 (6, 7) | Static front page → `front-page.php` (classic) or `templates/front-page.html` (block theme) | Sections become template parts: hero, trust strip, categories, featured, deal banner, new arrivals, brands, bundle, reviews, newsletter. |
+| `/shop` | 🚧 (3) | Shop page → `woocommerce/archive-product.php` / `archive-product.html` | Filters and sort map to query args (`product_cat`, `product_brand`, `min_price`, `max_price`, `orderby`, `filter_<attr>`). |
+| `/product/[slug]` | 🚧 (4) | `woocommerce/single-product.php` / `single-product.html` | WooCommerce's default product base is already `/product/`. |
+| `/categories` | 🚧 (3) | Page using the **Product Categories List** block (or a custom page template looping `get_terms('product_cat')`) | |
+| `/category/[slug]` | 🚧 (3) | `taxonomy-product_cat.php` / `taxonomy-product_cat.html` | Woo's default base is `/product-category/`. Changing it to `category` in Settings → Permalinks clashes with blog post categories; only do it if the site has no blog. Otherwise keep the default and add a redirect. |
+| `/brands` | 🚧 (3) | Page with the `[product_brand_list]` shortcode or a custom loop over `product_brand` terms | Brands are part of WooCommerce core since 9.6. |
+| `/brand/[slug]` | 🚧 (3) | `taxonomy-product_brand.php` / `taxonomy-product_brand.html` | Default brand base is `/brand/`, which matches. |
+| `/deals` | 🚧 (3) | Page with the **On Sale Products** block (or `[sale_products orderby="…"]`) | Sorting by discount % needs a small `pre_get_posts` / meta query or a computed meta field. |
+| `/cart` + mini-cart drawer | 🚧 (5) | Cart page: **Cart block** or `[woocommerce_cart]`; drawer: **Mini-Cart block** or a custom drawer fed by cart fragments | |
+| `/checkout` | 🚧 (5) | Checkout page: classic `[woocommerce_checkout]` recommended (see §6) | |
+| `/order-success` | 🚧 (5) | Checkout endpoint `order-received` → `woocommerce/checkout/thankyou.php` | URL becomes `/checkout/order-received/{id}/?key=…`. |
+| `/contact` | 🚧 (7) | Page + forms plugin | |
+| `/wishlist` | 🚧 (7) | Wishlist plugin page | |
+| `/about`, `/faq`, `/shipping-returns` | 🚧 (7) | Normal pages (FAQ accordion: core **Details** block) | |
+| `/privacy`, `/terms` | 🚧 (7) | Settings → Privacy page; WooCommerce → Settings → Advanced → Terms and conditions page | |
+| 404 | 🚧 (7) | `404.php` / `templates/404.html` | |
+| Header, footer, announcement bar | ✅ (1) | `header.php` / `footer.php` or `parts/header.html` / `parts/footer.html` | Nav from Appearance → Menus (classic) or Navigation block. Announcement text from the Customizer or an options field. |
+| Search overlay | ✅ shell (1), results 🚧 (2) | Product search `/?s=term&post_type=product` | Instant results: Store API `GET /wp-json/wc/store/v1/products?search=term&per_page=6`. |
+| Theme toggle (light/dark) | ✅ (1) | Same inline script printed in `wp_head` at priority 1 + the same toggle button | See `src/components/layout/theme-script.tsx`. Storage key `lzzy-theme`. |
+
+## 2. Field mapping (`WooProduct` → WP admin)
+
+The demo's types in `src/types/woo.ts` (🚧 Phase 2) mirror the WooCommerce REST API v3 product object, so the
+headless route needs no data reshaping.
+
+| Field | Where it is set in WP admin |
+|---|---|
+| `id`, `slug`, `date_created`, `status` | Automatic / Publish box. Slug is the product permalink. |
+| `name` | Product title. |
+| `sku` | Product data → **Inventory** tab → SKU. |
+| `type` | Product data dropdown (Simple / Variable). |
+| `featured` | Star icon in Products list, or Publish box → Catalog visibility → "This is a featured product". |
+| `short_description` | **Product short description** box (below the editor). HTML allowed. |
+| `description` | Main editor. HTML allowed. |
+| `regular_price`, `sale_price` | **General** tab. Woo stores prices as strings; `sale_price` is `""` when not on sale. |
+| `date_on_sale_to` | **General** tab → "Schedule" link under Sale price. Drives the countdown. |
+| `manage_stock`, `stock_quantity`, `stock_status` | **Inventory** tab → "Track stock quantity", Quantity, Stock status. |
+| `low_stock_amount` | **Inventory** tab → "Low stock threshold" (store default: WooCommerce → Settings → Products → Inventory). Set to 5. |
+| `categories` | **Product categories** box. Category image + description: Products → Categories. |
+| `tags` | **Product tags** box. |
+| `brands` | **Brands** box (WooCommerce core). Brand description/logo: Products → Brands. |
+| `attributes` | **Attributes** tab. Create global attributes first under Products → Attributes (e.g. Connectivity, Switch type, DPI) so they can be used as shop filters. Tick "Visible on the product page". |
+| `images` | **Product image** (= `images[0]`, main) and **Product gallery** (`images[1]` is the hover image on cards). Alt text from the Media Library. |
+| `average_rating`, `rating_count` | Calculated by WooCommerce from approved reviews. |
+| `related_ids` | Calculated by WooCommerce (same category/tags). Manual control: **Linked Products** tab → Upsells / Cross-sells. |
+| `meta_data.warranty` | Custom field (ACF text field `warranty`, or a native custom field). |
+| `meta_data.story` | Custom field holding the story panels for the pinned product-page section. ACF repeater `story` with `title`, `body` (ACF Pro), or a JSON string in a plain meta field. |
+
+## 3. Plugins (keep the list short)
+
+| Plugin | Purpose | Needed? |
+|---|---|---|
+| **WooCommerce** | Store, products, cart, checkout, orders, reviews, Brands (core since 9.6), Cash on Delivery (built in). | Required |
+| **LiteSpeed Cache** | Page cache, CSS/JS optimisation, WebP; Hostinger runs LiteSpeed servers. | Required |
+| **Rank Math** *or* **Yoast SEO** | Sitemaps, meta, Product schema. Pick one. | Required |
+| A WhatsApp order button plugin (e.g. "Click to Chat") | "Order on WhatsApp" with a pre-filled product/cart message. Could also be ~30 lines of theme PHP instead, see `whatsappLink()` in `src/config/site.ts`. | Optional |
+| A wishlist plugin (e.g. "TI WooCommerce Wishlist" or "YITH WooCommerce Wishlist") | `/wishlist`, heart buttons. | Optional |
+| A "Back In Stock Notifier"-type plugin | "Notify me" form on out-of-stock products, emails when restocked. | Recommended |
+| A forms plugin (WPForms Lite, Fluent Forms or Contact Form 7) | Contact form, newsletter. | Required for contact |
+| ACF (Advanced Custom Fields) | Warranty and story fields (§2). Free version is enough unless a repeater is used. | Recommended |
+| Reviews plugin | Not needed: WooCommerce reviews + "verified owner" label cover the demo's features. | No |
+
+## 4. Porting GSAP
+
+🚧 Finalised in Phase 6. Plan:
+
+- Ship **GSAP, ScrollTrigger, Flip, SplitText and Lenis as local files** inside the theme (`assets/vendor/`), not from
+  a CDN. Enqueue them in `functions.php` with `wp_enqueue_script(…, ['in_footer' => true, 'strategy' => 'defer'])`.
+- One file, `assets/js/lzzy-motion.js`, initialises everything from `data-anim` attributes so PHP templates only need
+  the same markup hooks as the React components:
+
+| Attribute | Effect | Used in (demo component → WP template) |
+|---|---|---|
+| `data-anim="reveal"` | Heading slides up 24px + fades; children with `data-anim-item` stagger 0.06s. Once. | All sections → every template 🚧 |
+| `data-anim="parallax"` + `data-depth="0.2"` on layers | Hero depth planes. | Hero → `front-page.php` 🚧 |
+| `data-anim="flip-grid"` + `data-flip-id` on items | Flip reordering when filters change. | Shop grid → `archive-product.php` 🚧 |
+| `data-anim="fly-to-cart"` + `data-fly-source` image | Image flies to the header cart. | Product card / buy box → `content-product.php`, `single-product.php` 🚧 |
+| `data-cart-icon`, `data-cart-count` | Fly-to-cart target and bouncing counter. | Header ✅ → `header.php` |
+| `data-anim="story"` | Pinned product story (desktop). | Product page → `single-product.php` 🚧 |
+| `data-count-to="26000"` | Number counts up when visible. | Spec table → `single-product.php` 🚧 |
+
+- Fly-to-cart hooks into WooCommerce's jQuery event:
+  `jQuery(document.body).on('added_to_cart', (e, fragments, hash, $button) => { … })`. The header counter is refreshed
+  through **cart fragments** (`woocommerce_add_to_cart_fragments` filter returning the `[data-cart-count]` markup).
+- Always check `prefers-reduced-motion` first and skip Lenis and all movement when it is set.
+
+## 5. Stock setup
+
+🚧 Detailed in Phase 5. Summary:
+
+1. WooCommerce → Settings → Products → Inventory: **Enable stock management**, **Low stock threshold = 5**,
+   **Out of stock threshold = 0**, choose whether to hide out-of-stock items (the demo shows them with a badge and
+   "Notify me", so leave "Hide out of stock items" **off**).
+2. Each product: Inventory tab → Track stock quantity → set quantity.
+3. "Notify me" → Back In Stock Notifier plugin.
+4. The demo's cart/checkout re-checks (`getStock()`) map to WooCommerce's own validation: Woo re-validates stock when
+   the cart loads and again when the order is placed, and shows notices. Headless route: the Store API returns errors
+   on `POST /cart/add-item` and `POST /checkout` when stock is short.
+
+## 6. Cash on Delivery setup
+
+1. WooCommerce → Settings → **Payments** → enable **Cash on delivery**; disable every other method.
+   Title "Cash on Delivery", description "Pay when you receive your order".
+2. Optional COD fee: a small snippet or a "payment gateway fees" plugin. The demo has no COD fee.
+3. WooCommerce → Settings → **Shipping** → add zone **Pakistan** (region: Pakistan):
+   - Flat rate **Rs 250**
+   - Free shipping with "A minimum order amount" of **Rs 10,000** (hide flat rate when free shipping is available).
+4. General settings: currency **Pakistani rupee (PKR)**, 0 decimals, thousand separator `,`, currency position "Left
+   with space". WooCommerce's default PKR symbol is `₨`; to match the demo's `Rs 24,900`, filter
+   `woocommerce_currency_symbol` to return `Rs` for `PKR`.
+5. Checkout fields: phone required, email optional, city as a select of major Pakistani cities + "Other", landmark and
+   notes optional. Easiest with the **classic checkout** (`[woocommerce_checkout]`) and the
+   `woocommerce_checkout_fields` filter (or a checkout field editor plugin). The block checkout makes turning city into
+   a select harder.
+6. Phone validation: `03XXXXXXXXX` or `+923XXXXXXXXX` via `woocommerce_after_checkout_validation`.
+
+## 7. Hostinger tips
+
+- hPanel → Websites → install **WordPress** with the WooCommerce preset.
+- Use **PHP 8.2+** (hPanel → Advanced → PHP Configuration).
+- Enable the free **SSL** and force HTTPS.
+- **LiteSpeed Cache** plugin on; turn on image WebP conversion and lazy load in its settings.
+- **Daily backups** (included on Business and higher plans) and take a manual backup before plugin updates.
+- Build on a **staging site** first (hPanel → WordPress → Staging), push to live when approved.
+- Upload images as WebP, 1600×1600 for products (see `scripts/image-prompts.md`, 🚧 Phase 2).
+- Cloudflare is optional; if used, keep LiteSpeed Cache's page cache and use Cloudflare only for DNS/CDN.
+
+## 8. Two conversion routes (decide with the client)
+
+### A. WooCommerce theme (default plan)
+
+Port the components into a custom classic or block theme; everything runs on ordinary WordPress hosting.
+
+- **Pros:** one system to host and update; every WooCommerce plugin works (payments, shipping, wishlist, notify-me,
+  SEO); client edits products and pages in the normal admin; cheapest Hostinger plan works.
+- **Cons:** React components become PHP templates (markup and Tailwind classes carry over, logic is rewritten);
+  animations move to `lzzy-motion.js`; filters use WooCommerce's query args and page reloads unless an AJAX filter
+  plugin is added.
+- **Effort:** roughly 3–4 weeks for one developer (theme + templates 2 weeks, checkout/stock/COD 0.5–1 week,
+  motion port and QA 1 week).
+
+### B. Headless
+
+Keep this Next.js app; point `src/lib/api.ts` at the **WooCommerce Store API** (`/wp-json/wc/store/v1`).
+Host Next.js as a **Node.js web app** on Hostinger (available on Business web hosting and Cloud plans; confirm on the
+client's plan) and WordPress on a subdomain such as `admin.lzzy.tech`.
+
+- **Pros:** the demo's UI, animations and filtering stay exactly as built; fastest frontend; page code does not change
+  because all data goes through `src/lib/api.ts`.
+- **Cons:** two apps to host and maintain; cart/checkout must use the Store API with a `Cart-Token` header; many
+  WooCommerce plugins only affect the PHP frontend (wishlist, notify-me, WhatsApp buttons need small API
+  equivalents); preview and SEO plugins need extra wiring.
+- **Effort:** roughly 2–3 weeks (API wiring 1 week, cart/checkout with Store API 1 week, hosting and QA 0.5–1 week).
+
+## 9. Changelog
+
+| Date | Phase | Change |
+|---|---|---|
+| 2026-12-09 | 1 · Foundation | New project `lzzy-store` created from scratch (create-next-app 15, React 19, TypeScript, Tailwind 4, App Router) with all starter content removed. Design tokens (`--lz-*` CSS variables + Tailwind 4 `@theme`), light/dark theme with no-flash inline script and header toggle, Manrope + DM Sans, inline `<Logo />` from the brand mark, brand files in `public/brand/`, icon + apple icon. Layout: announcement bar, sticky header (nav, search, theme, cart count), full-height mobile drawer, search overlay shell, charcoal footer. `src/config/site.ts` (WhatsApp number, contact, shipping). Minimal persisted cart store for the header count. Temporary design-token preview as the home page. |

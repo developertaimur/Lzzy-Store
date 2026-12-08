@@ -1,0 +1,64 @@
+# Lzzy Tech — storefront (`lzzy-store`)
+
+Frontend-only Next.js storefront for **Lzzy Tech**, a computer accessories shop in Pakistan. It is a client demo that
+will later be converted to **WordPress + WooCommerce on Hostinger**; every data shape and page maps to WooCommerce.
+See [`WORDPRESS-NOTES.md`](./WORDPRESS-NOTES.md) for the conversion guide.
+
+Stack: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, Zustand, GSAP + Lenis, react-hook-form + zod,
+lucide-react.
+
+## Requirements
+
+- Node.js 20.9 or newer
+- npm
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server (Turbopack) |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | ESLint |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+
+## Structure
+
+| Folder | Contents |
+|---|---|
+| `src/app` | Pages (App Router), root layout, `globals.css` with all design tokens |
+| `src/components/layout` | Header, mobile menu, search overlay, footer, announcement bar, logo, theme toggle |
+| `src/components/{product,shop,cart,checkout,ui,motion}` | Feature components (added phase by phase) |
+| `src/config/site.ts` | Store settings: **WhatsApp number**, contact details, delivery fee and free-delivery threshold, navigation |
+| `src/lib` | Helpers and hooks |
+| `src/store` | Zustand stores (cart, UI panels) |
+| `src/data`, `src/types` | Demo catalogue and WooCommerce-shaped types (Phase 2) |
+| `public/brand` | Logo files (SVG + PNG, light and dark) |
+
+## Design system
+
+- Theme colors are CSS variables (`--lz-*`) in `src/app/globals.css`, exposed to Tailwind 4 through `@theme` as
+  `bg`, `surface`, `surface-2`, `ink`, `muted`, `line`, `olive`, `olive-ink`, `sale`, `success`. The dark theme swaps the
+  variables under `.dark`. Charcoal sections (hero, footer, deal banner) use fixed `charcoal` / `ivory` colors.
+- Type: Manrope (headings) and DM Sans (body). `text-sm … text-4xl` = 14 / 16 / 18 / 24 / 32 / 48 / 72; `text-xs` = 12.
+- Shapes: `rounded-card` (14px), `rounded-pill`, 1px `line` borders, `shadow-soft` on hover only.
+- Buttons: `btn` plus `btn-primary`, `btn-olive`, `btn-outline` or `btn-on-dark`.
+
+## Demo guide
+
+- **Theme toggle:** moon/sun icon in the header (also in the mobile menu). The first visit follows the system setting;
+  the choice is remembered in `localStorage` (`lzzy-theme`) and applied before the first paint, so there is no flash.
+- **Search:** the search icon opens the search panel; Enter goes to `/shop?q=…`.
+- Stock simulator, animations and WhatsApp ordering are added in later phases and documented here.
+
+## Frontend-only boundary
+
+No backend, database, authentication, payment gateway, email or shipping integration. Payment is Cash on Delivery
+only. Forms validate and store locally. All catalogue content is demo data; no brand partnership is implied.
