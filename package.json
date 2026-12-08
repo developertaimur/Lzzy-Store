@@ -3,11 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/build-image-manifest.mjs",
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/build-image-manifest.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "images:manifest": "node scripts/build-image-manifest.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

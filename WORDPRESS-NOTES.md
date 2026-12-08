@@ -35,13 +35,15 @@ variable block into `style.css` and reuse the Tailwind classes by compiling Tail
 | `/privacy`, `/terms` | 🚧 (7) | Settings → Privacy page; WooCommerce → Settings → Advanced → Terms and conditions page | |
 | 404 | 🚧 (7) | `404.php` / `templates/404.html` | |
 | Header, footer, announcement bar | ✅ (1) | `header.php` / `footer.php` or `parts/header.html` / `parts/footer.html` | Nav from Appearance → Menus (classic) or Navigation block. Announcement text from the Customizer or an options field. |
-| Search overlay | ✅ shell (1), results 🚧 (2) | Product search `/?s=term&post_type=product` | Instant results: Store API `GET /wp-json/wc/store/v1/products?search=term&per_page=6`. |
+| Search overlay | ✅ (1, 2) | Product search `/?s=term&post_type=product` | Instant results (name, brand, category, price; arrow keys move through them): Store API `GET /wp-json/wc/store/v1/products?search=term&per_page=6`. In a classic theme use a small `admin-ajax`/REST endpoint, or a plugin such as FiboSearch. |
 | Theme toggle (light/dark) | ✅ (1) | Same inline script printed in `wp_head` at priority 1 + the same toggle button | See `src/components/layout/theme-script.tsx`. Storage key `lzzy-theme`. |
 
 ## 2. Field mapping (`WooProduct` → WP admin)
 
-The demo's types in `src/types/woo.ts` (🚧 Phase 2) mirror the WooCommerce REST API v3 product object, so the
-headless route needs no data reshaping.
+The demo's types in `src/types/woo.ts` ✅ mirror the WooCommerce REST API v3 product object, so the headless route
+needs no data reshaping. The 30 demo products live in `src/data/catalogue-content.ts` (copy) and are turned into Woo
+objects by `src/data/catalogue.ts`, which also derives what WooCommerce calculates itself (ratings, related ids,
+term counts). To import them into WooCommerce, export `products` to CSV and use Products → Import.
 
 | Field | Where it is set in WP admin |
 |---|---|
@@ -65,6 +67,28 @@ headless route needs no data reshaping.
 | `related_ids` | Calculated by WooCommerce (same category/tags). Manual control: **Linked Products** tab → Upsells / Cross-sells. |
 | `meta_data.warranty` | Custom field (ACF text field `warranty`, or a native custom field). |
 | `meta_data.story` | Custom field holding the story panels for the pinned product-page section. ACF repeater `story` with `title`, `body` (ACF Pro), or a JSON string in a plain meta field. |
+| `meta_data.highlights` | Custom field for the 2–3 big numbers in the spec reveal (e.g. `26000` DPI). ACF repeater `highlights` with `label`, `value`, `suffix`, or a JSON string. |
+| Attributes `pa_connectivity`, `pa_colour` | **Global** attributes (Products → Attributes: "Connectivity" with terms Wired / 2.4 GHz wireless / Bluetooth, "Colour" with Black / White / Grey / Olive). These are the shop filters. Every other spec row (DPI, switch type, warranty, in the box…) is a **custom product attribute** (id 0 in the API), shown in the Specifications tab. |
+
+**Data layer (`src/lib/api.ts`) ✅.** Every page reads data through these functions only. Headless mapping:
+
+| Function | WooCommerce endpoint |
+|---|---|
+| `getProducts(query)` | Store API `GET /products` with `category`, `brand`, `search`, `min_price`, `max_price`, `stock_status[]=instock`, `on_sale`, `attributes[][attribute]=pa_…&attributes[][slug]=…`, `orderby`/`order`, `page`, `per_page`, `include`. Prices from the Store API are in minor units (`prices.price` / 10^`currency_minor_unit`). |
+| `getProduct(slug)` | Store API `GET /products?slug=…` (or REST v3 `GET /products?slug=…`) |
+| `getCollectionData(scope)` | Store API `GET /products/collection-data?calculate_price_range=true&calculate_attribute_counts[]=…` |
+| `getCategories()`, `getBrands()` | Store API `GET /products/categories`, REST v3 `GET /products/brands` |
+| `getReviews(id)` | Store API `GET /products/reviews?product_id=…` |
+| `getStock(ids)` | Store API `GET /products?include=…` (read `is_in_stock`, `low_stock_remaining`) or REST v3 `stock_quantity` |
+| `createOrder(payload)` | Store API `POST /cart/add-item` per line, then `POST /checkout` with `payment_method: "cod"` |
+
+Sort options map to `orderby`: featured → `menu_order` (or a featured-first meta query), newest → `date`, price → `price`
+(`order=asc/desc`), rating → `rating`, discount → custom (see `/deals` row above).
+
+**Product images.** `ProductImage` shows the photo when `/public/products/<slug>-1.webp` (main) and `-2.webp` (hover)
+exist, and a calm placeholder (category icon + name) otherwise. `npm run dev`/`build` regenerate
+`src/data/image-manifest.ts` so missing files never 404. Prompts and the photo brief for every product are in
+`scripts/image-prompts.md` ✅. In WordPress these become the Product image and the first Gallery image.
 
 ## 3. Plugins (keep the list short)
 
@@ -142,7 +166,7 @@ headless route needs no data reshaping.
 - **LiteSpeed Cache** plugin on; turn on image WebP conversion and lazy load in its settings.
 - **Daily backups** (included on Business and higher plans) and take a manual backup before plugin updates.
 - Build on a **staging site** first (hPanel → WordPress → Staging), push to live when approved.
-- Upload images as WebP, 1600×1600 for products (see `scripts/image-prompts.md`, 🚧 Phase 2).
+- Upload images as WebP, 1600×1600 for products, 1600×1200 for category covers (see `scripts/image-prompts.md`).
 - Cloudflare is optional; if used, keep LiteSpeed Cache's page cache and use Cloudflare only for DNS/CDN.
 
 ## 8. Two conversion routes (decide with the client)
@@ -177,3 +201,4 @@ client's plan) and WordPress on a subdomain such as `admin.lzzy.tech`.
 | Date | Phase | Change |
 |---|---|---|
 | 2026-12-09 | 1 · Foundation | New project `lzzy-store` created from scratch (create-next-app 15, React 19, TypeScript, Tailwind 4, App Router) with all starter content removed. Design tokens (`--lz-*` CSS variables + Tailwind 4 `@theme`), light/dark theme with no-flash inline script and header toggle, Manrope + DM Sans, inline `<Logo />` from the brand mark, brand files in `public/brand/`, icon + apple icon. Layout: announcement bar, sticky header (nav, search, theme, cart count), full-height mobile drawer, search overlay shell, charcoal footer. `src/config/site.ts` (WhatsApp number, contact, shipping). Minimal persisted cart store for the header count. Temporary design-token preview as the home page. |
+| 2026-12-09 | 2 · Data | WooCommerce types (`src/types/woo.ts`), 30-product demo catalogue across 9 categories and 19 brands with specs, story panels, highlights and 87 reviews (`src/data/`), global attributes `pa_connectivity` / `pa_colour`, rolling deal-of-the-week deadline. `src/lib/api.ts` as the single data layer (filtering, sorting, facets with counts, stock re-check, COD order creation). Price helpers (`Rs 24,900`), stock helpers (in / low ≤5 / out), `?debugStock=1` stock-override storage. Product image component with placeholders and an image manifest so missing photos never 404. `scripts/image-prompts.md`. Search overlay instant results. |

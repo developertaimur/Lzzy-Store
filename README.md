@@ -28,6 +28,7 @@ npm run dev        # http://localhost:3000
 | `npm run lint` | ESLint |
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
+| `npm run images:manifest` | Re-scan `public/products` and `public/categories` (runs automatically before `dev` and `build`) |
 
 ## Structure
 
@@ -37,9 +38,10 @@ npm run dev        # http://localhost:3000
 | `src/components/layout` | Header, mobile menu, search overlay, footer, announcement bar, logo, theme toggle |
 | `src/components/{product,shop,cart,checkout,ui,motion}` | Feature components (added phase by phase) |
 | `src/config/site.ts` | Store settings: **WhatsApp number**, contact details, delivery fee and free-delivery threshold, navigation |
-| `src/lib` | Helpers and hooks |
+| `src/lib` | `api.ts` (the only data layer), price, stock and stock-simulator helpers, hooks |
 | `src/store` | Zustand stores (cart, UI panels) |
-| `src/data`, `src/types` | Demo catalogue and WooCommerce-shaped types (Phase 2) |
+| `src/data`, `src/types` | Demo catalogue (30 products, 9 categories, 19 brands, reviews) and WooCommerce-shaped types |
+| `scripts` | Image manifest generator, `image-prompts.md` (photo brief and AI prompts for every product image) |
 | `public/brand` | Logo files (SVG + PNG, light and dark) |
 
 ## Design system
@@ -55,7 +57,10 @@ npm run dev        # http://localhost:3000
 
 - **Theme toggle:** moon/sun icon in the header (also in the mobile menu). The first visit follows the system setting;
   the choice is remembered in `localStorage` (`lzzy-theme`) and applied before the first paint, so there is no flash.
-- **Search:** the search icon opens the search panel; Enter goes to `/shop?q=…`.
+- **Search:** the search icon opens the search panel. Type two letters for instant results (name, brand, category,
+  price; arrow keys move through them); Enter goes to `/shop?q=…`.
+- **Product photos:** none are bundled. Cards show a calm placeholder until you add
+  `public/products/<slug>-1.webp` and `-2.webp` (see `scripts/image-prompts.md`), then restart `npm run dev`.
 - Stock simulator, animations and WhatsApp ordering are added in later phases and documented here.
 
 ## Frontend-only boundary
