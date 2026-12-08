@@ -68,7 +68,11 @@ npm run dev        # http://localhost:3000
   the round + button. Sold-out products show “Notify me” (email or `03XXXXXXXXX`). The heart saves to the wishlist.
 - **Categories, brands, deals:** `/categories`, `/category/keyboards`, `/brands`, `/brand/logitech`, `/deals`
   (Deal of the week countdown to Sunday midnight, Pakistan time).
-- Stock simulator, animations and WhatsApp ordering are added in later phases and documented here.
+- **Product page (`/product/keychron-k2-pro`):** click a thumbnail or swipe the image; hover the image to zoom; click
+  it for full screen (← → keys, Escape). The quantity stepper stops at the stock (try `/product/logitech-mx-master-3s`,
+  2 left). “Order on WhatsApp” opens a pre-filled message. Reviews tab: rating breakdown and a review form that saves
+  in this browser only. “Recently viewed” appears after you open a second product.
+- Stock simulator, animations, cart and checkout are added in later phases and documented here.
 
 ## Frontend-only boundary
 

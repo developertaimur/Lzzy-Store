@@ -280,3 +280,36 @@
 .lz-toast {
   animation: lz-toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Product description HTML from WooCommerce (paragraphs and lists). */
+.prose-lz {
+  color: var(--lz-ink);
+  line-height: 1.7;
+}
+.prose-lz > * + * {
+  margin-top: 1em;
+}
+.prose-lz ul {
+  list-style: none;
+  padding: 0;
+}
+.prose-lz li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+.prose-lz li + li {
+  margin-top: 0.4em;
+}
+.prose-lz li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.7em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--lz-olive);
+}
+.prose-lz strong {
+  font-weight: 600;
+}

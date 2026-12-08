@@ -20,7 +20,7 @@ variable block into `style.css` and reuse the Tailwind classes by compiling Tail
 |---|---|---|---|
 | `/` | 🚧 (6, 7) | Static front page → `front-page.php` (classic) or `templates/front-page.html` (block theme) | Sections become template parts: hero, trust strip, categories, featured, deal banner, new arrivals, brands, bundle, reviews, newsletter. |
 | `/shop` | ✅ (3) | Shop page → `woocommerce/archive-product.php` / `archive-product.html` | Filters live in the URL (see “Shop filters” below). Block theme: **Product Collection** block + **Product Filters** block (category, brand, price, stock status, attribute, active filters). Classic theme: the same widgets in a sidebar; a bottom-sheet wrapper on mobile is ~40 lines of JS. |
-| `/product/[slug]` | 🚧 (4) | `woocommerce/single-product.php` / `single-product.html` | WooCommerce's default product base is already `/product/`. |
+| `/product/[slug]` | ✅ (4) | `woocommerce/single-product.php` / `single-product.html` | WooCommerce's default product base is already `/product/`. Statically generated for all products. See “Product page” below. |
 | `/categories` | ✅ (3) | Page using the **Product Categories List** block (or a custom page template looping `get_terms('product_cat')`) | |
 | `/category/[slug]` | ✅ (3) | `taxonomy-product_cat.php` / `taxonomy-product_cat.html` | Woo's default base is `/product-category/`. Changing it to `category` in Settings → Permalinks clashes with blog post categories; only do it if the site has no blog. Otherwise keep the default and add a redirect. |
 | `/brands` | ✅ (3) | Page with the `[product_brand_list]` shortcode or a custom loop over `product_brand` terms | Brands are part of WooCommerce core since 9.6. |
@@ -62,6 +62,25 @@ the back button work.
 only), wishlist heart, sale % / “Only N left” / “Sold out” badges, slide-up “Add to cart” bar on desktop, round
 add button on touch, “Notify me” when out of stock. Add to cart respects stock (WooCommerce does the same
 server-side) and is announced in an aria-live toast.
+
+**Product page (✅ Phase 4)** → `single-product.php` (classic) or `single-product.html` (block theme):
+
+| Demo part | WooCommerce |
+|---|---|
+| Gallery: swipe, thumbnails, hover zoom, lightbox | Built in. In `functions.php`: `add_theme_support('wc-product-gallery-zoom')`, `'wc-product-gallery-lightbox'`, `'wc-product-gallery-slider'`. Restyle the thumbnails with the same classes. |
+| Title, brand, rating link, price, saving badge | `woocommerce_single_product_summary` hooks (title 5, rating 10, price 10). Saving badge: filter `woocommerce_get_price_html`. |
+| Stock line (in / “Only N left” / out) | `woocommerce_get_stock_html` filter; low stock uses the product’s Low stock threshold (5). |
+| Quantity stepper capped at stock | Core quantity input already sets `max` to stock; add the −/+ buttons with ~20 lines of JS. |
+| Add to cart / Buy now | Core add-to-cart form. Buy now = a second submit button that adds then redirects to checkout (`woocommerce_add_to_cart_redirect` when `$_REQUEST['buy-now']` is set). |
+| Order on WhatsApp | `wa.me` link built from the product title, quantity and permalink (see `src/lib/whatsapp.ts` for the message format). |
+| Delivery / COD / warranty / replacement list | Static template part; warranty from the `warranty` custom field. |
+| Tabs: Description, Specifications, Reviews | Core tabs via `woocommerce_product_tabs`: rename “Additional information” to “Specifications”. Specifications = product attributes. |
+| Reviews: breakdown, verified buyer, form | Core reviews (`comments.php` in the WooCommerce templates). “Verified owner” label is core (Settings → Products → Reviews). The demo form saves to this browser only; WordPress saves it as a pending comment. |
+| “At a glance” numbers, story panels | ACF fields `highlights` and `story` (§2), rendered after the summary. |
+| You may also like | Core related products (`woocommerce_output_related_products_args`: 4 columns). |
+| Recently viewed | Core **Recently Viewed Products** block, or a cookie list (`woocommerce_recently_viewed` is set by the Recently Viewed widget). |
+| Product + BreadcrumbList JSON-LD | WooCommerce prints Product schema; Rank Math / Yoast add BreadcrumbList. Disable duplicates in the SEO plugin. |
+| Notify me (out of stock) | Back In Stock Notifier plugin form in place of the add-to-cart form. |
 
 ## 2. Field mapping (`WooProduct` → WP admin)
 
@@ -228,3 +247,4 @@ client's plan) and WordPress on a subdomain such as `admin.lzzy.tech`.
 | 2026-12-09 | 1 · Foundation | New project `lzzy-store` created from scratch (create-next-app 15, React 19, TypeScript, Tailwind 4, App Router) with all starter content removed. Design tokens (`--lz-*` CSS variables + Tailwind 4 `@theme`), light/dark theme with no-flash inline script and header toggle, Manrope + DM Sans, inline `<Logo />` from the brand mark, brand files in `public/brand/`, icon + apple icon. Layout: announcement bar, sticky header (nav, search, theme, cart count), full-height mobile drawer, search overlay shell, charcoal footer. `src/config/site.ts` (WhatsApp number, contact, shipping). Minimal persisted cart store for the header count. Temporary design-token preview as the home page. |
 | 2026-12-09 | 2 · Data | WooCommerce types (`src/types/woo.ts`), 30-product demo catalogue across 9 categories and 19 brands with specs, story panels, highlights and 87 reviews (`src/data/`), global attributes `pa_connectivity` / `pa_colour`, rolling deal-of-the-week deadline. `src/lib/api.ts` as the single data layer (filtering, sorting, facets with counts, stock re-check, COD order creation). Price helpers (`Rs 24,900`), stock helpers (in / low ≤5 / out), `?debugStock=1` stock-override storage. Product image component with placeholders and an image manifest so missing photos never 404. `scripts/image-prompts.md`. Search overlay instant results. |
 | 2026-12-09 | 3 · Catalogue | Product card (hover image swap on mouse devices, slide-up add bar, wishlist heart, sale / low-stock / sold-out badges, Notify me). Shop with URL-held filters (category, brand, dual price slider + number fields, in stock, on sale, connectivity, colour), sort (featured, newest, price, rating, discount), search box, active chips with Clear all, live result count, Load more with focus management, bottom-sheet filters on mobile. `/categories`, `/category/[slug]` and `/brand/[slug]` with charcoal heroes, `/brands`, `/deals` with the Deal of the week countdown. Wishlist, notify, recently viewed and toast stores; accessible `Sheet` dialog; aria-live toasts; breadcrumbs with BreadcrumbList JSON-LD. |
+| 2026-12-09 | 4 · Product page | Statically generated product pages: swipeable gallery with thumbnails, hover zoom and a keyboard/swipe lightbox; buy box with live stock re-check (and `?debugStock` overrides), quantity stepper capped at stock, Add to cart, Buy now, Order on WhatsApp, Notify me; delivery / COD / warranty / replacement info; “At a glance” highlights; story section (sticky on desktop); ARIA tabs for Description, Specifications and Reviews (rating breakdown, local-only review form); related products; recently viewed; Product and BreadcrumbList JSON-LD; per-product metadata. |
