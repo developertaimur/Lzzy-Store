@@ -79,7 +79,7 @@ export function QuantityStepper({
             onChange(clamp(value - 1));
           }
         }}
-        className="w-9 bg-transparent text-center font-display text-base font-bold tabular-nums text-ink outline-offset-0"
+        className="h-full w-11 self-stretch bg-transparent text-center font-display text-base font-bold tabular-nums text-ink outline-offset-0"
       />
       <button
         type="button"

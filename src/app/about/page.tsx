@@ -5,13 +5,13 @@ import { SITE } from "@/config/site";
 import { CITIES } from "@/config/cities";
 import { getBrands, getProducts, getReviews } from "@/lib/api";
 import { PageIntro } from "@/components/ui/page-intro";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About us",
-  description:
-    "Lzzy Tech is a small Lahore team selling keyboards, mice, headsets and monitors we would use ourselves, with Cash on Delivery across Pakistan.",
-  alternates: { canonical: "/about" },
-};
+  description: "Lzzy Tech is a small Lahore team selling keyboards, mice, headsets and monitors we would use ourselves, with Cash on Delivery across Pakistan.",
+  path: "/about",
+});
 
 const VALUES: { icon: LucideIcon; title: string; body: string }[] = [
   {

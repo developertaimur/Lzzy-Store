@@ -6,12 +6,13 @@ import { whatsappLink } from "@/config/site";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageIntro } from "@/components/ui/page-intro";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "FAQ",
   description: "Cash on Delivery, delivery times and fees, warranty, 7-day replacement and stock questions, answered.",
-  alternates: { canonical: "/faq" },
-};
+  path: "/faq",
+});
 
 /** Native <details> accordion: works without JavaScript, keyboard and screen-reader friendly by default. */
 export default function FaqPage() {

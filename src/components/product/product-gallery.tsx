@@ -71,7 +71,7 @@ export function ProductGallery({ images, name, category }: GalleryProps) {
                 onClick={() => setLightbox(index)}
                 onMouseMove={(event) => onMove(event, index)}
                 onMouseLeave={() => setZoom(null)}
-                aria-label={`Open image ${index + 1} of ${images.length} full screen`}
+                aria-label={`${name}, image ${index + 1} of ${images.length}: open full screen`}
                 className="absolute inset-0 cursor-zoom-in overflow-hidden"
               >
                 <span

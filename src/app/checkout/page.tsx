@@ -10,8 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function CheckoutPage() {
+  // Content loads from this browser after hydration; the min height keeps the footer from jumping.
   return (
-    <div className="container-page pb-20 pt-5 lg:pt-8">
+    <div className="container-page min-h-[calc(100dvh-var(--lz-header-h))] pb-20 pt-5 lg:pt-8">
       <Breadcrumbs items={[{ label: "Cart", href: "/cart" }, { label: "Checkout" }]} />
       <div className="mb-6 mt-4 flex flex-wrap items-end justify-between gap-3 lg:mb-10">
         <h1 className="text-2xl sm:text-3xl">Checkout</h1>

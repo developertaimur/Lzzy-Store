@@ -7,12 +7,13 @@ import { ContactForm } from "@/components/ui/contact-form";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageIntro } from "@/components/ui/page-intro";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact us",
   description: `WhatsApp, call or visit Lzzy Tech in Lahore. ${CONTACT.hours}.`,
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`;
 

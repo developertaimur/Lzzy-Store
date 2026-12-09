@@ -1,25 +1,16 @@
-import { Star } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-/** Five stars filled to `rating` (0–5, halves rounded to the nearest 0.5). Purely visual; pass a text label alongside. */
+/**
+ * Five stars filled to `rating` (0–5, rounded to the nearest half). Purely visual; pass a text label alongside.
+ * One masked element (`.lz-stars` in globals.css) instead of ten SVG icons, which keeps grids light.
+ */
 export function RatingStars({ rating, className, size = "sm" }: { rating: number; className?: string; size?: "sm" | "md" }) {
-  const rounded = Math.round(rating * 2) / 2;
-  const iconClass = size === "sm" ? "h-3.5 w-3.5" : "h-4.5 w-4.5";
+  const rounded = Math.max(0, Math.min(5, Math.round(rating * 2) / 2));
+  // Stars are 24 units wide with a 2-unit gap (130 units for five), so a half star ends at its centre.
+  const width = ((Math.floor(rounded) * 26 + (rounded % 1 ? 12 : 0)) / 130) * 100;
   return (
-    <span className={cn("inline-flex items-center gap-0.5", className)} aria-hidden="true">
-      {[1, 2, 3, 4, 5].map((n) => {
-        const fill = rounded >= n ? 1 : rounded >= n - 0.5 ? 0.5 : 0;
-        return (
-          <span key={n} className={cn("relative inline-block", iconClass)}>
-            <Star className={cn("absolute inset-0 text-line", iconClass)} strokeWidth={1.5} fill="currentColor" />
-            {fill > 0 && (
-              <span className="absolute inset-0 overflow-hidden" style={{ width: fill === 1 ? "100%" : "50%" }}>
-                <Star className={cn("text-olive", iconClass)} strokeWidth={1.5} fill="currentColor" />
-              </span>
-            )}
-          </span>
-        );
-      })}
+    <span className={cn("lz-stars", size === "md" && "lz-stars-md", className)} aria-hidden="true">
+      <span style={{ width: `${width}%` }} />
     </span>
   );
 }

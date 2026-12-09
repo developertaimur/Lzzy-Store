@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -64,10 +64,12 @@ export function ContactForm() {
     mode: "onTouched",
   });
 
-  const onSubmit = (values: ContactValues) => {
-    setSent(values);
-    requestAnimationFrame(() => doneRef.current?.focus());
-  };
+  const onSubmit = (values: ContactValues) => setSent(values);
+
+  // Move focus to the confirmation once it has rendered, so screen readers announce it.
+  useEffect(() => {
+    if (sent) doneRef.current?.focus();
+  }, [sent]);
 
   if (sent) {
     const text = [

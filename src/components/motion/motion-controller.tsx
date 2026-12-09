@@ -26,7 +26,7 @@ export function MotionController() {
     };
     // Start when the browser is idle so it never competes with the first paint.
     const idle = window.requestIdleCallback
-      ? window.requestIdleCallback(start, { timeout: 1500 })
+      ? window.requestIdleCallback(start, { timeout: 3000 })
       : window.setTimeout(start, 300);
     return () => {
       cancelled = true;

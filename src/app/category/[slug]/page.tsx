@@ -5,6 +5,7 @@ import { categoryIcon } from "@/components/product/product-image";
 import { CollectionHero } from "@/components/shop/collection-hero";
 import { ShopView } from "@/components/shop/shop-view";
 import { parseShopParams, serializeShopParams, toProductQuery } from "@/components/shop/shop-params";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -15,11 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const category = await getCategory(slug);
   if (!category) return {};
-  return {
-    title: category.name,
-    description: category.description,
-    alternates: { canonical: `/category/${category.slug}` },
-  };
+  return pageMetadata({ title: category.name, description: category.description, path: `/category/${category.slug}` });
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {

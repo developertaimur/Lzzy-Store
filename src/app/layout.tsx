@@ -43,6 +43,8 @@ export const metadata: Metadata = {
     locale: "en_PK",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {

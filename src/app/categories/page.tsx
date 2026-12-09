@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { getCategories } from "@/lib/api";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { CategoryTile } from "@/components/shop/category-tile";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Shop by category",
   description: "Browse keyboards, mice, headsets, monitors, webcams, mousepads, microphones, controllers and accessories.",
-  alternates: { canonical: "/categories" },
-};
+  path: "/categories",
+});
 
 export default async function CategoriesPage() {
   const categories = await getCategories();

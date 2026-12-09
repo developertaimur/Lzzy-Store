@@ -3,13 +3,13 @@ import { getCollectionData, getProducts } from "@/lib/api";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ShopView } from "@/components/shop/shop-view";
 import { parseShopParams, serializeShopParams, toProductQuery } from "@/components/shop/shop-params";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Shop all accessories",
-  description:
-    "Keyboards, mice, headsets, monitors, webcams and desk accessories. Filter by brand, price and connectivity. Cash on Delivery across Pakistan.",
-  alternates: { canonical: "/shop" },
-};
+  description: "Keyboards, mice, headsets, monitors, webcams and desk accessories. Filter by brand, price and connectivity. Cash on Delivery across Pakistan.",
+  path: "/shop",
+});
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 

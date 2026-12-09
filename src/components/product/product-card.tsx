@@ -41,7 +41,7 @@ export function ProductCard({
         <div
           className={cn(
             "absolute inset-0 transition-[scale,opacity] duration-700 ease-out group-hover:scale-[1.03]",
-            out && "opacity-60",
+            out && "[&_img]:opacity-60",
           )}
         >
           <ProductImage

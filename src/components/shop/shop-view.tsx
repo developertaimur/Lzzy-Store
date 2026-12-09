@@ -248,6 +248,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
         </div>
 
         {/* Grid */}
+        <h2 className="sr-only">Products</h2>
         {items.length > 0 ? (
           <ul
             ref={gridRef}

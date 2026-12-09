@@ -13,12 +13,12 @@ import { RatingSummary } from "@/components/ui/rating-stars";
 import { BuyBox } from "@/components/product/buy-box";
 import { WishlistButton } from "@/components/product/product-card-actions";
 import { ProductGallery } from "@/components/product/product-gallery";
-import { imageExists } from "@/components/product/product-image";
 import { ProductRail } from "@/components/product/product-rail";
 import { ProductStory } from "@/components/product/product-story";
 import { ProductTabs } from "@/components/product/product-tabs";
 import { RecentlyViewed } from "@/components/product/recently-viewed";
 import { SpecHighlights } from "@/components/product/spec-highlights";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,19 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct((await params).slug);
   if (!product) return {};
   const description = stripHtml(product.short_description).slice(0, 160);
-  const image = product.images[0];
-  return {
-    title: product.name,
-    description,
-    alternates: { canonical: `/product/${product.slug}` },
-    openGraph: {
-      title: product.name,
-      description,
-      type: "website",
-      url: `/product/${product.slug}`,
-      ...(image && imageExists(image.src) ? { images: [{ url: image.src, alt: image.alt }] } : {}),
-    },
-  };
+  return pageMetadata({ title: product.name, description, path: `/product/${product.slug}` });
 }
 
 export default async function ProductPage({ params }: Props) {

@@ -21,7 +21,8 @@ export function Breadcrumbs({ items, className, onDark = false }: { items: Crumb
                   <Link
                     href={crumb.href}
                     className={cn(
-                      "rounded-sm py-1 transition-colors",
+                      // The ::after extends the tap area to 44px tall without changing the layout.
+                      "relative rounded-sm py-1 transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-2",
                       onDark ? "text-ivory-muted hover:text-ivory" : "text-muted hover:text-ink",
                     )}
                   >

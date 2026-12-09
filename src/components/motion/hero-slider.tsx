@@ -220,7 +220,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                     data-hero-fade
                     className="absolute bottom-[10%] left-0 rounded-card bg-ivory px-3.5 py-2.5 text-charcoal shadow-soft sm:left-[2%]"
                   >
-                    <span className="block text-[11px] uppercase tracking-eyebrow text-charcoal/60">{slide.product.name.split(" ").slice(0, 3).join(" ")}</span>
+                    <span className="block text-[11px] uppercase tracking-eyebrow text-charcoal/75">{slide.product.name.split(" ").slice(0, 3).join(" ")}</span>
                     <span className="price block text-base">{slide.product.price}</span>
                   </span>
                   <span

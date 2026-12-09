@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Banknote, ChevronDown, Lock, ShoppingBag } from "lucide-react";
@@ -40,6 +40,11 @@ export function CheckoutView() {
   const [blocked, setBlocked] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const alertRef = useRef<HTMLDivElement>(null);
+  /** Bumped when Place order is blocked; the effect focuses the alert once React has rendered it. */
+  const [focusAlert, setFocusAlert] = useState(0);
+  useEffect(() => {
+    if (focusAlert) alertRef.current?.focus();
+  }, [focusAlert]);
   const summaryId = useId();
 
   const {
@@ -61,7 +66,7 @@ export function CheckoutView() {
     if (found.length > 0) {
       setBlocked(true);
       setPlacing(false);
-      requestAnimationFrame(() => alertRef.current?.focus());
+      setFocusAlert((n) => n + 1);
       return;
     }
     const order = await createOrder({

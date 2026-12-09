@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { WooProduct } from "@/types/woo";
@@ -13,6 +14,10 @@ import { SetupBundle } from "@/components/shop/setup-bundle";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import { ReviewsCarousel, type CarouselReview } from "@/components/product/reviews-carousel";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 /** Best recent reviews for the carousel: 4 stars and up, with enough text to read, one per product. */
 async function getHomeReviews(): Promise<{ items: CarouselReview[]; average: number; total: number }> {

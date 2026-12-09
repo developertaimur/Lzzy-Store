@@ -4,12 +4,13 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { DealOfTheWeek } from "@/components/shop/deal-of-the-week";
 import { ShopView } from "@/components/shop/shop-view";
 import { parseShopParams, serializeShopParams, toProductQuery } from "@/components/shop/shop-params";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Deals",
   description: "This week's deal plus every discounted keyboard, mouse, headset and monitor. Cash on Delivery nationwide.",
-  alternates: { canonical: "/deals" },
-};
+  path: "/deals",
+});
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 

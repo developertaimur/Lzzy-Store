@@ -39,7 +39,7 @@ npm run dev        # http://localhost:3000
 | `src/components/{product,shop,cart,checkout,ui,motion}` | Feature components; `motion/` holds the GSAP + Lenis runtime and the hero |
 | `src/config/site.ts` | Store settings: **WhatsApp number**, contact details, delivery fee and free-delivery threshold, navigation |
 | `src/config/home.ts`, `faq.ts` | Editable content: hero slides, trust strip, “Build your setup” products, newsletter copy, FAQ |
-| `src/lib` | `api.ts` (the only data layer), price, stock and stock-simulator helpers, hooks |
+| `src/lib` | `api.ts` (the only data layer), price, stock and stock-simulator helpers, hooks, `seo.ts` (page metadata) and `og.tsx` (social images) |
 | `src/store` | Zustand stores: cart, wishlist, recently viewed (persisted, hydrated after mount), UI panels, toasts, notify-me |
 | `src/data`, `src/types` | Demo catalogue (30 products, 9 categories, 19 brands, reviews) and WooCommerce-shaped types |
 | `scripts` | Image manifest generator, `image-prompts.md` (photo brief and AI prompts for every product image) |
@@ -92,11 +92,46 @@ npm run dev        # http://localhost:3000
 - **Contact (`/contact`):** submit empty to see the messages, then fill it in: the confirmation offers to send the
   same message on WhatsApp. Also `/about`, `/faq` (open answers with Enter or Space), `/shipping-returns`,
   `/privacy`, `/terms`, and a custom 404 at any unknown URL, e.g. `/nothing-here`.
+- **SEO and sharing:** `/sitemap.xml`, `/robots.txt`, and the social preview images at `/opengraph-image` and
+  `/product/keychron-k2-pro/opengraph-image` (name, brand and price on the charcoal brand card).
 - **Motion:** smooth scrolling (Lenis), the home hero (3 slides; move the mouse for parallax; Pause button
   bottom right), sections that slide in as you scroll, the header hiding while you scroll down, the “At a glance”
   numbers counting up on product pages, the story panels lighting up on desktop, the product thumbnail flying to the
   cart, and cards rearranging when you change sort or filters. Turn on “reduce motion” in your OS to see the calm
   version (no movement, no autoplay).
+
+## Quality checks
+
+Lighthouse mobile (simulated slow 4G, 4× CPU), production build:
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| `/` (light / dark) | 95 / 96 | 100 / 100 | 100 | 100 |
+| `/shop` | 93 | 100 | 100 | 100 |
+| `/product/keychron-k2-pro` (light / dark) | 96 / 96 | 100 / 100 | 100 | 100 |
+| `/category/keyboards` | 95 | 100 | 100 | 100 |
+| `/deals` | 95 | 100 | 100 | 100 |
+| `/contact` | 94 | 100 | 100 | 100 |
+| `/cart`, `/checkout`, `/wishlist` | 92–94 | 100 | 100 | 63 (intentionally `noindex`) |
+
+Layout shift is 0 on every page except `/about` (0.03, the heading re-wrapping when the web font arrives; well
+inside the 0.1 "good" limit). Every route was also checked at 375px in light and dark (no sideways scroll, one `h1`,
+alt text on every image, 44px tap targets) and with the keyboard only (skip link, visible olive focus ring on every
+stop, focus kept inside drawers and returned on Escape). No console errors or hydration warnings.
+
+## Handover test checklist
+
+1. `npm install`, then `npm run dev` and open http://localhost:3000 (or `npm run build` then `npm start`).
+2. Toggle the theme in the header, reload: no flash, choice remembered.
+3. Home: hero slides (Pause button), scroll for the reveals, untick an item in **Build your setup** and add the rest.
+4. `/shop`: filter by brand and price, sort, use “Load more”, copy the URL into a new tab (same results).
+5. `/product/logitech-mx-master-3s`: zoom, lightbox, quantity stops at 2, **Order on WhatsApp** message.
+6. Add to cart: the thumbnail flies to the bag and the drawer opens from the toast; remove an item and press Undo.
+7. `/cart?debugStock=1`: press “Sell out” on a cart item, see the stock alert, accept the update.
+8. `/checkout`: submit empty, then a wrong phone, then valid details; place the order and land on `/order-success`.
+9. Heart two products, open `/wishlist`, add both to the cart; try `/contact`, `/faq` and an unknown URL (404).
+10. On a phone (or 375px in DevTools): menu, filters bottom sheet, sticky order summary, WhatsApp button.
+11. Turn on “reduce motion” in the OS and reload: no smooth scroll, no autoplay, nothing hidden.
 
 ## Frontend-only boundary
 

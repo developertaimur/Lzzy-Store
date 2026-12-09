@@ -4,13 +4,18 @@
 animation maps onto **WordPress + WooCommerce on Hostinger**. This file is the porting guide and is updated in the
 same commit as every change (see the changelog at the end).
 
-Status legend: ✅ built in the demo · 🚧 planned in a later phase (number in brackets).
+Status legend: ✅ built in the demo (phase number in brackets). All eight phases are complete.
 
 **Design tokens.** All colors, type sizes, radii and shadows are defined once in `src/app/globals.css`: theme colors
 as `--lz-*` CSS variables (`:root` = light, `.dark` = dark) and Tailwind 4 tokens in `@theme`. For a **block theme**,
 copy the palette, font sizes and radii into `theme.json` (`settings.color.palette`, `settings.typography.fontSizes`)
 and keep the `:root` / `.dark` variable block in `style.css` for the dark theme. For a **classic theme**, copy the
 variable block into `style.css` and reuse the Tailwind classes by compiling Tailwind against the PHP templates.
+
+**Contrast (Phase 8).** Three tokens were adjusted so small text passes WCAG AA (4.5:1) in both themes: light
+`olive` `#767A5A` → `#686C4D` (text, buttons, focus ring; the logo keeps `#767A5A`), `olive-on-dark` `#8E9370` →
+`#9A9F7B` (small text on charcoal panels) and dark `sale` `#C2715F` → `#CC7C69`. Use the adjusted values in
+`theme.json`; keep the original brand olive for the logo and large graphics.
 
 ---
 
@@ -135,6 +140,17 @@ exist, and a calm placeholder (category icon + name) otherwise. `npm run dev`/`b
 `src/data/image-manifest.ts` so missing files never 404. Prompts and the photo brief for every product are in
 `scripts/image-prompts.md` ✅. In WordPress these become the Product image and the first Gallery image.
 
+**SEO (✅ Phase 8).** Every public page has its own title, description, canonical URL and matching Open Graph tags
+(`pageMetadata()` in `src/lib/seo.ts`). Private pages (cart, checkout, order received, wishlist) are `noindex`.
+
+| Demo | WordPress |
+|---|---|
+| `src/app/sitemap.ts` → `/sitemap.xml` (pages, categories, brands, products) | Rank Math / Yoast sitemaps (enable product, `product_cat`, `product_brand`; disable tags and attachments). |
+| `src/app/robots.ts` → `/robots.txt` (blocks cart, checkout, order received, wishlist, `?debugStock`) | SEO plugin robots editor. WooCommerce already sends `noindex` on cart, checkout and my account. |
+| `src/app/opengraph-image.tsx` (brand card) and `product/[slug]/opengraph-image.tsx` (name, brand, price) | Default social image in the SEO plugin; products use their featured image. A dynamic price card needs a plugin or a small `og:image` endpoint, which is optional. |
+| Product, BreadcrumbList, FAQPage, ComputerStore JSON-LD | WooCommerce prints Product; the SEO plugin adds BreadcrumbList, FAQ (FAQ block) and LocalBusiness. Remove duplicates. |
+| Metadata in `<head>` for every visitor (`htmlLimitedBots` in `next.config.ts`) | Default in WordPress. |
+
 **Home page (✅ Phases 6–7)** → `front-page.php`. Section by section:
 
 | Demo section | WordPress |
@@ -183,18 +199,20 @@ are used; no other animation library. Card hover, drawers and toasts are plain C
 
 | Attribute | Effect | Demo component → WP template |
 |---|---|---|
-| `data-anim="reveal"` | Section slides up 28px (16px on mobile) and fades in once at 88% of the viewport; children with `data-anim-item` stagger 0.07s. Content already on screen at load is never hidden. | Home sections, rails, highlights → every template ✅ |
+| `data-anim="reveal"` | Section slides up 28px (16px on mobile) and fades in once when it enters the viewport; children with `data-anim-item` stagger 0.07s. Content already on screen at load is never hidden. Uses **IntersectionObserver** (not ScrollTrigger): no layout read per element, which keeps start-up cheap on long pages. | Home sections, rails, highlights → every template ✅ |
 | `data-anim="parallax"` + `data-depth="0.08…0.75"` | Hero layers follow the mouse (desktop) and drift on scroll (ScrollTrigger scrub). | `HeroSlider` → `front-page.php` ✅ |
 | `data-hero-title` | Headline revealed word by word with SplitText (`mask: "words"`) on slide change; reverted after, so the text stays plain. | `HeroSlider` → `front-page.php` ✅ |
 | `data-anim="flip-grid"` + `data-flip-item` | Flip reordering when filters or sort change; new cards fade in. | `ShopView` → `archive-product.php` (wrap the loop; run Flip around the AJAX filter update) ✅ |
 | `data-fly-source` / card image | A round thumbnail flies from the card or gallery to the cart icon. | `ProductCard`, `ProductGallery` → `content-product.php`, `single-product.php` ✅ |
 | `data-cart-icon`, `data-cart-count` | Fly-to-cart target; the counter bounces. | Header → `header.php` ✅ |
 | `data-anim="story"` + `data-story-panel`, `data-story-step`, `data-story-visual` | Desktop: the visual stays pinned (CSS `position: sticky`), panels light up one by one and the step counter follows. | `ProductStory` → `single-product.php` ✅ |
-| `data-count-to="26000"` | Number counts up from 0 when visible (formatted `26,000`). Server HTML already has the final value. | `SpecHighlights` → `single-product.php` ✅ |
+| `data-count-to="26000"` | Number counts up from 0 when visible (formatted `26,000`), via IntersectionObserver. Server HTML already has the final value. | `SpecHighlights` → `single-product.php` ✅ |
 | `data-site-header` | Header hides on scroll down (after 160px) and returns on scroll up; never while a panel is open or focus is inside it. | `SiteHeader` → `header.php` ✅ |
 | `data-magnetic` | Button leans up to 8px towards the cursor (mouse only). | Hero CTAs, Add to cart → templates ✅ |
 | `<main>` | Fades in on client-side navigation. WordPress does full page loads, so skip this (or use the View Transitions API). | `MotionController` ✅ |
 
+- **ScrollTrigger is only used for scrubbed effects** (hero scroll parallax, story panels). One-shot reveals and
+  count-ups use IntersectionObserver; port them the same way in `lzzy-motion.js`.
 - **Lenis** smooth scrolling is synced to ScrollTrigger (`lenis.on('scroll', ScrollTrigger.update)` and
   `gsap.ticker`). It stops while a drawer or modal is open, and lets menus, drawers and the filter sidebar scroll
   natively (`data-lenis-prevent` / `role="dialog"`).
@@ -303,3 +321,4 @@ client's plan) and WordPress on a subdomain such as `admin.lzzy.tech`.
 | 2026-12-09 | 5 · Cart and checkout | Mini-cart drawer (header bag icon, “View cart” toast) and `/cart` page: free-delivery progress, stepper capped at stock, remove with **Undo** toast, Rs 250 delivery under Rs 10,000, WhatsApp order link. Stock re-checks when the cart opens and every 60 s; checkout on load and on Place order with a blocking alert, a per-item diff and one-click accept. COD checkout with react-hook-form + zod (Pakistani mobile format, optional email, searchable city combobox with “Other”, address, landmark, notes), sticky / collapsible summary. `/order-success` with an animated check mark and next steps. `?debugStock=1` stock simulator panel. |
 | 2026-12-09 | 6 · Motion | GSAP 3.15 (ScrollTrigger, SplitText, Flip) + Lenis, loaded after hydration. Hero slider (3 slides, SplitText headline reveal, mouse and scroll parallax, autoplay with pause, progress bars). Reveal-on-scroll with stagger, count-up highlights, story panel progress on desktop, header hide/show, magnetic buttons, fly-to-cart with counter bounce, Flip reordering on shop filters/sort, page fade on navigation. Reduced-motion and mobile variants. Lenis pauses for drawers and modals. Home page now starts with the hero, featured products, categories and the deal banner. |
 | 2026-12-09 | 7 · Pages | Full home page: trust strip, new arrivals, “Build your setup” bundle (tick items, live total and stock, one button adds all), brand strip, accessible reviews carousel, newsletter form. Site-wide WhatsApp floating button. New pages: `/contact` (validated form with WhatsApp hand-off, store details, ComputerStore JSON-LD), `/about`, `/faq` (Details accordion, FAQPage JSON-LD), `/wishlist` (add all in stock, clear with Undo), `/privacy`, `/terms`, `/shipping-returns`, custom 404. Wishlist heart with count in the header (640px+). |
+| 2026-12-09 | 8 · Polish and QA | SEO: per-page metadata with matching Open Graph tags, `sitemap.xml`, `robots.txt`, brand and per-product Open Graph images, metadata always in `<head>`. Performance: reveals and count-ups moved from ScrollTrigger to IntersectionObserver, motion starts later at idle, star ratings are one masked element (home DOM 2,474 → 1,743 elements). Lighthouse mobile now 92–96 Performance and 100 Accessibility on every page tested, in light and dark. Contrast tokens adjusted for AA (see Design tokens). Keyboard pass (skip link, focus rings everywhere, focus trapped in drawers and returned on Escape), 375px and dark-mode pass on all 20 routes, 44px tap areas for breadcrumbs and the quantity field, no layout shift on cart/checkout/wishlist/order pages, focus moves reliably to the stock alert and the contact confirmation. |

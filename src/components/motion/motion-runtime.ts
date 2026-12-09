@@ -22,9 +22,13 @@ const INIT = "data-anim-ready";
 let lenis: Lenis | null = null;
 let pageContext: gsap.Context | null = null;
 let observer: MutationObserver | null = null;
+let revealObserver: IntersectionObserver | null = null;
+let countObserver: IntersectionObserver | null = null;
 /** Skip reveals for elements already on screen (page load and navigation, which fades the page instead). */
 let skipVisible = true;
 let pendingScan = 0;
+/** Elements waiting for their first IntersectionObserver report; true = registered while skipVisible. */
+const firstReport = new WeakMap<Element, boolean>();
 
 const isDesktop = () => window.matchMedia(MOTION_QUERIES.desktop).matches;
 const finePointer = () => window.matchMedia(MOTION_QUERIES.finePointer).matches;
@@ -33,22 +37,46 @@ const finePointer = () => window.matchMedia(MOTION_QUERIES.finePointer).matches;
 /* Per-element initialisers (run for content present at load and content added later)              */
 /* ----------------------------------------------------------------------------------------------- */
 
-function initReveal(el: HTMLElement) {
+/*
+ * One-shot reveals and count-ups use IntersectionObserver rather than ScrollTrigger: the browser reports
+ * visibility without forcing a layout per element, which keeps start-up cheap on long pages.
+ */
+
+const revealTargets = (el: HTMLElement) => {
   const items = el.querySelectorAll<HTMLElement>("[data-anim-item]");
-  const targets = items.length ? Array.from(items) : [el];
-  // Content already on screen at first load stays put (no flash, no delay to the largest paint).
-  if (skipVisible && el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
-  gsap.from(targets, {
-    autoAlpha: 0,
-    y: isDesktop() ? 28 : 16,
-    duration: 0.8,
-    stagger: 0.07,
-    clearProps: "transform,opacity,visibility",
-    scrollTrigger: { trigger: el, start: "top 88%", once: true },
+  return items.length ? Array.from(items) : [el];
+};
+
+function onReveal(entries: IntersectionObserverEntry[]) {
+  pageContext?.add(() => {
+    for (const entry of entries) {
+      const el = entry.target as HTMLElement;
+      const targets = revealTargets(el);
+      const first = firstReport.get(el);
+      if (first !== undefined) {
+        firstReport.delete(el);
+        // Already on screen at load (no flash, no delay to the largest paint) or scrolled past: leave it.
+        if ((entry.isIntersecting && first) || entry.boundingClientRect.bottom < 0) {
+          revealObserver?.unobserve(el);
+          continue;
+        }
+        if (!entry.isIntersecting) {
+          gsap.set(targets, { autoAlpha: 0, y: isDesktop() ? 28 : 16 });
+          continue;
+        }
+      }
+      if (!entry.isIntersecting) continue;
+      revealObserver?.unobserve(el);
+      gsap.fromTo(
+        targets,
+        { autoAlpha: 0, y: isDesktop() ? 28 : 16 },
+        { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.07, ease: "power2.out", clearProps: "transform,opacity,visibility" },
+      );
+    }
   });
 }
 
-function initCountUp(el: HTMLElement) {
+function countUp(el: HTMLElement) {
   const to = Number(el.dataset.countTo);
   if (!Number.isFinite(to)) return;
   const state = { value: 0 };
@@ -57,7 +85,6 @@ function initCountUp(el: HTMLElement) {
     value: to,
     duration: 1.4,
     ease: "power2.out",
-    scrollTrigger: { trigger: el, start: "top 90%", once: true },
     onUpdate: () => {
       el.textContent = number.format(Math.round(state.value));
     },
@@ -67,8 +94,40 @@ function initCountUp(el: HTMLElement) {
   });
 }
 
+function onCount(entries: IntersectionObserverEntry[]) {
+  pageContext?.add(() => {
+    for (const entry of entries) {
+      const el = entry.target as HTMLElement;
+      const first = firstReport.get(el);
+      if (first !== undefined) {
+        firstReport.delete(el);
+        if (entry.boundingClientRect.bottom < 0) {
+          countObserver?.unobserve(el);
+          continue;
+        }
+        // Not visible yet: show 0 until it is, so the count-up has somewhere to start.
+        if (!entry.isIntersecting && Number.isFinite(Number(el.dataset.countTo))) el.textContent = number.format(0);
+      }
+      if (!entry.isIntersecting) continue;
+      countObserver?.unobserve(el);
+      countUp(el);
+    }
+  });
+}
+
+function observeReveal(el: HTMLElement) {
+  revealObserver ??= new IntersectionObserver(onReveal, { rootMargin: "0px 0px -8% 0px" });
+  firstReport.set(el, skipVisible);
+  revealObserver.observe(el);
+}
+
+function observeCount(el: HTMLElement) {
+  countObserver ??= new IntersectionObserver(onCount, { rootMargin: "0px 0px -6% 0px" });
+  firstReport.set(el, skipVisible);
+  countObserver.observe(el);
+}
+
 function initStory(section: HTMLElement) {
-  if (!isDesktop()) return;
   const panels = Array.from(section.querySelectorAll<HTMLElement>("[data-story-panel]"));
   const step = section.querySelector<HTMLElement>("[data-story-step]");
   const visual = section.querySelector<HTMLElement>("[data-story-visual]");
@@ -118,27 +177,26 @@ function scan(root: ParentNode) {
   const pick = (selector: string) =>
     Array.from(root.querySelectorAll<HTMLElement>(selector)).filter((el) => !el.hasAttribute(INIT));
   const cleanups: (() => void)[] = [];
-  let added = 0;
+  let addedStory = 0;
 
   pageContext.add(() => {
     for (const el of pick('[data-anim="reveal"]')) {
       el.setAttribute(INIT, "");
-      added += 1;
-      if (!reduce) initReveal(el);
+      if (!reduce) observeReveal(el);
     }
     for (const el of pick("[data-count-to]")) {
       el.setAttribute(INIT, "");
-      added += 1;
-      if (!reduce) initCountUp(el);
+      if (!reduce) observeCount(el);
     }
     for (const el of pick('[data-anim="story"]')) {
       el.setAttribute(INIT, "");
-      added += 1;
-      if (!reduce) initStory(el);
+      if (!reduce && isDesktop()) {
+        initStory(el);
+        addedStory += 1;
+      }
     }
     for (const el of pick("[data-magnetic]")) {
       el.setAttribute(INIT, "");
-      added += 1;
       if (!reduce) {
         const off = initMagnetic(el);
         if (off) cleanups.push(off);
@@ -146,7 +204,8 @@ function scan(root: ParentNode) {
     }
     return () => cleanups.forEach((fn) => fn());
   });
-  if (added) ScrollTrigger.refresh();
+  // Only scrubbed effects use ScrollTrigger; measure once after adding them.
+  if (addedStory) ScrollTrigger.refresh();
 }
 
 /** Batches DOM changes into one scan per frame. */
@@ -281,6 +340,7 @@ export function initMotion(): () => void {
 
   return () => {
     observer?.disconnect();
+    disconnectViewObservers();
     cancelAnimationFrame(pendingScan);
     pageContext?.revert();
     stopHeader();
@@ -291,8 +351,16 @@ export function initMotion(): () => void {
   };
 }
 
+function disconnectViewObservers() {
+  revealObserver?.disconnect();
+  countObserver?.disconnect();
+  revealObserver = null;
+  countObserver = null;
+}
+
 /** Called before paint after a client-side navigation. */
 export function onRouteChange() {
+  disconnectViewObservers();
   pageContext?.revert();
   pageContext = gsap.context(() => {});
   document.querySelectorAll(`[${INIT}]`).forEach((el) => el.removeAttribute(INIT));

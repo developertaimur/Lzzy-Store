@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT, SITE } from "@/config/site";
 import { PageIntro } from "@/components/ui/page-intro";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms and conditions",
   description: `The terms for ordering from ${SITE.name}: prices, Cash on Delivery, stock, delivery, warranty and returns.`,
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

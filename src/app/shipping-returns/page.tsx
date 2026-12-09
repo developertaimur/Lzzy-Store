@@ -3,12 +3,13 @@ import Link from "next/link";
 import { CONTACT, SHIPPING, whatsappLink } from "@/config/site";
 import { formatPKR } from "@/lib/price";
 import { PageIntro } from "@/components/ui/page-intro";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Shipping and returns",
   description: `Delivery in ${SHIPPING.deliveryDays} across Pakistan, free over ${formatPKR(SHIPPING.freeDeliveryThreshold)}. Cash on Delivery, 7-day replacement and local warranty.`,
-  alternates: { canonical: "/shipping-returns" },
-};
+  path: "/shipping-returns",
+});
 
 const DELIVERY_TIMES = [
   { area: "Lahore", time: "Next working day (orders confirmed before 2 pm)" },

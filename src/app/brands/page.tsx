@@ -4,12 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { getBrands } from "@/lib/api";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { LogoMark } from "@/components/layout/logo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Brands",
   description: "Keychron, Logitech, Razer, HyperX, SteelSeries, Samsung and more, with local warranty and Cash on Delivery.",
-  alternates: { canonical: "/brands" },
-};
+  path: "/brands",
+});
 
 export default async function BrandsPage() {
   const brands = [...(await getBrands())].sort((a, b) => a.name.localeCompare(b.name));

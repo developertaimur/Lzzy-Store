@@ -4,6 +4,7 @@ import { getBrand, getCollectionData, getProducts } from "@/lib/api";
 import { CollectionHero } from "@/components/shop/collection-hero";
 import { ShopView } from "@/components/shop/shop-view";
 import { parseShopParams, serializeShopParams, toProductQuery } from "@/components/shop/shop-params";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -14,11 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const brand = await getBrand(slug);
   if (!brand) return {};
-  return {
+  return pageMetadata({
     title: `${brand.name} in Pakistan`,
     description: `${brand.description} Shop ${brand.name} at Lzzy Tech with local warranty and Cash on Delivery.`,
-    alternates: { canonical: `/brand/${brand.slug}` },
-  };
+    path: `/brand/${brand.slug}`,
+  });
 }
 
 export default async function BrandPage({ params, searchParams }: Props) {
