@@ -60,8 +60,9 @@ npm run dev        # http://localhost:3000
   the choice is remembered in `localStorage` (`lzzy-theme`) and applied before the first paint, so there is no flash.
 - **Search:** the search icon opens the search panel. Type two letters for instant results (name, brand, category,
   price; arrow keys move through them); Enter goes to `/shop?q=…`.
-- **Product photos:** none are bundled. Cards show a calm placeholder until you add
-  `public/products/<slug>-1.webp` and `-2.webp` (see `scripts/image-prompts.md`), then restart `npm run dev`.
+- **Product photos:** all 30 products ship with studio (`-1.webp`) and hover (`-2.webp`) images under
+  `public/products/`, plus 9 category covers under `public/categories/`. To replace a photo, drop a new WebP
+  with the same name and restart `npm run dev` (see `scripts/image-prompts.md`).
 - **Shop (`/shop`):** filters on the left (bottom sheet on mobile via “Filters”), sort top right, search box,
   active filter chips with “Clear all”, “Load more”. Every filter is in the URL, e.g.
   `/shop?brand=razer&stock=in&sort=price-asc`; copy it into a new tab and the same results load.
