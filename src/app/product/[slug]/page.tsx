@@ -125,7 +125,7 @@ export default async function ProductPage({ params }: Props) {
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-muted">Price includes tax. Pay cash when it arrives.</p>
+            <p className="mt-1 text-xs text-muted">Price includes tax. Delivery charges are confirmed before dispatch.</p>
 
             <div
               className="prose-lz mt-5 max-w-xl text-muted"

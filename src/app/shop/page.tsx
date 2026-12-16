@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Shop all accessories",
-  description: "Keyboards, mice, headsets, monitors, webcams and desk accessories. Filter by brand, price and connectivity. Cash on Delivery across Pakistan.",
+  description: "Keyboards, mice, headsets, monitors, webcams and desk accessories. Filter by brand, price and connectivity. Delivery across Pakistan.",
   path: "/shop",
 });
 
@@ -23,7 +23,7 @@ export default async function ShopPage({ searchParams }: Props) {
       <header className="mb-6 mt-4 lg:mb-10">
         <h1 className="text-2xl sm:text-3xl">Shop all</h1>
         <p className="mt-2 max-w-xl text-muted">
-          Every keyboard, mouse, headset and desk essential we stock, checked and delivered with Cash on Delivery.
+          Every keyboard, mouse, headset and desk essential we stock, checked and delivered across Pakistan.
         </p>
       </header>
       <ShopView

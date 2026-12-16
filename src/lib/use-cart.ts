@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { WooProduct } from "@/types/woo";
 import { useCartStore, type CartItem } from "@/store/cart-store";
-import { deliveryFeeFor, getProductsByIds } from "./api";
+import { getProductsByIds } from "./api";
 import { getPrice } from "./price";
 import { STOCK_SIM_EVENT } from "./stock-simulator";
 
@@ -58,7 +58,6 @@ export function useCart() {
       return [{ product, quantity: item.quantity, unitPrice, lineTotal: unitPrice * item.quantity }];
     });
     const subtotal = lines.reduce((sum, l) => sum + l.lineTotal, 0);
-    const deliveryFee = deliveryFeeFor(subtotal);
     const ready = hydrated && (items.length === 0 || loadedKey === idsKey || lines.length === items.length);
     return {
       ready,
@@ -66,8 +65,8 @@ export function useCart() {
       lines,
       count: items.reduce((sum, i) => sum + i.quantity, 0),
       subtotal,
-      deliveryFee,
-      total: subtotal + deliveryFee,
+      // No delivery charge in the cart: shipping is confirmed before dispatch.
+      total: subtotal,
     };
   }, [hydrated, items, products, loadedKey, idsKey]);
 }

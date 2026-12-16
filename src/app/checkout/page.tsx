@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Checkout",
-  description: "Cash on Delivery checkout. Delivery across Pakistan in 2–5 working days.",
+  description: "Checkout with bank transfer. Delivery across Pakistan in 2–5 working days after payment is verified.",
   robots: { index: false, follow: false },
 };
 
@@ -18,7 +18,7 @@ export default function CheckoutPage() {
         <h1 className="text-2xl sm:text-3xl">Checkout</h1>
         <p className="flex items-center gap-1.5 text-sm text-muted">
           <Lock aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-          Cash on Delivery, no card needed
+          Bank transfer only
         </p>
       </div>
       <CheckoutView />

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { CONTACT, SITE, whatsappLink } from "@/config/site";
+import { CONTACT, SITE, SOCIALS, whatsappLink } from "@/config/site";
 import { ContactForm } from "@/components/ui/contact-form";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageIntro } from "@/components/ui/page-intro";
@@ -11,11 +11,9 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact us",
-  description: `WhatsApp, call or visit Lzzy Tech in Lahore. ${CONTACT.hours}.`,
+  description: `WhatsApp, call or email Lzzy Tech in ${CONTACT.city}. ${CONTACT.hours}.`,
   path: "/contact",
 });
-
-const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`;
 
 export default function ContactPage() {
   return (
@@ -60,24 +58,20 @@ export default function ContactPage() {
               <p>{CONTACT.hours}</p>
               <p className="text-muted">Closed on Sundays and public holidays.</p>
             </ContactRow>
-            <ContactRow icon={<MapPin className="h-5 w-5" strokeWidth={1.5} />} title="Visit the shop">
+            <ContactRow icon={<MapPin className="h-5 w-5" strokeWidth={1.5} />} title="Location">
               <address className="not-italic">{CONTACT.address}</address>
-              <a
-                href={mapsHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-tap items-center link-underline"
-              >
-                Open in Google Maps
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
+              <p className="text-muted">Delivering across Pakistan.</p>
             </ContactRow>
           </ul>
 
           <p className="mt-6 text-sm text-muted">
-            Looking for delivery times or the replacement policy? See{" "}
-            <Link href="/shipping-returns" className="link-underline">
-              shipping and returns
+            Looking for delivery times or returns? See our{" "}
+            <Link href="/shipping" className="link-underline">
+              shipping policy
+            </Link>
+            ,{" "}
+            <Link href="/returns" className="link-underline">
+              return policy
             </Link>{" "}
             or the{" "}
             <Link href="/faq" className="link-underline">
@@ -106,12 +100,12 @@ export default function ContactPage() {
           email: CONTACT.email,
           address: {
             "@type": "PostalAddress",
-            streetAddress: CONTACT.address,
-            addressLocality: "Lahore",
+            addressLocality: CONTACT.city,
             addressCountry: "PK",
           },
+          sameAs: SOCIALS.map((social) => social.href),
           openingHours: "Mo-Sa 11:00-20:00",
-          paymentAccepted: "Cash",
+          paymentAccepted: "Bank transfer",
           currenciesAccepted: "PKR",
         }}
       />

@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "FAQ",
-  description: "Cash on Delivery, delivery times and fees, warranty, 7-day replacement and stock questions, answered.",
+  description: "Bank transfer payment, delivery times and charges, warranty, returns and stock questions, answered.",
   path: "/faq",
 });
 
@@ -74,7 +74,8 @@ export default function FaqPage() {
             <div>
               <p className="font-display font-bold">Did not find your answer?</p>
               <p className="mt-1 text-sm text-muted">
-                Message us, or see <Link href="/shipping-returns" className="link-underline">shipping and returns</Link>.
+                Message us, or see our <Link href="/shipping" className="link-underline">shipping policy</Link> and{" "}
+                <Link href="/returns" className="link-underline">return policy</Link>.
               </p>
             </div>
             <a

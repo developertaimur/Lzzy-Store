@@ -75,10 +75,13 @@ npm run dev        # http://localhost:3000
   2 left). “Order on WhatsApp” opens a pre-filled message. Reviews tab: rating breakdown and a review form that saves
   in this browser only. “Recently viewed” appears after you open a second product.
 - **Cart:** the bag icon opens the mini-cart drawer (also “View cart” in the toast after adding). Remove an item and
-  press **Undo** in the toast. Delivery is Rs 250 below Rs 10,000 and free above; the progress bar shows how much is
-  left. `/cart` is the full cart page.
-- **Checkout (`/checkout`):** Cash on Delivery only. Try submitting empty, a phone like `12345`, then a valid
-  `03001234567` or `+92 300 1234567`; type “lah” in City and press Enter. Place order goes to `/order-success`.
+  press **Undo** in the toast. The drawer and `/cart` show subtotal and total only: no delivery row, no free-delivery
+  bar (shipping is priced per parcel and confirmed before dispatch).
+- **Checkout (`/checkout`):** bank transfer only (no Cash on Delivery). **Place order · Bank transfer** stays disabled
+  until you tick the box under the order summary (“I understand Cash on Delivery is not available…”). Try submitting
+  empty, a phone like `12345`, then a valid `03001234567`; type “kar” in City and press Enter: Province fills in as
+  Sindh (you can change it). Place order goes to `/order-success`, which shows the bank details (copy buttons) and
+  **Send receipt on WhatsApp**. Bank details are placeholders in `BANK_DETAILS` (`src/config/site.ts`).
 - **Stock simulator (`?debugStock=1`):** open any page with `?debugStock=1` (e.g. `/cart?debugStock=1`) to show a
   small panel bottom-left. Add a product to the cart, press “Leave 1” or “Sell out”: the cart shows what changed with
   an **Update my cart** button, and checkout blocks Place order until you accept. “Reset all stock” undoes it;
@@ -91,8 +94,12 @@ npm run dev        # http://localhost:3000
 - **Wishlist (`/wishlist`):** heart a few products, then open the heart icon in the header (640px and up; on phones
   it is in the menu). “Add N in stock to cart” adds everything available; “Clear wishlist” has Undo.
 - **Contact (`/contact`):** submit empty to see the messages, then fill it in: the confirmation offers to send the
-  same message on WhatsApp. Also `/about`, `/faq` (open answers with Enter or Space), `/shipping-returns`,
-  `/privacy`, `/terms`, and a custom 404 at any unknown URL, e.g. `/nothing-here`.
+  same message on WhatsApp. Also `/about`, `/faq` (open answers with Enter or Space) and a custom 404 at any unknown
+  URL, e.g. `/nothing-here`.
+- **Support menu and policies:** “Support” in the header opens on hover or click (Enter/Space, Escape closes) with
+  Privacy policy, Shipping policy, Terms and conditions, Return policy and Contact; the phone menu has the same five
+  links. The policy pages (`/privacy`, `/terms`, `/shipping`, `/returns`) carry the client's text; the footer Help
+  column links Shipping policy and Return policy. The old `/shipping-returns` redirects to `/shipping`.
 - **SEO and sharing:** `/sitemap.xml`, `/robots.txt`, and the social preview images at `/opengraph-image` and
   `/product/keychron-k2-pro/opengraph-image` (name, brand and price on the charcoal brand card).
 - **Motion:** smooth scrolling (Lenis), the home hero (3 slides; move the mouse for parallax; Pause button
@@ -129,12 +136,15 @@ stop, focus kept inside drawers and returned on Escape). No console errors or hy
 5. `/product/logitech-mx-master-3s`: zoom, lightbox, quantity stops at 2, **Order on WhatsApp** message.
 6. Add to cart: the thumbnail flies to the bag and the drawer opens from the toast; remove an item and press Undo.
 7. `/cart?debugStock=1`: press “Sell out” on a cart item, see the stock alert, accept the update.
-8. `/checkout`: submit empty, then a wrong phone, then valid details; place the order and land on `/order-success`.
-9. Heart two products, open `/wishlist`, add both to the cart; try `/contact`, `/faq` and an unknown URL (404).
+8. `/checkout`: Place order is disabled until the bank transfer box is ticked; submit empty, then a wrong phone, then
+   valid details (City and Province); place the order and check the bank details and WhatsApp receipt link on
+   `/order-success`.
+9. Heart two products, open `/wishlist`, add both to the cart; open each **Support** link, `/faq` and an unknown
+   URL (404).
 10. On a phone (or 375px in DevTools): menu, filters bottom sheet, sticky order summary, WhatsApp button.
 11. Turn on “reduce motion” in the OS and reload: no smooth scroll, no autoplay, nothing hidden.
 
 ## Frontend-only boundary
 
-No backend, database, authentication, payment gateway, email or shipping integration. Payment is Cash on Delivery
-only. Forms validate and store locally. All catalogue content is demo data; no brand partnership is implied.
+No backend, database, authentication, payment gateway, email or shipping integration. Payment is bank transfer
+only (receipt sent on WhatsApp); there is no Cash on Delivery. Forms validate and store locally. All catalogue content is demo data; no brand partnership is implied.

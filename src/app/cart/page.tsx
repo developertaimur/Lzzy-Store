@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Your cart",
-  description: "Review your cart. Cash on Delivery across Pakistan, free delivery over Rs 10,000.",
+  description: "Review your cart, then check out with bank transfer. Delivery across Pakistan.",
   robots: { index: false, follow: true },
 };
 

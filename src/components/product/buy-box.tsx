@@ -1,10 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { Banknote, Bell, RotateCcw, ShieldCheck, ShoppingBag, Truck, Zap } from "lucide-react";
+import { Bell, Landmark, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import type { WooProduct } from "@/types/woo";
-import { SHIPPING } from "@/config/site";
+import { CONTACT, SHIPPING } from "@/config/site";
 import { addToCart } from "@/lib/cart-actions";
 import { cn } from "@/lib/cn";
 import { formatPKR, getPrice } from "@/lib/price";
@@ -21,12 +20,11 @@ export type BuyBoxProduct = Pick<
 >;
 
 /**
- * Stock state, quantity, Add to cart, Buy now and Order on WhatsApp.
+ * Stock state, quantity, Add to cart and Order on WhatsApp (no "Buy now, pay on delivery": payment is bank transfer).
  * Stock is re-checked on mount (and when the ?debugStock=1 simulator changes it).
  * WooCommerce: `woocommerce/single-product/add-to-cart/simple.php` + stock html.
  */
 export function BuyBox({ product, warranty }: { product: BuyBoxProduct; warranty: string }) {
-  const router = useRouter();
   const live = useLiveStock(product);
   const stocked = { ...product, stock_quantity: live.stock_quantity, stock_status: live.stock_status };
   const state = getStockState(stocked);
@@ -36,11 +34,6 @@ export function BuyBox({ product, warranty }: { product: BuyBoxProduct; warranty
   const openNotify = useNotifyStore((s) => s.open);
   const addRef = useRef<HTMLButtonElement>(null);
   const price = getPrice(product);
-
-  const buyNow = () => {
-    addToCart(stocked, quantity, addRef.current);
-    router.push("/checkout");
-  };
 
   return (
     <div className="mt-6">
@@ -82,10 +75,6 @@ export function BuyBox({ product, warranty }: { product: BuyBoxProduct; warranty
           {quantity >= max && max > 1 && (
             <p className="mt-2 text-xs text-muted">That is all {max} we have in stock.</p>
           )}
-          <button type="button" onClick={buyNow} className="btn btn-olive mt-3 h-12 w-full">
-            <Zap aria-hidden="true" className="h-4.5 w-4.5" strokeWidth={1.75} />
-            Buy now, pay on delivery
-          </button>
         </>
       ) : (
         <button
@@ -111,17 +100,13 @@ export function BuyBox({ product, warranty }: { product: BuyBoxProduct; warranty
 
       <ul className="mt-6 divide-y divide-line rounded-card border border-line text-sm">
         <InfoRow icon={<Truck className="h-5 w-5" strokeWidth={1.5} />} title="Delivery across Pakistan">
-          {SHIPPING.deliveryDays}. Free over {formatPKR(SHIPPING.freeDeliveryThreshold)}, otherwise{" "}
-          {formatPKR(SHIPPING.deliveryFee)}.
+          {SHIPPING.deliveryDays} after payment is verified. Charges depend on weight and city.
         </InfoRow>
-        <InfoRow icon={<Banknote className="h-5 w-5" strokeWidth={1.5} />} title="Cash on Delivery">
-          Pay in cash when your order arrives. No card needed.
+        <InfoRow icon={<Landmark className="h-5 w-5" strokeWidth={1.5} />} title="Bank transfer">
+          Pay by IBFT or bank transfer, then send your receipt on WhatsApp.
         </InfoRow>
         <InfoRow icon={<ShieldCheck className="h-5 w-5" strokeWidth={1.5} />} title={warranty}>
-          Claims handled by us in Lahore, not sent abroad.
-        </InfoRow>
-        <InfoRow icon={<RotateCcw className="h-5 w-5" strokeWidth={1.5} />} title="7-day replacement">
-          Faulty on arrival? We replace it. See shipping and returns.
+          Claims handled by us in {CONTACT.city}, not sent abroad.
         </InfoRow>
       </ul>
     </div>

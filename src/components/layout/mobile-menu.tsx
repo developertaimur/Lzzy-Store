@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
-import { ChevronRight, MessageCircle, Phone, X } from "lucide-react";
-import { CONTACT, MAIN_NAV, SHIPPING, whatsappLink } from "@/config/site";
+import { useEffect, useId, useRef, useState } from "react";
+import { ChevronDown, ChevronRight, MessageCircle, Phone, X } from "lucide-react";
+import { CONTACT, MAIN_NAV, SHIPPING, whatsappLink, type NavLink } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { useFocusTrap, useLockBodyScroll } from "@/lib/hooks";
 import { useUiStore } from "@/store/ui-store";
@@ -12,10 +12,10 @@ import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { isActivePath } from "./site-header";
 
+/** Policy pages and Contact sit in the "Support" group, as in the desktop dropdown. */
 const SECONDARY = [
   { label: "Wishlist", href: "/wishlist" },
   { label: "FAQ", href: "/faq" },
-  { label: "Shipping & returns", href: "/shipping-returns" },
   { label: "About us", href: "/about" },
 ];
 
@@ -74,12 +74,16 @@ export function MobileMenu() {
               <MenuLink href="/" label="Home" active={pathname === "/"} />
             </li>
             {MAIN_NAV.map((link) => (
-              <li key={link.href}>
-                <MenuLink href={link.href} label={link.label} active={isActivePath(pathname, link.href)} />
+              <li key={link.label}>
+                {"children" in link ? (
+                  <MenuGroup label={link.label} links={link.children} pathname={pathname} />
+                ) : (
+                  <MenuLink href={link.href} label={link.label} active={isActivePath(pathname, link.href)} />
+                )}
               </li>
             ))}
           </ul>
-          <ul className="mt-6 grid grid-cols-2 gap-2">
+          <ul className="mt-6 grid grid-cols-3 gap-2">
             {SECONDARY.map((link) => (
               <li key={link.href}>
                 <Link
@@ -107,11 +111,56 @@ export function MobileMenu() {
             </a>
           </div>
           <p className="text-xs text-muted">
-            Cash on Delivery all over Pakistan · Delivery in {SHIPPING.deliveryDays}
+            Pay by bank transfer · Delivery in {SHIPPING.deliveryDays}
           </p>
         </div>
       </div>
     </div>
+  );
+}
+
+/** Expandable group ("Support"). Starts open on one of its own pages. */
+function MenuGroup({ label, links, pathname }: { label: string; links: NavLink[]; pathname: string }) {
+  const active = links.some((link) => isActivePath(pathname, link.href));
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const expanded = toggled ?? active;
+  const listId = useId();
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={listId}
+        onClick={() => setToggled(!expanded)}
+        className={cn(
+          "flex min-h-[56px] w-full items-center justify-between border-b border-line text-left font-display text-xl font-bold tracking-heading",
+          active ? "text-olive" : "text-ink",
+        )}
+      >
+        {label}
+        <ChevronDown
+          className={cn("h-5 w-5 text-muted transition-transform duration-200", expanded && "rotate-180")}
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
+      </button>
+      <ul id={listId} hidden={!expanded} className="border-b border-line py-1">
+        {links.map((link) => {
+          const current = isActivePath(pathname, link.href);
+          return (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                aria-current={current ? "page" : undefined}
+                className={cn("flex min-h-tap items-center pl-4 text-base font-medium", current ? "text-olive" : "text-ink")}
+              >
+                {link.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 

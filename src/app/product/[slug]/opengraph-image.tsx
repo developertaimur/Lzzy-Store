@@ -23,7 +23,7 @@ export default async function ProductOgImage({ params }: { params: Promise<{ slu
 
   return new ImageResponse(
     (
-      <OgFrame footer="Cash on Delivery across Pakistan · Local warranty · lzzy.tech">
+      <OgFrame footer="Delivery across Pakistan · Local warranty · lzzy.tech">
         {eyebrow && (
           <div style={{ display: "flex", fontSize: 26, letterSpacing: 4, textTransform: "uppercase", color: OG_COLORS.olive }}>
             {eyebrow}

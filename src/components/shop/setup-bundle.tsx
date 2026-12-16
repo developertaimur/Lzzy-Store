@@ -70,7 +70,7 @@ export function SetupBundle({ products: initial }: { products: WooProduct[] }) {
                 ? "Select at least one item"
                 : `Add ${selected.length} ${selected.length === 1 ? "item" : "items"} to cart`}
             </button>
-            <p className="mt-3 text-xs text-muted">Cash on Delivery. Each item keeps its own warranty.</p>
+            <p className="mt-3 text-xs text-muted">Each item keeps its own warranty.</p>
           </div>
         </div>
 

@@ -10,7 +10,7 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <OgFrame footer={`Cash on Delivery across Pakistan · Delivery in ${SHIPPING.deliveryDays} · lzzy.tech`}>
+      <OgFrame footer={`Delivery across Pakistan in ${SHIPPING.deliveryDays} · lzzy.tech`}>
         <div style={{ display: "flex", fontSize: 92, lineHeight: 1.02, letterSpacing: -3 }}>{SITE.tagline}</div>
         <div style={{ display: "flex", marginTop: 28, fontSize: 32, lineHeight: 1.35, color: OG_COLORS.muted }}>
           Keyboards, mice, headsets, monitors and desk accessories, chosen for people who care about their setup.

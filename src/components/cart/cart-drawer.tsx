@@ -11,7 +11,7 @@ import { useUiStore } from "@/store/ui-store";
 import { Sheet } from "@/components/ui/sheet";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { CartLineRow } from "./cart-line";
-import { CartTotals, FreeDeliveryProgress } from "./cart-totals";
+import { CartTotals } from "./cart-totals";
 import { StockAlert } from "./stock-alert";
 
 /**
@@ -51,7 +51,7 @@ export function CartDrawer() {
       footer={
         cart.lines.length > 0 ? (
           <div>
-            <CartTotals subtotal={cart.subtotal} deliveryFee={cart.deliveryFee} total={cart.total} />
+            <CartTotals subtotal={cart.subtotal} total={cart.total} />
             <div className="mt-4 grid grid-cols-2 gap-3">
               <Link href="/cart" onClick={close} className="btn btn-outline px-4">
                 View cart
@@ -110,7 +110,6 @@ export function CartDrawer() {
         </div>
       ) : (
         <>
-          <FreeDeliveryProgress subtotal={cart.subtotal} className="py-3" />
           <StockAlert issues={issues} onAccept={accept} className="mt-2" />
           <ul className="divide-y divide-line" aria-label="Items in your cart">
             {cart.lines.map((line) => (

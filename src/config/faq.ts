@@ -12,19 +12,19 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: "How do I pay?",
-        a: "Cash on Delivery only. You pay the rider in cash when your parcel arrives. There is nothing to pay online and no card is needed.",
+        a: "By bank transfer (IBFT) only. Cash on Delivery is not available. After you place your order you see our bank details; transfer the total, then send your payment receipt on WhatsApp.",
       },
       {
-        q: "Will someone confirm my order?",
-        a: "Yes. After you place an order we call or WhatsApp you within working hours to confirm the address and the items. Orders are dispatched only after confirmation.",
+        q: "When is my order confirmed?",
+        a: "Once we have verified your payment. We check every receipt by hand, then your order moves into processing. Orders are not processed or dispatched until the payment is verified.",
       },
       {
         q: "Can I order on WhatsApp instead?",
-        a: "Yes. Every product page, the cart and the checkout have an “Order on WhatsApp” button. It opens a chat with your items and total already written, so you only need to add your name and address.",
+        a: "Yes. Every product page, the cart and the checkout have an “Order on WhatsApp” button. It opens a chat with your items and total already written, so you only need to add your name and address. Payment is by bank transfer either way.",
       },
       {
         q: "Can I change or cancel my order?",
-        a: "Message us on WhatsApp with your order number (it starts with LZ-) before the parcel is dispatched and we will change or cancel it. Once it is with the courier, you can refuse the delivery.",
+        a: "Message us on WhatsApp with your order number (it starts with LZ-) before the parcel is dispatched and we will help.",
       },
     ],
   },
@@ -34,37 +34,41 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: "How long does delivery take?",
-        a: "2–5 working days to most cities. Lahore orders confirmed before 2 pm usually arrive the next working day.",
+        a: "Usually 2–5 working days after your payment is verified. Remote areas can take a little longer.",
       },
       {
         q: "How much is delivery?",
-        a: "Delivery is free on orders above Rs 10,000. Below that it is a flat Rs 250 anywhere in Pakistan.",
+        a: "Shipping charges depend on the parcel weight and your location. We tell you the charge before your order is dispatched.",
       },
       {
         q: "Do you deliver to my city?",
         a: "We deliver nationwide through our courier partners, including smaller towns. If your city is not in the checkout list, choose “Other city” and type it in.",
       },
       {
-        q: "Can I open the parcel before paying?",
-        a: "Couriers do not allow opening before payment. Please record a short unboxing video. If anything is missing or faulty, send it to us within 7 days and we will sort it out.",
+        q: "How do I track my order?",
+        a: "Once your order is dispatched we share the courier name and tracking number on the contact details you gave at checkout.",
+      },
+      {
+        q: "Do I need to record an unboxing video?",
+        a: "Yes, please. Record one continuous, unedited video while opening the parcel, showing the sealed parcel, the shipping label and the product. We may ask for it if you report a damaged, faulty, incorrect or missing item.",
       },
     ],
   },
   {
     id: "warranty",
-    title: "Warranty and replacement",
+    title: "Warranty and returns",
     items: [
       {
         q: "What warranty do products have?",
-        a: "Most products have a 1 year local warranty (the exact period is on each product page). Claims are handled by us in Lahore, not sent abroad.",
+        a: "Most products have a 1 year local warranty (the exact period is on each product page). Claims are handled by us in Karachi, not sent abroad.",
       },
       {
-        q: "What if my item arrives faulty?",
-        a: "Tell us within 7 days of delivery and we will replace it. Keep the box and accessories; we arrange the pickup.",
+        q: "What if my item arrives faulty or wrong?",
+        a: "Report it on the same day it is delivered, through our Contact page or WhatsApp, and keep your unboxing video. Every claim is inspected before it is approved.",
       },
       {
         q: "Can I return something I simply do not want?",
-        a: "Unopened items can be returned within 7 days; you pay the return delivery. Opened items can only be returned if faulty.",
+        a: "No. We do not accept returns for a change of mind. This does not affect valid claims for faulty, incorrect or materially misdescribed products.",
       },
     ],
   },

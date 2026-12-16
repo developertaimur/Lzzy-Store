@@ -18,7 +18,7 @@ export const HERO_SLIDES: HeroSlideConfig[] = [
     id: "setup",
     eyebrow: "Computer accessories, delivered across Pakistan",
     title: "Your Setup. Your Standard.",
-    body: "Keyboards, mice and headsets chosen for how they feel after eight hours, not eight minutes. Pay in cash when it arrives.",
+    body: "Keyboards, mice and headsets chosen for how they feel after eight hours, not eight minutes.",
     cta: { label: "Shop all", href: "/shop" },
     secondary: { label: "Browse categories", href: "/categories" },
     productSlug: "keychron-k2-pro",
@@ -48,10 +48,10 @@ export const HERO_INTERVAL_MS = 7000;
 
 /** Four promises under the hero. WordPress: a Columns block (or ACF repeater) on the front page. */
 export const TRUST_ITEMS = [
-  { id: "cod", title: "Cash on Delivery", body: "Pay when it arrives, anywhere in Pakistan." },
-  { id: "delivery", title: "Fast nationwide delivery", body: "2–5 working days. Free over Rs 10,000." },
-  { id: "warranty", title: "Local warranty", body: "Claims handled by us in Lahore." },
-  { id: "replacement", title: "7-day replacement", body: "Faulty on arrival? We replace it." },
+  { id: "delivery", title: "Nationwide delivery", body: "2–5 working days, anywhere in Pakistan." },
+  { id: "payment", title: "Bank transfer", body: "Pay by IBFT, send your receipt on WhatsApp." },
+  { id: "warranty", title: "Local warranty", body: "Claims handled by us in Karachi." },
+  { id: "genuine", title: "Genuine products", body: "From authorised distributors, checked before dispatch." },
 ] as const;
 
 /**

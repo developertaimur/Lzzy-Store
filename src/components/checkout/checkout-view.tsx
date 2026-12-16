@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Banknote, ChevronDown, Lock, ShoppingBag } from "lucide-react";
-import { OTHER_CITY } from "@/config/cities";
+import { ChevronDown, Landmark, Lock, ShoppingBag } from "lucide-react";
+import { OTHER_CITY, PROVINCES, provinceForCity } from "@/config/cities";
+import { PAYMENT } from "@/config/site";
 import { createOrder } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { formatPKR } from "@/lib/price";
@@ -26,10 +27,18 @@ import { CityCombobox } from "./city-combobox";
 const input =
   "w-full rounded-card border border-line bg-bg px-4 text-base text-ink placeholder:text-muted focus:border-olive aria-invalid:border-sale";
 
+/** Same chevron as the contact form's topic select. */
+const selectChevron = {
+  backgroundImage:
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888a80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+};
+
 /**
- * Cash on Delivery checkout. Stock is re-checked on load, every 60 seconds, and again on "Place order";
+ * Bank transfer checkout (no Cash on Delivery). Place order stays disabled until the shopper ticks the bank
+ * transfer box under the order summary. Stock is re-checked on load, every 60 seconds, and again on "Place order";
  * if anything changed, ordering is blocked until the shopper accepts the updated cart.
- * WooCommerce: classic checkout `[woocommerce_checkout]` with COD as the only gateway (see WORDPRESS-NOTES.md §6).
+ * WooCommerce: classic checkout `[woocommerce_checkout]` with Direct bank transfer (BACS) as the only gateway
+ * (see WORDPRESS-NOTES.md §6).
  */
 export function CheckoutView() {
   const router = useRouter();
@@ -51,6 +60,8 @@ export function CheckoutView() {
     register,
     control,
     handleSubmit,
+    getValues,
+    setValue,
     formState: { errors },
   } = useForm<CheckoutValues>({
     resolver: zodResolver(checkoutSchema),
@@ -59,6 +70,9 @@ export function CheckoutView() {
   });
   const values = useWatch({ control });
   const city = values.city === OTHER_CITY ? values.otherCity : values.city;
+  const acknowledged = values.bankTransferAck === true;
+  /** Province last filled in from the city, so changing the city can update it without overwriting a manual choice. */
+  const autoProvince = useRef("");
 
   const onSubmit = async (data: CheckoutValues) => {
     setPlacing(true);
@@ -75,6 +89,7 @@ export function CheckoutView() {
         phone: normalisePhone(data.phone),
         email: data.email || undefined,
         city: data.city === OTHER_CITY ? data.otherCity : data.city,
+        province: data.province,
         address: data.address,
         landmark: data.landmark || undefined,
         notes: data.notes || undefined,
@@ -113,7 +128,7 @@ export function CheckoutView() {
   const whatsapp = cartWhatsAppLink(
     cart.lines.map((l) => ({ name: l.product.name, quantity: l.quantity, unitPrice: l.unitPrice })),
     cart,
-    { fullName: values.fullName, phone: values.phone, city, address: values.address },
+    { fullName: values.fullName, phone: values.phone, city, province: values.province, address: values.address },
   );
 
   return (
@@ -123,61 +138,6 @@ export function CheckoutView() {
       className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14"
       aria-label="Checkout"
     >
-      {/* Order summary: collapsible on mobile (shown first), sticky on desktop. */}
-      <aside
-        aria-labelledby={`${summaryId}-heading`}
-        className="order-first lg:order-last lg:sticky lg:top-[calc(var(--lz-header-h)+1.5rem)] lg:self-start"
-      >
-        <div className="rounded-card border border-line bg-surface/60 lg:bg-transparent">
-          <button
-            type="button"
-            onClick={() => setSummaryOpen((v) => !v)}
-            aria-expanded={summaryOpen}
-            aria-controls={summaryId}
-            className="flex min-h-14 w-full items-center justify-between gap-3 px-4 text-left lg:hidden"
-          >
-            <span className="flex items-center gap-2 text-sm font-medium">
-              <ShoppingBag aria-hidden="true" className="h-4.5 w-4.5" strokeWidth={1.75} />
-              {summaryOpen ? "Hide" : "Show"} order summary
-              <ChevronDown
-                aria-hidden="true"
-                className={cn("h-4 w-4 transition-transform", summaryOpen && "rotate-180")}
-              />
-            </span>
-            <span className="price">{formatPKR(cart.total)}</span>
-          </button>
-          <div id={summaryId} className={cn("border-t border-line p-4 sm:p-5 lg:block lg:border-t-0", !summaryOpen && "hidden")}>
-            <h2 id={`${summaryId}-heading`} className="text-lg max-lg:sr-only">
-              Order summary
-            </h2>
-            <ul className="mt-2 divide-y divide-line lg:mt-4">
-              {cart.lines.map((line) => (
-                <li key={line.product.id} className="flex items-center gap-3 py-3">
-                  <span className="relative size-14 shrink-0 overflow-hidden rounded-[10px]">
-                    <ProductImage
-                      src={line.product.images[0]?.src ?? ""}
-                      alt=""
-                      category={line.product.categories[0]?.slug}
-                      sizes="56px"
-                    />
-                    <span className="absolute right-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-pill bg-ink px-1 text-[11px] font-bold text-bg tabular-nums">
-                      {line.quantity}
-                      <span className="sr-only"> × </span>
-                    </span>
-                  </span>
-                  <span className="min-w-0 flex-1 text-sm leading-snug">{line.product.name}</span>
-                  <span className="price shrink-0 text-sm">{formatPKR(line.lineTotal)}</span>
-                </li>
-              ))}
-            </ul>
-            <CartTotals subtotal={cart.subtotal} deliveryFee={cart.deliveryFee} total={cart.total} className="mt-3 border-t border-line pt-4" />
-            <Link href="/cart" className="mt-3 inline-flex min-h-tap items-center text-sm font-medium link-underline">
-              Edit cart
-            </Link>
-          </div>
-        </div>
-      </aside>
-
       <div className="min-w-0 space-y-10">
         <Section title="Contact" step={1}>
           <Field id="fullName" label="Full name" error={errors.fullName?.message}>
@@ -231,7 +191,15 @@ export function CheckoutView() {
                     ref={field.ref}
                     id="city"
                     value={field.value}
-                    onChange={field.onChange}
+                    onChange={(next) => {
+                      field.onChange(next);
+                      const guess = provinceForCity(next);
+                      const current = getValues("province");
+                      if (guess && (current === "" || current === autoProvince.current)) {
+                        autoProvince.current = guess;
+                        setValue("province", guess, { shouldDirty: true, shouldValidate: Boolean(errors.province) });
+                      }
+                    }}
                     onBlur={field.onBlur}
                     invalid={Boolean(errors.city)}
                     describedBy={errors.city ? "city-error" : undefined}
@@ -251,6 +219,24 @@ export function CheckoutView() {
                 />
               </Field>
             )}
+            <Field id="province" label="Province" error={errors.province?.message}>
+              <select
+                id="province"
+                autoComplete="address-level1"
+                aria-invalid={errors.province ? true : undefined}
+                aria-describedby={errors.province ? "province-error" : undefined}
+                className={cn(input, "h-12 appearance-none bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10")}
+                style={selectChevron}
+                {...register("province")}
+              >
+                <option value="">Choose your province</option>
+                {PROVINCES.map((province) => (
+                  <option key={province.code} value={province.name}>
+                    {province.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
           </div>
           <Field id="address" label="Address" hint="House number, street, block and area." error={errors.address?.message}>
             <textarea
@@ -290,36 +276,115 @@ export function CheckoutView() {
           <div className="flex items-start gap-3 rounded-card border-2 border-olive bg-olive/5 p-4">
             <input
               type="radio"
-              id="payment-cod"
+              id="payment-bacs"
               name="payment"
+              value={PAYMENT.method}
               checked
               readOnly
               className="mt-1 size-4 accent-olive"
             />
-            <label htmlFor="payment-cod" className="flex-1">
+            <label htmlFor="payment-bacs" className="flex-1">
               <span className="flex items-center gap-2 font-display font-bold">
-                <Banknote aria-hidden="true" className="h-5 w-5 text-olive" strokeWidth={1.5} />
-                Cash on Delivery
+                <Landmark aria-hidden="true" className="h-5 w-5 text-olive" strokeWidth={1.5} />
+                {PAYMENT.title}
               </span>
-              <span className="mt-1 block text-sm text-muted">
-                Pay in cash when your order arrives. Please keep{" "}
-                <span className="font-medium text-ink tabular-nums">{formatPKR(cart.total)}</span> ready. No card or
-                advance payment needed.
-              </span>
+              <span className="mt-1 block text-sm text-muted">{PAYMENT.description}</span>
             </label>
           </div>
         </Section>
+      </div>
 
-        <div className="space-y-4">
+      {/*
+        Right column, sticky on desktop: summary, then the bank transfer box and Place order under "Edit cart".
+        Below 1024px the wrapper is `display: contents`, so the summary sits above the form and the box and
+        button come last, after the payment section.
+      */}
+      <div className="contents lg:sticky lg:top-[calc(var(--lz-header-h)+1.5rem)] lg:block lg:self-start">
+        {/* Order summary: collapsible and shown first on mobile. */}
+        <aside aria-labelledby={`${summaryId}-heading`} className="order-first lg:order-none">
+          <div className="rounded-card border border-line bg-surface/60 lg:bg-transparent">
+            <button
+              type="button"
+              onClick={() => setSummaryOpen((v) => !v)}
+              aria-expanded={summaryOpen}
+              aria-controls={summaryId}
+              className="flex min-h-14 w-full items-center justify-between gap-3 px-4 text-left lg:hidden"
+            >
+              <span className="flex items-center gap-2 text-sm font-medium">
+                <ShoppingBag aria-hidden="true" className="h-4.5 w-4.5" strokeWidth={1.75} />
+                {summaryOpen ? "Hide" : "Show"} order summary
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn("h-4 w-4 transition-transform", summaryOpen && "rotate-180")}
+                />
+              </span>
+              <span className="price">{formatPKR(cart.total)}</span>
+            </button>
+            <div id={summaryId} className={cn("border-t border-line p-4 sm:p-5 lg:block lg:border-t-0", !summaryOpen && "hidden")}>
+              <h2 id={`${summaryId}-heading`} className="text-lg max-lg:sr-only">
+                Order summary
+              </h2>
+              <ul className="mt-2 divide-y divide-line lg:mt-4">
+                {cart.lines.map((line) => (
+                  <li key={line.product.id} className="flex items-center gap-3 py-3">
+                    <span className="relative size-14 shrink-0 overflow-hidden rounded-[10px]">
+                      <ProductImage
+                        src={line.product.images[0]?.src ?? ""}
+                        alt=""
+                        category={line.product.categories[0]?.slug}
+                        sizes="56px"
+                      />
+                      <span className="absolute right-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-pill bg-ink px-1 text-[11px] font-bold text-bg tabular-nums">
+                        {line.quantity}
+                        <span className="sr-only"> × </span>
+                      </span>
+                    </span>
+                    <span className="min-w-0 flex-1 text-sm leading-snug">{line.product.name}</span>
+                    <span className="price shrink-0 text-sm">{formatPKR(line.lineTotal)}</span>
+                  </li>
+                ))}
+              </ul>
+              <CartTotals subtotal={cart.subtotal} total={cart.total} showDelivery className="mt-3 border-t border-line pt-4" />
+              <Link href="/cart" className="mt-3 inline-flex min-h-tap items-center text-sm font-medium link-underline">
+                Edit cart
+              </Link>
+            </div>
+          </div>
+        </aside>
+        <div className="order-last space-y-4 lg:order-none lg:mt-4">
+          <label
+            htmlFor="bankTransferAck"
+            className={cn(
+              "flex cursor-pointer items-start gap-3 rounded-card border p-4 text-sm leading-relaxed transition-colors",
+              acknowledged ? "border-olive bg-olive/5" : "border-sale/50 bg-sale/5",
+            )}
+          >
+            <input
+              type="checkbox"
+              id="bankTransferAck"
+              aria-describedby="place-order-help"
+              className="mt-1 size-4.5 shrink-0 cursor-pointer accent-olive"
+              {...register("bankTransferAck")}
+            />
+            <span>
+              I understand <strong className="font-semibold">Cash on Delivery is not available</strong> and this order
+              is paid by bank transfer before dispatch.
+            </span>
+          </label>
           <StockAlert ref={alertRef} issues={issues} onAccept={() => { accept(); setBlocked(false); }} blocking={blocked} />
           <button
             type="submit"
-            disabled={placing || issues.length > 0}
+            disabled={placing || issues.length > 0 || !acknowledged}
+            aria-describedby="place-order-help"
             className="btn btn-primary h-14 w-full text-base"
           >
             <Lock aria-hidden="true" className="h-4.5 w-4.5" strokeWidth={1.75} />
-            {placing ? "Placing your order…" : `Place order · ${formatPKR(cart.total)}`}
+            {placing ? "Placing your order…" : "Place order · Bank transfer"}
           </button>
+          <div id="place-order-help" className="space-y-1 text-center text-xs">
+            {!acknowledged && <p className="font-medium text-sale">Tick the box above to place your order.</p>}
+            <p className="text-muted">You&apos;ll get bank details + a WhatsApp link to send your receipt next.</p>
+          </div>
           <p className="text-center text-xs text-muted">
             By placing your order you agree to our{" "}
             <Link href="/terms" className="link-underline">

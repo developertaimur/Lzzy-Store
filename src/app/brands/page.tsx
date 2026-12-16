@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Brands",
-  description: "Keychron, Logitech, Razer, HyperX, SteelSeries, Samsung and more, with local warranty and Cash on Delivery.",
+  description: "Keychron, Logitech, Razer, HyperX, SteelSeries, Samsung and more, with local warranty and delivery across Pakistan.",
   path: "/brands",
 });
 

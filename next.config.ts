@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // The combined page was split into the client's two policies (Shipping policy and Return policy).
+  async redirects() {
+    return [{ source: "/shipping-returns", destination: "/shipping", permanent: true }];
+  },
 };
 
 export default nextConfig;

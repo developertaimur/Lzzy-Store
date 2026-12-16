@@ -9,7 +9,7 @@
  * max_price, stock_status, on_sale, attributes, orderby, page, per_page, include).
  */
 import type { WooBrand, WooCategory, WooProduct, WooReview } from "@/types/woo";
-import { SHIPPING } from "@/config/site";
+import { PAYMENT } from "@/config/site";
 import { discountPercent, getPrice } from "./price";
 import { getStockOverrides } from "./stock-simulator";
 
@@ -71,6 +71,8 @@ export type OrderCustomer = {
   phone: string;
   email?: string;
   city: string;
+  /** WooCommerce `billing_state` / `shipping_state`. Optional only because orders saved before it existed lack it. */
+  province?: string;
   address: string;
   landmark?: string;
   notes?: string;
@@ -90,9 +92,13 @@ export type Order = {
   customer: OrderCustomer;
   lines: OrderLine[];
   subtotal: number;
-  deliveryFee: number;
+  /** Products only. Shipping is confirmed with the customer before dispatch (see /shipping). */
   total: number;
-  paymentMethod: "cod";
+  /** WooCommerce Direct bank transfer gateway. */
+  paymentMethod: typeof PAYMENT.method;
+  paymentMethodTitle: string;
+  /** Like WooCommerce BACS orders: on hold until the receipt is verified. */
+  status: "on-hold";
 };
 
 /* -------------------------------------------------------------------------- */
@@ -303,16 +309,13 @@ export async function getStock(ids: number[]): Promise<StockInfo[]> {
   return items.map(({ id, stock_quantity, stock_status }) => ({ id, stock_quantity, stock_status }));
 }
 
-export function deliveryFeeFor(subtotal: number): number {
-  return subtotal === 0 || subtotal >= SHIPPING.freeDeliveryThreshold ? 0 : SHIPPING.deliveryFee;
-}
-
 const ORDER_KEY = "lzzy-last-order";
 
 /**
- * Places a Cash on Delivery order. Prices are always recalculated from the catalogue, never taken
- * from the client. The demo stores the order in sessionStorage for /order-success.
- * WooCommerce: Store API `POST /wp-json/wc/store/v1/checkout` with payment_method "cod".
+ * Places a bank transfer order (no Cash on Delivery). Prices are always recalculated from the catalogue, never
+ * taken from the client. The demo stores the order in sessionStorage for /order-success.
+ * WooCommerce: Store API `POST /wp-json/wc/store/v1/checkout` with `payment_method: "bacs"`; the order is created
+ * "on-hold" until the team verifies the receipt sent on WhatsApp.
  */
 export async function createOrder(payload: OrderPayload): Promise<Order> {
   await delay(500);
@@ -324,16 +327,16 @@ export async function createOrder(payload: OrderPayload): Promise<Order> {
     return [{ productId: product.id, name: product.name, slug: product.slug, unitPrice, quantity: line.quantity, lineTotal: unitPrice * line.quantity }];
   });
   const subtotal = lines.reduce((sum, l) => sum + l.lineTotal, 0);
-  const deliveryFee = deliveryFeeFor(subtotal);
   const order: Order = {
     number: `LZ-${String(Math.floor(100000 + Math.random() * 900000))}`,
     createdAt: new Date().toISOString(),
     customer: payload.customer,
     lines,
     subtotal,
-    deliveryFee,
-    total: subtotal + deliveryFee,
-    paymentMethod: "cod",
+    total: subtotal,
+    paymentMethod: PAYMENT.method,
+    paymentMethodTitle: PAYMENT.title,
+    status: "on-hold",
   };
   try {
     window.sessionStorage.setItem(ORDER_KEY, JSON.stringify(order));

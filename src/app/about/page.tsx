@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Banknote, PackageCheck, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
+import { ArrowRight, Landmark, PackageCheck, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
 import { SITE } from "@/config/site";
 import { CITIES } from "@/config/cities";
 import { getBrands, getProducts, getReviews } from "@/lib/api";
@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "About us",
-  description: "Lzzy Tech is a small Lahore team selling keyboards, mice, headsets and monitors we would use ourselves, with Cash on Delivery across Pakistan.",
+  description: "Lzzy Tech is a small Karachi team selling keyboards, mice, headsets and monitors we would use ourselves, delivered across Pakistan.",
   path: "/about",
 });
 
@@ -25,14 +25,14 @@ const VALUES: { icon: LucideIcon; title: string; body: string }[] = [
     body: "The number on the page is what is on our shelf. If something sells out while you check out, we tell you before you order.",
   },
   {
-    icon: Banknote,
-    title: "Pay when it arrives",
-    body: "Cash on Delivery to every city we serve. No cards, no advance payment, no surprises at the door.",
+    icon: Landmark,
+    title: "Simple, checked payments",
+    body: "Pay by bank transfer and send your receipt on WhatsApp. A real person verifies every payment before your order is dispatched.",
   },
   {
     icon: ShieldCheck,
     title: "Warranty handled here",
-    body: "Claims come to our shop in Lahore, not a form that disappears abroad. Faulty on arrival? Replaced within 7 days.",
+    body: "Claims come to us in Karachi, not a form that disappears abroad.",
   },
 ];
 
@@ -49,7 +49,7 @@ export default async function AboutPage() {
   const stats = [
     { value: String(total), label: "products, each one tested" },
     { value: String(brands.length), label: "brands we trust" },
-    { value: `${CITIES.length}+`, label: "cities with Cash on Delivery" },
+    { value: `${CITIES.length}+`, label: "cities we deliver to" },
     { value: average.toFixed(1), label: "average review rating" },
   ];
 
@@ -59,7 +59,7 @@ export default async function AboutPage() {
         crumbs={[{ label: "About" }]}
         eyebrow={`About ${SITE.name}`}
         title="A small shop for people who care about their setup."
-        lead="Lzzy Tech started in Lahore with a simple idea: sell the keyboards, mice and headsets we would buy ourselves, describe them honestly, and let people pay when the parcel arrives."
+        lead="Lzzy Tech started in Karachi with a simple idea: sell the keyboards, mice and headsets we would buy ourselves, describe them honestly, and deliver them anywhere in Pakistan."
       />
 
       <section aria-labelledby="about-numbers" className="container-page py-12 lg:py-16">

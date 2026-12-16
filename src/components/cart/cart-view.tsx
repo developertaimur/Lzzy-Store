@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Banknote, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import { ArrowLeft, Landmark, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { SHIPPING } from "@/config/site";
 import { useCart } from "@/lib/use-cart";
 import { useStockCheck } from "@/lib/use-stock-check";
 import { cartWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { CartLineRow } from "./cart-line";
-import { CartTotals, FreeDeliveryProgress } from "./cart-totals";
+import { CartTotals } from "./cart-totals";
 import { StockAlert } from "./stock-alert";
 
 /** Full cart page. Re-checks stock on load and every 60 seconds. WooCommerce: Cart block / [woocommerce_cart]. */
@@ -52,8 +52,7 @@ export function CartView() {
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
       <div className="min-w-0">
-        <FreeDeliveryProgress subtotal={cart.subtotal} className="rounded-card bg-surface p-4" />
-        <StockAlert issues={issues} onAccept={accept} className="mt-4" />
+        <StockAlert issues={issues} onAccept={accept} className="mb-4" />
         <ul className="mt-2 divide-y divide-line border-b border-line" aria-label="Items in your cart">
           {cart.lines.map((line) => (
             <CartLineRow key={line.product.id} line={line} />
@@ -70,7 +69,7 @@ export function CartView() {
           <h2 id="summary-heading" className="text-lg">
             Order summary
           </h2>
-          <CartTotals subtotal={cart.subtotal} deliveryFee={cart.deliveryFee} total={cart.total} className="mt-4" />
+          <CartTotals subtotal={cart.subtotal} total={cart.total} className="mt-4" />
           <Link
             href="/checkout"
             className="btn btn-primary mt-5 h-12 w-full aria-disabled:opacity-50"
@@ -79,7 +78,7 @@ export function CartView() {
               if (issues.length > 0) event.preventDefault();
             }}
           >
-            Checkout, Cash on Delivery
+            Checkout
           </Link>
           {issues.length > 0 && (
             <p className="mt-2 text-xs text-sale">Update your cart above to continue.</p>
@@ -103,8 +102,8 @@ export function CartView() {
               Delivery in {SHIPPING.deliveryDays} anywhere in Pakistan.
             </li>
             <li className="flex gap-3">
-              <Banknote aria-hidden="true" className="h-5 w-5 shrink-0 text-olive" strokeWidth={1.5} />
-              Cash on Delivery only. Check your parcel, then pay.
+              <Landmark aria-hidden="true" className="h-5 w-5 shrink-0 text-olive" strokeWidth={1.5} />
+              Pay by bank transfer, then send your receipt on WhatsApp.
             </li>
             <li className="flex gap-3">
               <ShieldCheck aria-hidden="true" className="h-5 w-5 shrink-0 text-olive" strokeWidth={1.5} />

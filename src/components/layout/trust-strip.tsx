@@ -1,15 +1,15 @@
-import { Banknote, RotateCcw, ShieldCheck, Truck, type LucideIcon } from "lucide-react";
+import { BadgeCheck, Landmark, ShieldCheck, Truck, type LucideIcon } from "lucide-react";
 import { TRUST_ITEMS } from "@/config/home";
 import { cn } from "@/lib/cn";
 
 const ICONS: Record<(typeof TRUST_ITEMS)[number]["id"], LucideIcon> = {
-  cod: Banknote,
   delivery: Truck,
+  payment: Landmark,
   warranty: ShieldCheck,
-  replacement: RotateCcw,
+  genuine: BadgeCheck,
 };
 
-/** Four store promises (COD, delivery, warranty, replacement). Two columns on mobile, four from 1024px. */
+/** Four store promises (delivery, bank transfer, warranty, genuine products). Two columns on mobile, four from 1024px. */
 export function TrustStrip({ className }: { className?: string }) {
   return (
     <section aria-label="Why shop with Lzzy Tech" className={cn("border-b border-line bg-surface", className)}>

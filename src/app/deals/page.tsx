@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Deals",
-  description: "This week's deal plus every discounted keyboard, mouse, headset and monitor. Cash on Delivery nationwide.",
+  description: "This week's deal plus every discounted keyboard, mouse, headset and monitor. Delivery across Pakistan.",
   path: "/deals",
 });
 

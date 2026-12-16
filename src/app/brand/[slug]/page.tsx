@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!brand) return {};
   return pageMetadata({
     title: `${brand.name} in Pakistan`,
-    description: `${brand.description} Shop ${brand.name} at Lzzy Tech with local warranty and Cash on Delivery.`,
+    description: `${brand.description} Shop ${brand.name} at Lzzy Tech with local warranty and delivery across Pakistan.`,
     path: `/brand/${brand.slug}`,
   });
 }

@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Landmark } from "lucide-react";
+import { BANK_DETAILS, SHIPPING, whatsappLink } from "@/config/site";
 import { getLastOrder, type Order } from "@/lib/api";
 import { formatPKR } from "@/lib/price";
-import { orderWhatsAppLink } from "@/lib/whatsapp";
+import { receiptWhatsAppLink } from "@/lib/whatsapp";
 import { CartTotals } from "@/components/cart/cart-totals";
+import { CopyButton } from "@/components/ui/copy-button";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 /** Animated check mark: the circle and tick draw in (static with reduced motion). */
@@ -27,8 +30,9 @@ function CheckMark() {
 }
 
 /**
- * Order confirmation, read from sessionStorage (this tab only).
- * WooCommerce: `checkout/thankyou.php` on the order-received endpoint.
+ * Order confirmation, read from sessionStorage (this tab only). Payment is by bank transfer: the page shows the
+ * account details (BANK_DETAILS in src/config/site.ts) and a WhatsApp link to send the receipt.
+ * WooCommerce: `checkout/thankyou.php` on the order-received endpoint; BACS prints the account details there.
  */
 export function OrderSuccessView() {
   const [order, setOrder] = useState<Order | null | undefined>(undefined);
@@ -44,12 +48,24 @@ export function OrderSuccessView() {
       <div className="text-center">
         <h1 className="text-2xl sm:text-3xl">No recent order in this tab</h1>
         <p className="mx-auto mt-3 max-w-md text-muted">
-          Order details are kept only in the tab where the order was placed. If you just ordered, we will call or
-          WhatsApp you shortly to confirm.
+          Order details are kept only in the tab where the order was placed. If you just ordered, send your bank
+          transfer receipt and order number (it starts with LZ-) on WhatsApp.
         </p>
-        <Link href="/shop" className="btn btn-primary mt-8">
-          Continue shopping
-        </Link>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a
+            href={whatsappLink("Hi Lzzy Tech, here is my bank transfer receipt for order LZ-")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-olive"
+          >
+            <WhatsAppIcon className="h-4.5 w-4.5" />
+            Send receipt on WhatsApp
+            <span className="sr-only">(opens WhatsApp)</span>
+          </a>
+          <Link href="/shop" className="btn btn-outline">
+            Continue shopping
+          </Link>
+        </div>
       </div>
     );
   }
@@ -59,6 +75,8 @@ export function OrderSuccessView() {
     timeStyle: "short",
     timeZone: "Asia/Karachi",
   }).format(new Date(order.createdAt));
+  const amount = formatPKR(order.total);
+  const receiptHref = receiptWhatsAppLink(order.number, order.total);
 
   return (
     <div>
@@ -67,27 +85,51 @@ export function OrderSuccessView() {
         <p className="eyebrow mt-6">Order {order.number}</p>
         <h1 className="mt-2 text-2xl sm:text-3xl">Thank you, {order.customer.fullName.split(" ")[0]}. Your order is placed.</h1>
         <p className="mt-3 max-w-lg text-muted">
-          We will call or WhatsApp you on <span className="font-medium text-ink">{order.customer.phone}</span> within two
-          working hours to confirm. Please keep{" "}
-          <span className="font-medium text-ink tabular-nums">{formatPKR(order.total)}</span> in cash ready for the rider.
+          To confirm it, transfer <span className="font-medium text-ink tabular-nums">{amount}</span> to the account
+          below, then send your receipt on WhatsApp. We dispatch your order once the payment is verified.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href={orderWhatsAppLink(order.number, order.total)} target="_blank" rel="noopener noreferrer" className="btn btn-olive">
-            <WhatsAppIcon className="h-4.5 w-4.5" />
-            Confirm on WhatsApp
-            <span className="sr-only">(opens WhatsApp)</span>
-          </a>
-          <Link href="/shop" className="btn btn-outline">
-            Continue shopping
-          </Link>
-        </div>
       </div>
 
-      <ol className="mt-12 grid gap-3 sm:grid-cols-3" aria-label="What happens next">
+      <section
+        aria-labelledby="bank-details"
+        className="mt-10 rounded-card border-2 border-olive bg-olive/5 p-5 sm:p-6"
+      >
+        <h2 id="bank-details" className="flex items-center gap-2 text-lg">
+          <Landmark aria-hidden="true" className="h-5 w-5 text-olive" strokeWidth={1.5} />
+          Bank transfer details
+        </h2>
+        <dl className="mt-3 divide-y divide-line text-sm">
+          <BankRow label="Amount to pay" copy={String(order.total)} copyLabel="amount">
+            <span className="price text-base">{amount}</span>
+          </BankRow>
+          <BankRow label="Bank">{BANK_DETAILS.bankName}</BankRow>
+          <BankRow label="Account title">{BANK_DETAILS.accountTitle}</BankRow>
+          <BankRow label="Account number" copy={BANK_DETAILS.accountNumber.replace(/\s/g, "")} copyLabel="account number">
+            {BANK_DETAILS.accountNumber}
+          </BankRow>
+          <BankRow label="IBAN" copy={BANK_DETAILS.iban.replace(/\s/g, "")} copyLabel="IBAN">
+            {BANK_DETAILS.iban}
+          </BankRow>
+          <BankRow label="Payment reference" copy={order.number} copyLabel="payment reference">
+            {order.number}
+          </BankRow>
+        </dl>
+        <a href={receiptHref} target="_blank" rel="noopener noreferrer" className="btn btn-olive mt-5 h-12 w-full sm:w-auto">
+          <WhatsAppIcon className="h-4.5 w-4.5" />
+          Send receipt on WhatsApp
+          <span className="sr-only">(opens WhatsApp)</span>
+        </a>
+        <p className="mt-3 text-xs text-muted">
+          Attach a screenshot of your transfer receipt in the chat. Delivery charges, if any, are confirmed with you
+          before dispatch.
+        </p>
+      </section>
+
+      <ol className="mt-10 grid gap-3 sm:grid-cols-3" aria-label="What happens next">
         {[
-          ["Confirmation", "We confirm your order and address by phone or WhatsApp."],
-          ["Dispatch", "Packed and handed to our courier, usually the same or next day."],
-          ["Delivery", "2–5 working days. Check the parcel, then pay the rider."],
+          ["Transfer", `Pay ${amount} by IBFT or bank transfer. Add ${order.number} as the reference if your app allows it.`],
+          ["Send receipt", "Share your payment receipt on WhatsApp. We verify every payment by hand."],
+          ["Dispatch", `Once verified, we pack your order and share the tracking number. Delivery in ${SHIPPING.deliveryDays}.`],
         ].map(([title, body], index) => (
           <li key={title} className="rounded-card bg-surface p-4">
             <span className="font-display text-sm font-bold text-olive tabular-nums">0{index + 1}</span>
@@ -117,7 +159,7 @@ export function OrderSuccessView() {
             </li>
           ))}
         </ul>
-        <CartTotals subtotal={order.subtotal} deliveryFee={order.deliveryFee} total={order.total} className="mt-2 border-t border-line pt-4" />
+        <CartTotals subtotal={order.subtotal} total={order.total} showDelivery className="mt-2 border-t border-line pt-4" />
         <div className="mt-6 grid gap-4 border-t border-line pt-5 text-sm sm:grid-cols-2">
           <div>
             <p className="font-medium">Delivery to</p>
@@ -132,12 +174,12 @@ export function OrderSuccessView() {
                 </>
               )}
               <br />
-              {order.customer.city}
+              {[order.customer.city, order.customer.province].filter(Boolean).join(", ")}
             </p>
           </div>
           <div>
             <p className="font-medium">Payment</p>
-            <p className="mt-1 text-muted">Cash on Delivery</p>
+            <p className="mt-1 text-muted">Bank transfer · awaiting your receipt</p>
             {order.customer.notes && (
               <>
                 <p className="mt-3 font-medium">Notes</p>
@@ -147,6 +189,34 @@ export function OrderSuccessView() {
           </div>
         </div>
       </section>
+
+      <div className="mt-10 text-center">
+        <Link href="/shop" className="btn btn-outline">
+          Continue shopping
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function BankRow({
+  label,
+  copy,
+  copyLabel = label,
+  children,
+}: {
+  label: string;
+  copy?: string;
+  copyLabel?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex min-h-12 items-center justify-between gap-4 py-1.5">
+      <dt className="text-muted">{label}</dt>
+      <dd className="flex min-w-0 items-center gap-1 text-right font-medium text-ink">
+        <span className="break-all tabular-nums">{children}</span>
+        {copy && <CopyButton value={copy} label={copyLabel} />}
+      </dd>
     </div>
   );
 }
