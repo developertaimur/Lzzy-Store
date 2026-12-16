@@ -25,7 +25,7 @@ export function BrandStrip({ brands, limit = 12 }: { brands: WooBrand[]; limit?:
       </div>
       <ul className="container-page mt-6 flex snap-x gap-3 overflow-x-auto pb-2 scroll-px-4 scrollbar-none sm:scroll-px-6 md:grid md:grid-cols-4 md:overflow-visible lg:grid-cols-6">
         {shown.map((brand) => (
-          <li key={brand.id} className="shrink-0 snap-start" data-anim-item>
+          <li key={brand.id} className="relative shrink-0 snap-start" data-anim-item>
             <Link
               href={`/brand/${brand.slug}`}
               className="group flex h-16 min-w-36 items-center justify-between gap-4 rounded-card border border-line px-5 transition-colors hover:border-ink/40 md:min-w-0 lg:h-20"

@@ -120,7 +120,7 @@ export function ReviewsCarousel({
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${reviews.length}`}
-            className="flex w-[86%] shrink-0 snap-start flex-col rounded-card border border-charcoal-line bg-charcoal-2 p-5 sm:w-[46%] lg:w-[31%] lg:p-6"
+            className="relative flex w-[86%] shrink-0 snap-start flex-col rounded-card border border-charcoal-line bg-charcoal-2 p-5 sm:w-[46%] lg:w-[31%] lg:p-6"
             data-anim-item
           >
             <p className="sr-only">Rated {review.rating} out of 5</p>

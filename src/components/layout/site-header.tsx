@@ -128,7 +128,7 @@ function NavDropdown({ label, links, pathname }: { label: string; links: NavLink
       <div
         id={panelId}
         className={cn(
-          "absolute left-1/2 top-full w-60 -translate-x-1/2 pt-2 transition-[opacity,translate,visibility] duration-200 ease-out",
+          "absolute right-0 top-full w-60 pt-2 transition-[opacity,translate,visibility] duration-200 ease-out",
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
         )}
       >
