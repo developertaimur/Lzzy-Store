@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useCartStore } from "./cart-store";
+import { useCompareStore } from "./compare-store";
 import { useNotifyStore } from "./notify-store";
 import { useRecentlyViewedStore } from "./recently-viewed-store";
 import { useWishlistStore } from "./wishlist-store";
@@ -16,6 +17,7 @@ export function StoreHydration() {
     void useWishlistStore.persist.rehydrate();
     void useRecentlyViewedStore.persist.rehydrate();
     void useNotifyStore.persist.rehydrate();
+    void useCompareStore.persist.rehydrate();
   }, []);
   return null;
 }

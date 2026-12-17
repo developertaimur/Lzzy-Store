@@ -39,18 +39,6 @@ export function FilterPanel({ filters, facets, scope, onChange }: FilterPanelPro
         </FilterGroup>
       )}
 
-      {!scope.brand && facets.brands.length > 1 && (
-        <FilterGroup title="Brand">
-          <CheckboxList
-            options={facets.brands}
-            selected={filters.brands}
-            limit={6}
-            noun="brands"
-            onToggle={(value) => onChange({ brands: toggle(filters.brands, value) })}
-          />
-        </FilterGroup>
-      )}
-
       {facets.price.max > facets.price.min && (
         <FilterGroup title="Price">
           <PriceRange

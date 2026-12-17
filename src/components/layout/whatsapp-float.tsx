@@ -29,7 +29,8 @@ export function WhatsAppFloat() {
       rel="noopener noreferrer"
       data-whatsapp-float
       className={cn(
-        "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 inline-flex size-14 items-center justify-center rounded-pill bg-[#1C7A45] text-white shadow-soft transition-[background-color,opacity,scale] duration-300 ease-out hover:bg-[#166339] sm:bottom-6 sm:right-6",
+        // Sits above the compare tray when it is showing (--lz-tray-h).
+        "fixed bottom-[calc(max(1rem,env(safe-area-inset-bottom))+var(--lz-tray-h,0px))] right-4 z-40 inline-flex size-14 items-center justify-center rounded-pill bg-[#1C7A45] text-white shadow-soft transition-[background-color,opacity,scale] duration-300 ease-out hover:bg-[#166339] sm:bottom-[calc(1.5rem+var(--lz-tray-h,0px))] sm:right-6",
         hasToast && "max-sm:pointer-events-none max-sm:scale-90 max-sm:opacity-0",
       )}
     >

@@ -29,7 +29,7 @@ export const HERO_SLIDES: HeroSlideConfig[] = [
     title: "Precision you can feel.",
     body: "From ultralight esports shapes to sculpted all-day mice. Clean sensors, crisp clicks, local warranty.",
     cta: { label: "Shop mice", href: "/category/mice" },
-    secondary: { label: "Logitech", href: "/brand/logitech" },
+    secondary: { label: "Compare mice", href: "/compare?category=mice" },
     productSlug: "logitech-g502-x-plus",
   },
   {
@@ -38,7 +38,7 @@ export const HERO_SLIDES: HeroSlideConfig[] = [
     title: "Comfort for the long sessions.",
     body: "Soft ear cushions, clear microphones and sound that stays easy on the ears through classes, calls and late games.",
     cta: { label: "Shop headsets", href: "/category/headsets" },
-    secondary: { label: "HyperX", href: "/brand/hyperx" },
+    secondary: { label: "Compare headsets", href: "/compare?category=headsets" },
     productSlug: "hyperx-cloud-ii",
   },
 ];

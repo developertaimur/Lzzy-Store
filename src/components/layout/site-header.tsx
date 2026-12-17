@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from "react";
-import { ChevronDown, Heart, Menu, Search, ShoppingBag } from "lucide-react";
+import { ArrowLeftRight, ChevronDown, Heart, Menu, Search, ShoppingBag } from "lucide-react";
 import { MAIN_NAV, type NavLink } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { useHydrated } from "@/lib/hooks";
 import { selectCartCount, useCartStore } from "@/store/cart-store";
+import { useCompareStore } from "@/store/compare-store";
 import { useUiStore } from "@/store/ui-store";
 import { useWishlistStore } from "@/store/wishlist-store";
 import { Logo } from "./logo";
@@ -17,7 +18,6 @@ export function isActivePath(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
   if (href === "/shop") return pathname === "/shop" || pathname.startsWith("/product/");
   if (href === "/categories") return pathname.startsWith("/categ");
-  if (href === "/brands") return pathname.startsWith("/brand");
   return pathname.startsWith(href);
 }
 
@@ -157,6 +157,41 @@ function NavDropdown({ label, links, pathname }: { label: string; links: NavLink
   );
 }
 
+/** Number of products picked for comparison (0 until the saved selection has loaded). */
+function useCompareCount(): number {
+  const hydrated = useHydrated();
+  const count = useCompareStore((s) => s.ids.length);
+  return hydrated ? count : 0;
+}
+
+/** " (2)" after the Compare nav label, as in the client's "Compare (2)". */
+function CompareCount() {
+  const count = useCompareCount();
+  if (count === 0) return null;
+  // A real (non-breaking) space, so screen readers say "Compare (2)", not "Compare(2)".
+  return <span className="tabular-nums">{`\u00a0(${count})`}</span>;
+}
+
+/** Compact compare icon with a count, below 1024px (the desktop nav has the "Compare (2)" link instead). */
+function CompareIconLink({ active }: { active: boolean }) {
+  const count = useCompareCount();
+  return (
+    <Link
+      href="/compare"
+      className="icon-btn lg:hidden"
+      aria-current={active ? "page" : undefined}
+      aria-label={count === 1 ? "Compare, 1 product selected" : `Compare, ${count} products selected`}
+    >
+      <ArrowLeftRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+      {count > 0 && (
+        <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-pill bg-ink px-1 text-[11px] font-bold leading-none text-bg tabular-nums">
+          {count}
+        </span>
+      )}
+    </Link>
+  );
+}
+
 /** Hidden below 640px, where the mobile menu lists the wishlist instead. */
 function WishlistLink({ active }: { active: boolean }) {
   const hydrated = useHydrated();
@@ -218,6 +253,7 @@ export function SiteHeader() {
                     className={cn(navItemClass, active ? "text-ink" : "text-muted hover:text-ink")}
                   >
                     {link.label}
+                    {link.href === "/compare" && <CompareCount />}
                     {active && (
                       <span aria-hidden="true" className="absolute inset-x-4 bottom-2 h-px bg-olive" />
                     )}
@@ -239,6 +275,7 @@ export function SiteHeader() {
             <Search className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
           </button>
           <ThemeToggle />
+          <CompareIconLink active={pathname.startsWith("/compare")} />
           <WishlistLink active={pathname === "/wishlist"} />
           <CartButton />
         </div>

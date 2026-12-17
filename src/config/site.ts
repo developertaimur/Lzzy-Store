@@ -4,8 +4,8 @@
  * and the theme Customizer / options page. See WORDPRESS-NOTES.md.
  */
 
-/** International format without "+" or leading zero, as wa.me expects. Placeholder — client will change. */
-export const WHATSAPP_NUMBER = "923000000000";
+/** International format without "+" or leading zero, as wa.me expects (0327 6644558). */
+export const WHATSAPP_NUMBER = "923276644558";
 
 export const SITE = {
   name: "Lzzy Tech",
@@ -18,10 +18,10 @@ export const SITE = {
 } as const;
 
 export const CONTACT = {
-  phoneDisplay: "+92 300 0000000",
-  phoneHref: "tel:+923000000000",
-  whatsappDisplay: "+92 300 0000000",
-  email: "hello@lzzy.tech",
+  phoneDisplay: "0327 6644558",
+  phoneHref: "tel:+923276644558",
+  whatsappDisplay: "0327 6644558",
+  email: "lzzytechpk@gmail.com",
   /** Shown in the footer and on /contact. City only, as the client asked. */
   address: "Karachi, Pakistan",
   city: "Karachi",
@@ -40,14 +40,17 @@ export const SHIPPING = {
 } as const;
 
 /**
- * Bank transfer is the only payment method (no Cash on Delivery). Placeholders: the client will change them.
- * WooCommerce: Payments → Direct bank transfer (BACS) → account details.
+ * Bank transfer is the only payment method (no Cash on Delivery). Confirmed by the client; shown on the order page.
+ * NayaPay is not offered yet: add it only once the client sends verified account details (never placeholders).
+ * WooCommerce: Payments → Direct bank transfer (BACS) → account details (Bank name, Account name, Account number,
+ * IBAN; put the branch in "Sort code" or the gateway instructions).
  */
 export const BANK_DETAILS = {
-  bankName: "Bank name",
-  accountTitle: "Lzzy Tech",
-  accountNumber: "0000 0000000000",
-  iban: "PK00 BANK 0000 0000 0000 0000",
+  bankName: "Meezan Bank",
+  accountTitle: "MUHAMMAD TALHA",
+  accountNumber: "01360110957614",
+  iban: "PK52MEZN0001360110957614",
+  branch: "GARDEN WEST BR-KARACHI",
 } as const;
 
 export const PAYMENT = {
@@ -59,7 +62,7 @@ export const PAYMENT = {
 
 export const SOCIALS = [
   { label: "Facebook", href: "https://www.facebook.com/lzzytechpk/" },
-  { label: "Instagram", href: "https://www.instagram.com/lzzytech/" },
+  { label: "Instagram", href: "https://www.instagram.com/lzzytechpk/" },
 ] as const;
 
 /** Shown below 640px so the bar stays on one line. */
@@ -80,11 +83,12 @@ export const SUPPORT_NAV: NavLink[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+/** The header shows a live count after "Compare", e.g. "Compare (2)". No Brands entry: brand browsing was removed. */
 export const MAIN_NAV: NavItem[] = [
   { label: "Shop", href: "/shop" },
   { label: "Categories", href: "/categories" },
-  { label: "Brands", href: "/brands" },
   { label: "Deals", href: "/deals" },
+  { label: "Compare", href: "/compare" },
   { label: "Support", children: SUPPORT_NAV },
 ];
 
@@ -94,8 +98,8 @@ export const FOOTER_NAV: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "All products", href: "/shop" },
       { label: "Categories", href: "/categories" },
-      { label: "Brands", href: "/brands" },
       { label: "Deals", href: "/deals" },
+      { label: "Compare products", href: "/compare" },
       { label: "Wishlist", href: "/wishlist" },
     ],
   },

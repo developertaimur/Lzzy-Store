@@ -96,8 +96,9 @@ export function OrderSuccessView() {
       >
         <h2 id="bank-details" className="flex items-center gap-2 text-lg">
           <Landmark aria-hidden="true" className="h-5 w-5 text-olive" strokeWidth={1.5} />
-          Bank transfer details
+          Complete Your Payment
         </h2>
+        <p className="mt-1 text-sm text-muted">Bank transfer details</p>
         <dl className="mt-3 divide-y divide-line text-sm">
           <BankRow label="Amount to pay" copy={String(order.total)} copyLabel="amount">
             <span className="price text-base">{amount}</span>
@@ -110,6 +111,7 @@ export function OrderSuccessView() {
           <BankRow label="IBAN" copy={BANK_DETAILS.iban.replace(/\s/g, "")} copyLabel="IBAN">
             {BANK_DETAILS.iban}
           </BankRow>
+          <BankRow label="Branch">{BANK_DETAILS.branch}</BankRow>
           <BankRow label="Payment reference" copy={order.number} copyLabel="payment reference">
             {order.number}
           </BankRow>
@@ -159,7 +161,7 @@ export function OrderSuccessView() {
             </li>
           ))}
         </ul>
-        <CartTotals subtotal={order.subtotal} total={order.total} showDelivery className="mt-2 border-t border-line pt-4" />
+        <CartTotals subtotal={order.subtotal} total={order.total} className="mt-2 border-t border-line pt-4" />
         <div className="mt-6 grid gap-4 border-t border-line pt-5 text-sm sm:grid-cols-2">
           <div>
             <p className="font-medium">Delivery to</p>

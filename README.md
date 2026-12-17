@@ -36,12 +36,13 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `src/app` | Pages (App Router), root layout, `globals.css` with all design tokens |
 | `src/components/layout` | Header, mobile menu, search overlay, footer, announcement bar, logo, theme toggle |
-| `src/components/{product,shop,cart,checkout,ui,motion}` | Feature components; `motion/` holds the GSAP + Lenis runtime and the hero |
-| `src/config/site.ts` | Store settings: **WhatsApp number**, contact details, delivery fee and free-delivery threshold, navigation |
+| `src/components/{product,shop,cart,checkout,compare,ui,motion}` | Feature components; `compare/` holds the compare button, tray, selection page and table; `motion/` holds the GSAP + Lenis runtime and the hero |
+| `src/config/site.ts` | Store settings: **WhatsApp number**, contact details and socials, **bank details**, delivery wording, navigation |
+| `src/config/compare.ts` | Product comparison: which categories can be compared and the spec rows for each (label + attribute names) |
 | `src/config/home.ts`, `faq.ts` | Editable content: hero slides, trust strip, “Build your setup” products, newsletter copy, FAQ |
 | `src/lib` | `api.ts` (the only data layer), price, stock and stock-simulator helpers, hooks, `seo.ts` (page metadata) and `og.tsx` (social images) |
-| `src/store` | Zustand stores: cart, wishlist, recently viewed (persisted, hydrated after mount), UI panels, toasts, notify-me |
-| `src/data`, `src/types` | Demo catalogue (30 products, 9 categories, 19 brands, reviews) and WooCommerce-shaped types |
+| `src/store` | Zustand stores: cart, wishlist, compare selection, recently viewed (persisted, hydrated after mount), UI panels, toasts, notify-me |
+| `src/data`, `src/types` | Demo catalogue (30 products, 18 categories of which the 9 PC component ones are still empty, reviews) and WooCommerce-shaped types. Brands stay in the data for product names and search only; there is no brand browsing |
 | `scripts` | Image manifest generator, `image-prompts.md` (photo brief and AI prompts for every product image) |
 | `public/brand` | Logo files (SVG + PNG, light and dark) |
 
@@ -61,36 +62,58 @@ npm run dev        # http://localhost:3000
 - **Search:** the search icon opens the search panel. Type two letters for instant results (name, brand, category,
   price; arrow keys move through them); Enter goes to `/shop?q=…`.
 - **Product photos:** all 30 products ship with studio (`-1.webp`) and hover (`-2.webp`) images under
-  `public/products/`, plus 9 category covers under `public/categories/`. To replace a photo, drop a new WebP
+  `public/products/`, plus 9 category covers under `public/categories/`. The 9 PC component categories show an
+  icon until their covers are added (prompts are in `scripts/image-prompts.md`). To replace a photo, drop a new WebP
   with the same name and restart `npm run dev` (see `scripts/image-prompts.md`).
 - **Shop (`/shop`):** filters on the left (bottom sheet on mobile via “Filters”), sort top right, search box,
-  active filter chips with “Clear all”, “Load more”. Every filter is in the URL, e.g.
-  `/shop?brand=razer&stock=in&sort=price-asc`; copy it into a new tab and the same results load.
+  active filter chips with “Clear all”, and page numbers with Previous / Next under the grid (12 products a page;
+  the current page is highlighted). Every filter and the page are in the URL, e.g.
+  `/shop?category=mice&stock=in&sort=price-asc&page=2`; copy it into a new tab and the same results load. Changing a
+  filter or the sort goes back to page 1.
 - **Product cards:** hover a card with a mouse for the second image and the slide-up “Add to cart”; on a phone use
   the round + button. Sold-out products show “Notify me” (email or `03XXXXXXXXX`). The heart saves to the wishlist.
-- **Categories, brands, deals:** `/categories`, `/category/keyboards`, `/brands`, `/brand/logitech`, `/deals`
-  (Deal of the week countdown to Sunday midnight, Pakistan time).
+- **Categories and deals:** `/categories` lists 18 categories, including the 9 PC component categories (Processors
+  (CPU), Motherboards, Graphics Cards (GPU), RAM / Memory, Storage (SSD / HDD), Power Supplies (PSU), PC Cases, CPU
+  Coolers, Case Fans). They have no products yet, so e.g. `/category/motherboards` shows a “No products … yet”
+  message with **Shop All Products**. `/deals` has the Deal of the week (countdown to Sunday midnight, Pakistan time)
+  and every product on sale; when nothing is on sale it shows “No deals are available right now…” with **Shop All
+  Products** instead. There is no brand browsing: the old `/brands` and `/brand/…` addresses redirect to `/shop`.
+- **Compare products:** on any keyboard, mouse, headset, mousepad, controller, microphone, webcam or monitor card,
+  press **+ Add to Compare** (also on the product page, under Order on WhatsApp). A tray appears at the bottom (a
+  compact bar on phones; tap the arrow to see the products) and the header shows **Compare (n)** (an icon with a
+  count on phones). Rules: one category at a time, 2 to 4 products, no duplicates, nothing out of stock. Try adding a
+  headset while comparing mice: you are asked to clear the comparison first. Or start at `/compare`: pick a category
+  in the dropdown, press **Add to Compare** on 2–4 cards (✓ Added; press again to remove), then **Compare (n)**.
+  `/compare/view` shows the products side by side with image, stock, sale and original price, discount, the
+  **Lowest Price** label (by current selling price), a spec table (“Not specified” where a value is missing), **Show
+  Differences Only**, Add to cart, View product, remove per product and **Clear All**. On a phone the table scrolls
+  sideways. The selection is remembered in this browser (`lzzy-compare` in `localStorage`). Spec rows per category
+  are in `src/config/compare.ts`.
 - **Product page (`/product/keychron-k2-pro`):** click a thumbnail or swipe the image; hover the image to zoom; click
   it for full screen (← → keys, Escape). The quantity stepper stops at the stock (try `/product/logitech-mx-master-3s`,
   2 left). “Order on WhatsApp” opens a pre-filled message. Reviews tab: rating breakdown and a review form that saves
   in this browser only. “Recently viewed” appears after you open a second product.
 - **Cart:** the bag icon opens the mini-cart drawer (also “View cart” in the toast after adding). Remove an item and
-  press **Undo** in the toast. The drawer and `/cart` show subtotal and total only: no delivery row, no free-delivery
-  bar (shipping is priced per parcel and confirmed before dispatch).
+  press **Undo** in the toast. The drawer, `/cart` and the checkout summary show subtotal and total, with
+  “Delivery: Confirmed before dispatch” directly beneath the total (no delivery fee, no free-delivery bar).
 - **Checkout (`/checkout`):** bank transfer only (no Cash on Delivery). **Place order · Bank transfer** stays disabled
   until you tick the box under the order summary (“I understand Cash on Delivery is not available…”). Try submitting
   empty, a phone like `12345`, then a valid `03001234567`; type “kar” in City and press Enter: Province fills in as
   Sindh (you can change it). Place order goes to `/order-success`, which shows the bank details (copy buttons) and
-  **Send receipt on WhatsApp**. Bank details are placeholders in `BANK_DETAILS` (`src/config/site.ts`).
+  **Send receipt on WhatsApp**. The page is headed **Complete Your Payment** and shows the client's Meezan Bank
+  account (title, account number, IBAN, branch) from `BANK_DETAILS` in `src/config/site.ts`. NayaPay is left out
+  until verified details arrive.
 - **Stock simulator (`?debugStock=1`):** open any page with `?debugStock=1` (e.g. `/cart?debugStock=1`) to show a
   small panel bottom-left. Add a product to the cart, press “Leave 1” or “Sell out”: the cart shows what changed with
   an **Update my cart** button, and checkout blocks Place order until you accept. “Reset all stock” undoes it;
   `?debugStock=0` or × hides the panel.
 - **Home page:** hero, store promises, featured products, categories, Deal of the week, new arrivals, then
-  **Build your setup**: untick an item and watch the total change, then add the rest in one click. Below that the
-  brand strip, customer reviews (arrow buttons or swipe) and the newsletter form (try `bad@x`, then a real address).
+  **Build your setup**: untick an item and watch the total change, then add the rest in one click. Below that
+  customer reviews (arrow buttons or swipe) and the newsletter form (try `bad@x`, then a real address).
 - **WhatsApp:** the green button bottom right (every page except cart and checkout, which have their own) opens a
-  chat that includes the page you were on. The number is `WHATSAPP_NUMBER` in `src/config/site.ts`.
+  chat that includes the page you were on. The number is `WHATSAPP_NUMBER` in `src/config/site.ts` (0327 6644558).
+  The same file holds the email (lzzytechpk@gmail.com), phone and the Instagram and Facebook links used in the
+  footer, `/contact`, `/about` and the structured data.
 - **Wishlist (`/wishlist`):** heart a few products, then open the heart icon in the header (640px and up; on phones
   it is in the menu). “Add N in stock to cart” adds everything available; “Clear wishlist” has Undo.
 - **Contact (`/contact`):** submit empty to see the messages, then fill it in: the confirmation offers to send the
@@ -127,12 +150,17 @@ inside the 0.1 "good" limit). Every route was also checked at 375px in light and
 alt text on every image, 44px tap targets) and with the keyboard only (skip link, visible olive focus ring on every
 stop, focus kept inside drawers and returned on Escape). No console errors or hydration warnings.
 
+Revision 2 (compare, pagination, empty states, PC categories) was checked with axe-core (WCAG 2.1 AA, light and
+dark, desktop and 375px) and for sideways scroll at 375, 1024, 1280 and 1440px with four products in the comparison.
+The Lighthouse table above was measured before revision 2.
+
 ## Handover test checklist
 
 1. `npm install`, then `npm run dev` and open http://localhost:3000 (or `npm run build` then `npm start`).
 2. Toggle the theme in the header, reload: no flash, choice remembered.
 3. Home: hero slides (Pause button), scroll for the reveals, untick an item in **Build your setup** and add the rest.
-4. `/shop`: filter by brand and price, sort, use “Load more”, copy the URL into a new tab (same results).
+4. `/shop`: filter by category and price, sort, go to page 2 with the page numbers, copy the URL into a new tab
+   (same results).
 5. `/product/logitech-mx-master-3s`: zoom, lightbox, quantity stops at 2, **Order on WhatsApp** message.
 6. Add to cart: the thumbnail flies to the bag and the drawer opens from the toast; remove an item and press Undo.
 7. `/cart?debugStock=1`: press “Sell out” on a cart item, see the stock alert, accept the update.
@@ -141,8 +169,11 @@ stop, focus kept inside drawers and returned on Escape). No console errors or hy
    `/order-success`.
 9. Heart two products, open `/wishlist`, add both to the cart; open each **Support** link, `/faq` and an unknown
    URL (404).
-10. On a phone (or 375px in DevTools): menu, filters bottom sheet, sticky order summary, WhatsApp button.
-11. Turn on “reduce motion” in the OS and reload: no smooth scroll, no autoplay, nothing hidden.
+10. Compare: add three mice with **+ Add to Compare**, try adding a headset (blocked), open **Compare (3)**, turn on
+    **Show Differences Only**, remove one product, then **Clear All**.
+11. On a phone (or 375px in DevTools): menu, filters bottom sheet, sticky order summary, WhatsApp button, the
+    compare bar and the comparison table scrolling sideways.
+12. Turn on “reduce motion” in the OS and reload: no smooth scroll, no autoplay, nothing hidden.
 
 ## Frontend-only boundary
 

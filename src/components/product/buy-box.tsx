@@ -12,6 +12,7 @@ import { useLiveStock } from "@/lib/use-live-stock";
 import { productWhatsAppLink } from "@/lib/whatsapp";
 import { useNotifyStore } from "@/store/notify-store";
 import { QuantityStepper } from "@/components/ui/quantity-stepper";
+import { CompareButton } from "@/components/compare/compare-button";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 export type BuyBoxProduct = Pick<
@@ -20,11 +21,11 @@ export type BuyBoxProduct = Pick<
 >;
 
 /**
- * Stock state, quantity, Add to cart and Order on WhatsApp (no "Buy now, pay on delivery": payment is bank transfer).
- * Stock is re-checked on mount (and when the ?debugStock=1 simulator changes it).
- * WooCommerce: `woocommerce/single-product/add-to-cart/simple.php` + stock html.
+ * Stock state, quantity, Add to cart, Order on WhatsApp (no "Buy now, pay on delivery": payment is bank transfer)
+ * and Add to Compare (eligible products only). Stock is re-checked on mount (and when the ?debugStock=1 simulator
+ * changes it). WooCommerce: `woocommerce/single-product/add-to-cart/simple.php` + stock html.
  */
-export function BuyBox({ product, warranty }: { product: BuyBoxProduct; warranty: string }) {
+export function BuyBox({ product, warranty, category }: { product: BuyBoxProduct; warranty: string; category?: string }) {
   const live = useLiveStock(product);
   const stocked = { ...product, stock_quantity: live.stock_quantity, stock_status: live.stock_status };
   const state = getStockState(stocked);
@@ -97,6 +98,8 @@ export function BuyBox({ product, warranty }: { product: BuyBoxProduct; warranty
         {state === "out" ? "Ask about stock on WhatsApp" : "Order on WhatsApp"}
         <span className="sr-only">(opens WhatsApp)</span>
       </a>
+
+      {category && <CompareButton product={{ ...stocked, category }} variant="detail" className="mt-3" />}
 
       <ul className="mt-6 divide-y divide-line rounded-card border border-line text-sm">
         <InfoRow icon={<Truck className="h-5 w-5" strokeWidth={1.5} />} title="Delivery across Pakistan">

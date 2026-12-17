@@ -17,7 +17,7 @@ const SUGGESTIONS = ["Mechanical keyboard", "Wireless mouse", "Gaming headset", 
 type Results = { term: string; items: WooProduct[]; total: number };
 
 /**
- * Full-width search panel with instant results (name, brand, category).
+ * Full-width search panel with instant results (matches name, category, tags and the brand name in the title).
  * Submitting goes to /shop?q=… (WordPress: /?s=…&post_type=product, or Store API `search`).
  */
 export function SearchOverlay() {
@@ -104,7 +104,7 @@ export function SearchOverlay() {
         <div className="container-page py-4 lg:py-8">
           <form role="search" onSubmit={onSubmit} className="flex items-center gap-2">
             <label htmlFor="site-search" className="sr-only">
-              Search products, brands and categories
+              Search products and categories
             </label>
             <div className="relative flex-1">
               <Search
@@ -119,7 +119,7 @@ export function SearchOverlay() {
                 value={term}
                 onChange={(event) => setTerm(event.target.value)}
                 onKeyDown={onInputKeyDown}
-                placeholder="Search products or brands"
+                placeholder="Search products"
                 autoComplete="off"
                 enterKeyHint="search"
                 aria-describedby="search-status"
@@ -184,7 +184,7 @@ export function SearchOverlay() {
                 </>
               ) : (
                 <p className="text-sm text-muted">
-                  No products match “{shown.term}”. Try a brand like Keychron or a type like “headset”.
+                  No products match “{shown.term}”. Try a product name like Keychron K2 or a type like “headset”.
                 </p>
               )}
             </div>

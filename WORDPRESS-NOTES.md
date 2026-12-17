@@ -7,7 +7,12 @@ same commit as every change (see the changelog at the end).
 Status legend: ✅ built in the demo (phase number in brackets). All eight phases are complete. **Client revision 1**
 (2026-12-17, marked R1) is applied on top: bank transfer only (no Cash on Delivery), Province at checkout, no
 free-delivery or 7-day replacement claims, Karachi address, Support dropdown, and the client's four policy pages. See
-“Support menu, footer and policy pages” below, §6 and the changelog.
+“Support menu, footer and policy pages” below, §6 and the changelog. **Client revision 2** (2026-12-18, marked R2)
+follows: the client's confirmed bank account, email, phone and socials; “Delivery: Confirmed before dispatch” under
+every Total; no brand browsing (Brands removed from the menu, footer, home, shop filters, sitemap; `/brands` and
+`/brand/…` redirect to `/shop`); a deals empty state; numbered shop pagination; 9 PC component categories; and the
+**Product comparison** module (`/compare`, `/compare/view`). See “Product comparison”, “Shop pagination”, “PC
+component categories”, §6 and the changelog.
 
 **Design tokens.** All colors, type sizes, radii and shadows are defined once in `src/app/globals.css`: theme colors
 as `--lz-*` CSS variables (`:root` = light, `.dark` = dark) and Tailwind 4 tokens in `@theme`. For a **block theme**,
@@ -26,24 +31,25 @@ variable block into `style.css` and reuse the Tailwind classes by compiling Tail
 
 | Demo route | Status | WordPress / WooCommerce equivalent | Notes |
 |---|---|---|---|
-| `/` | ✅ (6, 7) | Static front page → `front-page.php` (classic) or `templates/front-page.html` (block theme) | Sections become template parts: hero, trust strip, featured, categories, deal banner, new arrivals, “Build your setup” bundle, brands, reviews, newsletter. See “Home page” below. |
-| `/shop` | ✅ (3) | Shop page → `woocommerce/archive-product.php` / `archive-product.html` | Filters live in the URL (see “Shop filters” below). Block theme: **Product Collection** block + **Product Filters** block (category, brand, price, stock status, attribute, active filters). Classic theme: the same widgets in a sidebar; a bottom-sheet wrapper on mobile is ~40 lines of JS. |
+| `/` | ✅ (6, 7) | Static front page → `front-page.php` (classic) or `templates/front-page.html` (block theme) | Sections become template parts: hero, trust strip, featured, categories, deal banner, new arrivals, “Build your setup” bundle, reviews, newsletter (the brand strip was removed in R2). See “Home page” below. |
+| `/shop` | ✅ (3, R2) | Shop page → `woocommerce/archive-product.php` / `archive-product.html` | Filters live in the URL (see “Shop filters” below). Block theme: **Product Collection** block + **Product Filters** block (category, price, stock status, attribute, active filters; **no brand filter** since R2). Classic theme: the same widgets in a sidebar; a bottom-sheet wrapper on mobile is ~40 lines of JS. R2: numbered pages instead of “Load more” (see “Shop pagination”). |
 | `/product/[slug]` | ✅ (4) | `woocommerce/single-product.php` / `single-product.html` | WooCommerce's default product base is already `/product/`. Statically generated for all products. See “Product page” below. |
-| `/categories` | ✅ (3) | Page using the **Product Categories List** block (or a custom page template looping `get_terms('product_cat')`) | |
-| `/category/[slug]` | ✅ (3) | `taxonomy-product_cat.php` / `taxonomy-product_cat.html` | Woo's default base is `/product-category/`. Changing it to `category` in Settings → Permalinks clashes with blog post categories; only do it if the site has no blog. Otherwise keep the default and add a redirect. |
-| `/brands` | ✅ (3) | Page with the `[product_brand_list]` shortcode or a custom loop over `product_brand` terms | Brands are part of WooCommerce core since 9.6. |
-| `/brand/[slug]` | ✅ (3) | `taxonomy-product_brand.php` / `taxonomy-product_brand.html` | Default brand base is `/brand/`, which matches. |
-| `/deals` | ✅ (3) | Page with the **On Sale Products** block (or `[sale_products orderby="…"]`) + a “Deal of the week” template part | Sorting by discount % needs a small `pre_get_posts` / meta query or a computed meta field. The deal banner shows the on-sale product that has a sale **end date** (General tab → Schedule); the countdown reads `date_on_sale_to`. |
-| `/cart` + mini-cart drawer | ✅ (5, R1) | Cart page: **Cart block** or `[woocommerce_cart]`; drawer: **Mini-Cart block** or a custom drawer fed by cart fragments | R1: items, quantity, subtotal and total only; no COD note, no free-delivery bar, no Delivery row (§6, step 5). Cart button reads “Checkout”. |
+| `/categories` | ✅ (3, R2) | Page using the **Product Categories List** block (or a custom page template looping `get_terms('product_cat')`) | R2: 18 categories, including the 9 PC component categories (see “PC component categories”). Show empty terms too (`hide_empty => false`). |
+| `/category/[slug]` | ✅ (3) | `taxonomy-product_cat.php` / `taxonomy-product_cat.html` | Woo's default base is `/product-category/`. Changing it to `category` in Settings → Permalinks clashes with blog post categories; only do it if the site has no blog. Otherwise keep the default and add a redirect. R2: a category with no products shows “No products in {name} yet” with **Shop All Products** and **All categories** buttons instead of the filter grid (classic: `woocommerce_no_products_found` action; block theme: the Product Collection block's “No results” inner blocks). |
+| `/brands`, `/brand/[slug]` | ❌ removed in R2 | No brand pages | The client removed brand browsing. Both addresses 308-redirect to `/shop` (`next.config.ts`; WordPress: Redirection plugin or Rank Math → Redirections, `/brand/(.*)` → `/shop/`). Keep WooCommerce Brands for admin use only or leave it unused, and make the taxonomy non-public: `register_taxonomy_args` filter for `product_brand` → `public => false`, `publicly_queryable => false`, `show_in_nav_menus => false`; exclude it from the SEO sitemap. The brand name may still appear as plain text on the product page (no link). |
+| `/deals` | ✅ (3) | Page with the **On Sale Products** block (or `[sale_products orderby="…"]`) + a “Deal of the week” template part | Sorting by discount % needs a small `pre_get_posts` / meta query or a computed meta field. The deal banner shows the on-sale product that has a sale **end date** (General tab → Schedule); the countdown reads `date_on_sale_to`. R2 empty state: when no product is on sale (`empty(wc_get_product_ids_on_sale())`) show only “No deals are available right now.” / “Explore our full product collection and find the right gear for your setup.” and a **Shop All Products** button to the shop page, in the same card style as the other empty states (no deal banner, no grid). |
+| `/cart` + mini-cart drawer | ✅ (5, R1, R2) | Cart page: **Cart block** or `[woocommerce_cart]`; drawer: **Mini-Cart block** or a custom drawer fed by cart fragments | Items, quantity, subtotal and total; no COD note, no free-delivery bar. R2: the line “Delivery: Confirmed before dispatch” sits **directly beneath the Total** in the drawer, the cart page and the checkout summary (§6, step 5). Cart button reads “Checkout”. |
 | `/checkout` | ✅ (5, R1) | Checkout page: classic `[woocommerce_checkout]` recommended (see §6) | Direct bank transfer (BACS) is the only gateway; required Province (`billing_state`); required “bank transfer, no COD” checkbox under the order summary; button “Place order · Bank transfer”, disabled until ticked. |
-| `/order-success` | ✅ (5, R1) | Checkout endpoint `order-received` → `woocommerce/checkout/thankyou.php` | URL becomes `/checkout/order-received/{id}/?key=…`. BACS prints the bank details; add the “Send receipt on WhatsApp” button (§6, step 7). |
+| `/order-success` | ✅ (5, R1, R2) | Checkout endpoint `order-received` → `woocommerce/checkout/thankyou.php` | URL becomes `/checkout/order-received/{id}/?key=…`. BACS prints the bank details; add the “Send receipt on WhatsApp” button (§6, step 8). R2: section heading “Complete Your Payment”, the client's Meezan Bank account including the **branch** (§6, step 2). |
 | `/contact` | ✅ (7) | Page + forms plugin (WPForms / Fluent Forms / CF7) | Same fields and messages as `src/components/ui/contact-form.tsx`: name, mobile (PK format) or email (at least one), topic, optional order number, message. Store JSON-LD (`ComputerStore`) via Rank Math Local SEO or a small `wp_head` snippet. |
 | `/wishlist` | ✅ (7) | Wishlist plugin page (`[yith_wcwl_wishlist]` or TI Wishlist) | noindex. “Add N in stock to cart” and “Clear wishlist” (with Undo) map to the plugin’s bulk actions. Header heart shows the count (plugin fragment). |
+| `/compare` | ✅ (R2) | Custom page template `page-compare.php` (slug `compare`) | Comparison selection page: category dropdown + product cards with Add to Compare. See “Product comparison” below. |
+| `/compare/view` | ✅ (R2) | Child page `compare/view` with its own template, `noindex` | The comparison table. Reads the visitor's selection (cookie / localStorage). See “Product comparison” below. |
 | `/about`, `/faq` | ✅ (7, R1) | Normal pages (FAQ accordion: core **Details** block) | FAQ content lives in `src/config/faq.ts` (rewritten in R1 for bank transfer, shipping charges and the return policy); FAQPage JSON-LD comes from Rank Math’s FAQ block or Yoast’s FAQ block. |
 | `/privacy`, `/terms`, `/shipping`, `/returns` | ✅ (R1) | Four normal pages with the client's text; see “Policy pages” below | `/shipping-returns` (Phase 7) was split in two and now 308-redirects to `/shipping` (`next.config.ts`; WordPress: Rank Math / Redirection plugin). |
 | 404 | ✅ (7) | `404.php` / `templates/404.html` | Search button (opens the search overlay), category pills and a “Popular right now” row (top-rated products). |
 | WhatsApp floating button | ✅ (7) | Footer snippet or “Click to Chat” plugin | Bottom-right on every page except cart, checkout and order received (they have their own WhatsApp button). Message includes the current page URL. Hidden on phones while a toast is showing. |
-| Header, footer, announcement bar | ✅ (1, R1) | `header.php` / `footer.php` or `parts/header.html` / `parts/footer.html` | Nav from Appearance → Menus (classic) or Navigation block; “Support” is a parent item with five sub-items (below). Announcement text from the Customizer or an options field: “Delivery across Pakistan in 2–5 working days · Local warranty on every product” (no COD or free-delivery wording). |
+| Header, footer, announcement bar | ✅ (1, R1) | `header.php` / `footer.php` or `parts/header.html` / `parts/footer.html` | Nav from Appearance → Menus (classic) or Navigation block; “Support” is a parent item with five sub-items (below). Announcement text from the Customizer or an options field: “Delivery across Pakistan in 2–5 working days · Local warranty on every product” (no COD or free-delivery wording). R2: menu is Shop, Categories, Deals, **Compare (n)**, Support; on phones a compare icon with a count sits next to the wishlist and cart icons. |
 | Search overlay | ✅ (1, 2) | Product search `/?s=term&post_type=product` | Instant results (name, brand, category, price; arrow keys move through them): Store API `GET /wp-json/wc/store/v1/products?search=term&per_page=6`. In a classic theme use a small `admin-ajax`/REST endpoint, or a plugin such as FiboSearch. |
 | Theme toggle (light/dark) | ✅ (1) | Same inline script printed in `wp_head` at priority 1 + the same toggle button | See `src/components/layout/theme-script.tsx`. Storage key `lzzy-theme`. |
 
@@ -51,11 +57,11 @@ variable block into `style.css` and reuse the Tailwind classes by compiling Tail
 
 | Demo | WordPress |
 |---|---|
-| `MAIN_NAV`: Shop, Categories, Brands, Deals, **Support** (the top-level “Contact” link was removed) | Appearance → Menus “Primary”: a **Support** item (Custom Link `#`, or a non-clickable parent) with the five pages below as sub-items. Block theme: Navigation block submenu. The demo opens on hover or click, closes on Escape / outside click, and marks Support as current on any of its pages; in a classic theme copy the markup of `NavDropdown` (`src/components/layout/site-header.tsx`) and use a disclosure button (`aria-expanded`), not the ARIA menu role. |
+| `MAIN_NAV`: Shop, Categories, Deals, **Compare**, **Support** (R1: the top-level “Contact” link was removed; R2: Brands removed, Compare added with the live count, e.g. “Compare (2)”) | Appearance → Menus “Primary”: a **Support** item (Custom Link `#`, or a non-clickable parent) with the five pages below as sub-items. Block theme: Navigation block submenu. The demo opens on hover or click, closes on Escape / outside click, and marks Support as current on any of its pages; in a classic theme copy the markup of `NavDropdown` (`src/components/layout/site-header.tsx`) and use a disclosure button (`aria-expanded`), not the ARIA menu role. |
 | `SUPPORT_NAV`: Privacy policy `/privacy`, Shipping policy `/shipping`, Terms and conditions `/terms`, Return policy `/returns`, Contact `/contact` | The same pages as sub-items. Mobile menu: the same five links under an expandable “Support” row (`MenuGroup` in `mobile-menu.tsx`). |
 | `FOOTER_NAV` Help: FAQ, Shipping policy, Return policy, Contact us, About · Legal: Privacy policy, Terms and conditions | “Footer” menus (one per column). Footer and Support menu point to the **same** pages: no duplicates. |
-| `CONTACT.address` = “Karachi, Pakistan” (Lahore address removed); `CONTACT.city` = “Karachi” | WooCommerce → Settings → General → Store address: city Karachi, country Pakistan; footer contact block prints city and country only. Rank Math Local SEO / `ComputerStore` JSON-LD: `addressLocality` Karachi, `paymentAccepted` “Bank transfer”, `sameAs` = the two social URLs. |
-| `SOCIALS`: Facebook `https://www.facebook.com/lzzytechpk/`, Instagram `https://www.instagram.com/lzzytech/` | Footer “Follow us” icon links (`target="_blank"`, `rel="noopener noreferrer"`, labelled “Lzzy Tech on Facebook (opens in a new tab)”). Also add both URLs to the SEO plugin's social profiles. |
+| `CONTACT.address` = “Karachi, Pakistan” (Lahore address removed); `CONTACT.city` = “Karachi”. R2: `CONTACT.email` = lzzytechpk@gmail.com, phone and WhatsApp 0327 6644558 (`phoneHref` `tel:+923276644558`, `WHATSAPP_NUMBER` `923276644558`) | WooCommerce → Settings → General → Store address: city Karachi, country Pakistan; footer contact block prints city and country only. Rank Math Local SEO / `ComputerStore` JSON-LD: `addressLocality` Karachi, `paymentAccepted` “Bank transfer”, `sameAs` = the two social URLs. Store email and phone: WooCommerce → Settings → Emails (“From” address) and the footer / contact page; every WhatsApp button uses the same number. |
+| `SOCIALS`: Facebook `https://www.facebook.com/lzzytechpk/`, Instagram `https://www.instagram.com/lzzytechpk/` (R2: confirmed handle) | Footer “Follow us” icon links (`target="_blank"`, `rel="noopener noreferrer"`, labelled “Lzzy Tech on Facebook (opens in a new tab)”). Also add both URLs to the SEO plugin's social profiles. |
 
 **Policy pages (✅ R1).** Text is the client's, from `requirment/*.docx`, kept in the existing PageIntro + prose
 layout. Create them as normal WordPress pages with the same slugs:
@@ -75,18 +81,30 @@ WooCommerce query args (classic theme) / Store API params (headless):
 |---|---|---|
 | `q=keyboard` | `s=keyboard&post_type=product` | `search=keyboard` |
 | `category=mice,keyboards` | `product_cat=mice,keyboards` | `category=mice,keyboards` |
-| `brand=razer` | `product_brand=razer` | `brand=razer` |
 | `min=2000&max=20000` | `min_price=2000&max_price=20000` | `min_price` / `max_price` (minor units) |
 | `stock=in` | `filter_stock_status=instock` (Product Filters block) | `stock_status[]=instock` |
 | `sale=1` | use the On Sale block / `post__in=wc_get_product_ids_on_sale()` | `on_sale=true` |
 | `connectivity=Bluetooth` | `filter_connectivity=bluetooth` (+ `query_type_connectivity=or`) | `attributes[0][attribute]=pa_connectivity&attributes[0][slug][]=bluetooth` |
 | `colour=Black` | `filter_colour=black` | `attributes[1][attribute]=pa_colour&attributes[1][slug][]=black` |
 | `sort=price-asc` | `orderby=price` (`price-desc`, `date`, `rating`, `popularity`) | `orderby=price&order=asc` |
-| `page=2` (“Load more”) | `/page/2/` or an AJAX “load more” plugin | `page=2&per_page=12` |
+| `page=2` (page numbers, R2) | `/page/2/` (`paginate_links()`) | `page=2&per_page=12` |
 
 Facet counts come from `getCollectionData(scope)` (Store API `/products/collection-data`). Filters apply instantly
 with no reload (history.replaceState); a server request with the same URL renders the same results, so links and
-the back button work.
+the back button work. R2: the `brand` filter and its chips were removed (the old `?brand=` parameter is ignored).
+
+**Shop pagination (✅ R2).** “Load more” was replaced by numbered pages under the grid on `/shop`, `/category/…` and
+`/deals`, on desktop and mobile (`src/components/shop/pagination.tsx`): Previous · 1 … 4 **5** 6 … 9 · Next (first,
+last and the pages next to the current one; the current page is filled and has `aria-current="page"`; Previous /
+Next are disabled at the ends), then “Page 5 of 9”. The status line reads “Showing 13–24 of 30 products”. Page links
+are real links that keep the category, search, filters and sort (`?category=mice&sort=price-asc&page=2`); clicks load
+the page without a reload, scroll back to the grid and move focus to the first product. Changing a filter, the sort
+or the search goes back to page 1; a page number past the end shows the last page. **WordPress:** classic theme →
+`woocommerce_pagination()` (template `loop/pagination.php`, which calls `paginate_links()` and keeps the current
+query args); pass `'prev_text' => 'Previous'`, `'next_text' => 'Next'`, `'mid_size' => 1`, `'end_size' => 1` via the
+`woocommerce_pagination_args` filter. Block theme → **Query Pagination** block (Previous, Page numbers, Next) inside
+Product Collection. 12 per page: `loop_shop_per_page` filter (classic) or the Product Collection “Items per page”.
+Result line: core `woocommerce_result_count`. WordPress returns 404 for a page past the end, unlike the demo.
 
 **Product card (✅ Phase 3)** → `woocommerce/content-product.php`. Main image + first gallery image on hover (mouse
 only), wishlist heart, sale % / “Only N left” / “Sold out” badges, slide-up “Add to cart” bar on desktop, round
@@ -98,7 +116,7 @@ server-side) and is announced in an aria-live toast.
 | Demo part | WooCommerce |
 |---|---|
 | Gallery: swipe, thumbnails, hover zoom, lightbox | Built in. In `functions.php`: `add_theme_support('wc-product-gallery-zoom')`, `'wc-product-gallery-lightbox'`, `'wc-product-gallery-slider'`. Restyle the thumbnails with the same classes. |
-| Title, brand, rating link, price, saving badge | `woocommerce_single_product_summary` hooks (title 5, rating 10, price 10). Saving badge: filter `woocommerce_get_price_html`. |
+| Title, brand (plain text only since R2, never a link), rating link, price, saving badge | `woocommerce_single_product_summary` hooks (title 5, rating 10, price 10). Saving badge: filter `woocommerce_get_price_html`. |
 | Stock line (in / “Only N left” / out) | `woocommerce_get_stock_html` filter; low stock uses the product’s Low stock threshold (5). |
 | Quantity stepper capped at stock | Core quantity input already sets `max` to stock; add the −/+ buttons with ~20 lines of JS. |
 | Add to cart | Core add-to-cart form. (The Phase 4 “Buy now, pay on delivery” button was **removed in R1**; do not add a buy-now button.) |
@@ -111,6 +129,7 @@ server-side) and is announced in an aria-live toast.
 | Recently viewed | Core **Recently Viewed Products** block, or a cookie list (`woocommerce_recently_viewed` is set by the Recently Viewed widget). |
 | Product + BreadcrumbList JSON-LD | WooCommerce prints Product schema; Rank Math / Yoast add BreadcrumbList. Disable duplicates in the SEO plugin. |
 | Notify me (out of stock) | Back In Stock Notifier plugin form in place of the add-to-cart form. |
+| Add to Compare (R2) | Outlined button under Order on WhatsApp: “Add to Compare” / “Added to Compare” plus “n of 4 selected · Compare (n)”. Only for comparable categories and in-stock products. See “Product comparison”. |
 
 ## 2. Field mapping (`WooProduct` → WP admin)
 
@@ -134,7 +153,7 @@ term counts). To import them into WooCommerce, export `products` to CSV and use 
 | `low_stock_amount` | **Inventory** tab → "Low stock threshold" (store default: WooCommerce → Settings → Products → Inventory). Set to 5. |
 | `categories` | **Product categories** box. Category image + description: Products → Categories. |
 | `tags` | **Product tags** box. |
-| `brands` | **Brands** box (WooCommerce core). Brand description/logo: Products → Brands. |
+| `brands` | **Brands** box (WooCommerce core). R2: used only as data (product title, search, plain text on the product page); no brand pages, filter or links. |
 | `attributes` | **Attributes** tab. Create global attributes first under Products → Attributes (e.g. Connectivity, Switch type, DPI) so they can be used as shop filters. Tick "Visible on the product page". |
 | `images` | **Product image** (= `images[0]`, main) and **Product gallery** (`images[1]` is the hover image on cards). Alt text from the Media Library. |
 | `average_rating`, `rating_count` | Calculated by WooCommerce from approved reviews. |
@@ -151,7 +170,8 @@ term counts). To import them into WooCommerce, export `products` to CSV and use 
 | `getProducts(query)` | Store API `GET /products` with `category`, `brand`, `search`, `min_price`, `max_price`, `stock_status[]=instock`, `on_sale`, `attributes[][attribute]=pa_…&attributes[][slug]=…`, `orderby`/`order`, `page`, `per_page`, `include`. Prices from the Store API are in minor units (`prices.price` / 10^`currency_minor_unit`). |
 | `getProduct(slug)` | Store API `GET /products?slug=…` (or REST v3 `GET /products?slug=…`) |
 | `getCollectionData(scope)` | Store API `GET /products/collection-data?calculate_price_range=true&calculate_attribute_counts[]=…` |
-| `getCategories()`, `getBrands()` | Store API `GET /products/categories`, REST v3 `GET /products/brands` |
+| `getCategories()`, `getBrands()` | Store API `GET /products/categories`, REST v3 `GET /products/brands`. R2: `getBrands()` is only used for the brand count on `/about`; `getBrand()` and the brand facet were removed. |
+| `getProductsByIds(ids)` | Store API `GET /products?include=…` (related products, wishlist, and since R2 the compare tray and table) |
 | `getReviews(id)` | Store API `GET /products/reviews?product_id=…` |
 | `getStock(ids)` | Store API `GET /products?include=…` (read `is_in_stock`, `low_stock_remaining`) or REST v3 `stock_quantity` |
 | `createOrder(payload)` | Store API `POST /cart/add-item` per line, then `POST /checkout` with `payment_method: "bacs"` (**not** `"cod"` since R1) and `billing_address.state` = the province code (e.g. `SD`). The order comes back `on-hold`; the demo's `Order` has `paymentMethod: "bacs"`, `paymentMethodTitle: "Bank Transfer"`, `status: "on-hold"`, `customer.province`, and no `deliveryFee` (`total` = products; shipping is added when confirmed). |
@@ -165,14 +185,15 @@ exist, and a calm placeholder (category icon + name) otherwise. `npm run dev`/`b
 `scripts/image-prompts.md` ✅. All 30 products have both files (60 images) plus 9 category covers under
 `/public/categories/<slug>.webp`. **WordPress mapping:** `<slug>-1.webp` → WooCommerce **Product image**
 (featured); `<slug>-2.webp` → first **Product gallery** image (card hover / second gallery slide); category
-covers → Products → Categories → Thumbnail.
+covers → Products → Categories → Thumbnail. R2: the 9 PC component categories have no cover yet (the category icon
+is shown); their prompts are in `scripts/image-prompts.md`.
 
 **SEO (✅ Phase 8).** Every public page has its own title, description, canonical URL and matching Open Graph tags
 (`pageMetadata()` in `src/lib/seo.ts`). Private pages (cart, checkout, order received, wishlist) are `noindex`.
 
 | Demo | WordPress |
 |---|---|
-| `src/app/sitemap.ts` → `/sitemap.xml` (pages, categories, brands, products) | Rank Math / Yoast sitemaps (enable product, `product_cat`, `product_brand`; disable tags and attachments). |
+| `src/app/sitemap.ts` → `/sitemap.xml` (pages, categories, products, `/compare`; brands removed in R2) | Rank Math / Yoast sitemaps (enable product and `product_cat`; disable `product_brand`, tags and attachments). Leave `/compare/view` out (noindex). |
 | `src/app/robots.ts` → `/robots.txt` (blocks cart, checkout, order received, wishlist, `?debugStock`) | SEO plugin robots editor. WooCommerce already sends `noindex` on cart, checkout and my account. |
 | `src/app/opengraph-image.tsx` (brand card) and `product/[slug]/opengraph-image.tsx` (name, brand, price) | Default social image in the SEO plugin; products use their featured image. A dynamic price card needs a plugin or a small `og:image` endpoint, which is optional. |
 | Product, BreadcrumbList, FAQPage, ComputerStore JSON-LD | WooCommerce prints Product; the SEO plugin adds BreadcrumbList, FAQ (FAQ block) and LocalBusiness. Remove duplicates. |
@@ -182,22 +203,60 @@ covers → Products → Categories → Thumbnail.
 
 | Demo section | WordPress |
 |---|---|
-| Hero slider | ACF repeater “Hero” (eyebrow, title, body, two buttons, product) or one Cover block per slide; GSAP as in §4. Content: `HERO_SLIDES` in `src/config/home.ts`. |
+| Hero slider | ACF repeater “Hero” (eyebrow, title, body, two buttons, product) or one Cover block per slide; GSAP as in §4. Content: `HERO_SLIDES` in `src/config/home.ts` (R2: the two secondary buttons that pointed to brand pages now open `/compare?category=mice` and `/compare?category=headsets`). |
 | Trust strip (delivery, bank transfer, warranty, genuine products) | Columns block / template part. Content: `TRUST_ITEMS` (R1: COD and 7-day replacement items replaced). |
 | Featured this week | **Product Collection** block, “Featured products” (star in the product list). |
 | Shop by category | **Product Categories List** block, first 6 by menu order. |
 | Deal of the week | Template part reading the on-sale product with a sale end date (see `/deals`). |
 | New arrivals | **Product Collection** block, “Newest”. |
 | Build your setup | ACF relationship field (products) + a small form: each ticked product posts to `?add-to-cart=ID` (or use a bundle plugin). Out-of-stock items are disabled. Content: `SETUP_BUNDLE`. |
-| Brand strip | Loop over `product_brand` terms ordered by count, first 12, text only (no third-party logos). |
+| Brand strip | Removed in R2 (no brand browsing). |
 | Reviews | Latest 4–5★ product reviews, one per product (`get_comments(['type' => 'review', 'number' => 30])` then filter). Carousel = native scroll-snap row with prev/next buttons, no autoplay. |
 | Newsletter | Mailchimp for WP or MailPoet form. The demo validates and stores the address locally only. |
+
+**PC component categories (✅ R2).** Nine new **top-level** `product_cat` terms (not under a “PC Components” parent),
+names and slugs exactly as the client listed them: Processors (CPU) `processors-cpu`, Motherboards `motherboards`,
+Graphics Cards (GPU) `graphics-cards-gpu`, RAM / Memory `ram-memory`, Storage (SSD / HDD) `storage-ssd-hdd`, Power
+Supplies (PSU) `power-supplies-psu`, PC Cases `pc-cases`, CPU Coolers `cpu-coolers`, Case Fans `case-fans`. In the
+demo: `CATEGORY_DEFS` (`src/data/category-defs.ts`, with a short description each) and `CATEGORY_SLUGS`
+(`src/data/catalogue-types.ts`). They are empty for now, appear on `/categories`, in the sitemap and in the compare
+dropdown, and show the empty-category message. There is no PC builder.
+
+### Product comparison (✅ R2)
+
+From `requirment/LzzyTech Product Comparison Module.docx`. Customers compare **2 to 4 products from one category**
+side by side. Rules (enforced in `src/store/compare-store.ts` and `src/lib/compare-actions.ts`): same category only;
+minimum 2 for the comparison page, maximum 4; no duplicates (pressing Added removes it); out-of-stock products cannot
+be added (no button on their cards; disabled on `/compare`); manual selection only; remove one at a time or **Clear
+All**; adding from another category, or picking another category on `/compare` while products are selected, asks to
+clear the current comparison first. Comparable categories: keyboards, mice, headsets, mousepads, controllers,
+microphones, webcams, monitors and the 9 PC component categories. **Accessories is not comparable** (mixed product
+types; the client's dropdown list leaves it out too).
+
+| Demo part | File | WordPress |
+|---|---|---|
+| Selection state `{ category, ids }` | `src/store/compare-store.ts` (zustand, `localStorage` key `lzzy-compare`, like the wishlist) | Mirror it in a cookie `lzzy_compare` (JSON, 30 days, `SameSite=Lax`) written by a small `lzzy-compare.js`, so PHP can render `/compare/view`; or keep `localStorage` and render the table client-side from the Store API (`GET /wp-json/wc/store/v1/products?include=…`). Not tied to an account. |
+| “+ Add to Compare” / “✓ Added” on product cards | `src/components/compare/compare-button.tsx` (`card`) in `product-card.tsx` | Button printed in `content-product.php` (or `woocommerce_after_shop_loop_item`, priority 15) with `data-product-id`, `data-category` (the product's first `product_cat` slug) and `data-in-stock`; skip it when `! $product->is_in_stock()` or the category is not comparable. JS toggles it. |
+| Product page action | same component (`detail`) in `buy-box.tsx`, after Order on WhatsApp | `woocommerce_single_product_summary` priority 35. |
+| Header “Compare (n)”, mobile icon + count | `site-header.tsx` (`CompareCount`, `CompareIconLink`) | Menu item “Compare” → `/compare/`; JS fills the count from the cookie. Phone header: icon link with a count badge before the wishlist icon. |
+| Tray (sticky bottom bar on desktop, compact bar on phones that expands) | `src/components/compare/compare-tray.tsx` | Footer template part shown when the selection is not empty; hidden on cart, checkout, order received and the comparison page. Sets `--lz-tray-h` so the page, toasts and WhatsApp button sit above it. Contents: “Compare Products · n of 4 selected · Category”, thumbnails with remove, Clear All, “Compare (n)” (disabled with “Add 1 more to compare” below 2). |
+| `/compare` selection page | `src/app/compare/page.tsx` + `compare-selector.tsx` | `page-compare.php`: `<select>` of comparable `product_cat` terms with the **site's own names** (“Mice”, not “Gaming Mice”); `?category=mice` preselects. Products: `wc_get_products(['category' => [$slug], 'limit' => 100, 'status' => 'publish'])`, each card with image, name, price, stock and Add to Compare / Added / Out of stock / Compare full (4). |
+| `/compare/view` comparison | `src/app/compare/view/page.tsx` + `compare-table.tsx` | Template reading the cookie: heading “Compare Products”, one column per product (image, name, availability, sale price, original price, “n% OFF”, remove), **Lowest Price** label, spec rows, Show Differences Only, Add to cart (`?add-to-cart=ID` / AJAX button; “Out of stock” when not purchasable), View product, Back to shopping (`/category/{slug}`), Add more products. Sticky first column; the table scrolls sideways on phones inside a `position: relative` wrapper. `noindex`. |
+| Spec rows per category | `src/config/compare.ts` (`ROWS` → `COMPARE_CATEGORIES`: `label` + optional alias `keys`) | Name the product attributes exactly like the labels (or an alias), e.g. Mice: Max DPI (alias DPI), Sensor, Weight, Buttons, Connectivity, Polling rate, Battery life, Warranty. Value: `$product->get_attribute($label)` (try the aliases in order); empty → “Not specified”. Warranty comes from the `warranty` field. |
+| Lowest Price | `lowestPriceIds()` in `src/lib/compare.ts` | Compare `$product->get_price()` (the **current selling price**: the sale price when on sale). Label every product that ties for lowest; no label when fewer than 2 products or all prices are equal. |
+| Show Differences Only | `specTable()` marks rows whose values differ | Print `data-differs="1"` on rows whose values are not all equal; a switch (`role="switch"`) hides the other rows with CSS. When nothing differs, show “These products have the same value for every listed specification.” |
+
+**Plugin alternative.** WooCommerce has no built-in comparison. Compare plugins (for example “WPC Smart Compare for
+WooCommerce” or “YITH WooCommerce Compare”) add buttons and a table, but check before choosing one that it can keep
+one category at a time, cap at 4, block out-of-stock products and show a Lowest Price label; each usually needs small
+custom hooks and a restyle to match this design. The custom template above matches the demo exactly and is about
+2–3 days of work.
 
 ## 3. Plugins (keep the list short)
 
 | Plugin | Purpose | Needed? |
 |---|---|---|
-| **WooCommerce** | Store, products, cart, checkout, orders, reviews, Brands (core since 9.6), Direct bank transfer / BACS (built in; Cash on Delivery stays **disabled**). | Required |
+| **WooCommerce** | Store, products, cart, checkout, orders, reviews, Brands (core since 9.6; admin-only data since R2, no public brand pages), Direct bank transfer / BACS (built in; Cash on Delivery stays **disabled**). | Required |
 | **LiteSpeed Cache** | Page cache, CSS/JS optimisation, WebP; Hostinger runs LiteSpeed servers. | Required |
 | **Rank Math** *or* **Yoast SEO** | Sitemaps, meta, Product schema. Pick one. | Required |
 | A WhatsApp order button plugin (e.g. "Click to Chat") | "Order on WhatsApp" with a pre-filled product/cart message. Could also be ~30 lines of theme PHP instead, see `whatsappLink()` in `src/config/site.ts`. | Optional |
@@ -207,6 +266,7 @@ covers → Products → Categories → Thumbnail.
 | Mailchimp for WP *or* MailPoet | Newsletter sign-up on the home page (double opt-in). | Optional |
 | ACF (Advanced Custom Fields) | Warranty and story fields (§2). Free version is enough unless a repeater is used. | Recommended |
 | Reviews plugin | Not needed: WooCommerce reviews + "verified owner" label cover the demo's features. | No |
+| A compare plugin (e.g. "WPC Smart Compare" or "YITH WooCommerce Compare") | Only if the custom compare templates (§1, “Product comparison”) are not built. Must support the R2 rules. | Optional |
 
 ## 4. Porting GSAP
 
@@ -285,8 +345,12 @@ checkout, product pages, footer, announcement bar, FAQ, emails).
    your receipt on WhatsApp” (`PAYMENT` in `src/config/site.ts`). Instructions (shown on the thank-you page and in
    the on-hold email): “Transfer the order total and send your payment receipt on WhatsApp with your order number.
    We dispatch once the payment is verified.”
-2. **Account details.** In the BACS settings add one account with the values in `BANK_DETAILS` (bank name, account
-   title, account number, IBAN). The demo values are placeholders: get the real ones from the client.
+2. **Account details (R2, confirmed by the client).** In the BACS settings add one account with the values in
+   `BANK_DETAILS`: Bank name **Meezan Bank**, Account name **MUHAMMAD TALHA**, Account number **01360110957614**,
+   IBAN **PK52MEZN0001360110957614**, Branch **GARDEN WEST BR-KARACHI**. BACS has no branch field: put the branch in
+   “Sort code” and relabel it “Branch” with the `woocommerce_bacs_account_fields` filter (or add it to the
+   Instructions). **NayaPay** is not shown anywhere until the client sends verified details; do not add placeholder
+   wallet numbers.
 3. **Order status.** BACS orders are created **On hold** (the demo stores `status: "on-hold"`). Team flow: receipt
    arrives on WhatsApp → check it in the bank app → add the shipping charge (step 4) and set the order to
    **Processing** → add the courier and tracking number (order note to customer) → **Completed** after delivery.
@@ -297,11 +361,17 @@ checkout, product pages, footer, announcement bar, FAQ, emails).
    rate** with cost **0** titled “Confirmed before dispatch” (a zero-cost flat rate shows only its title, matching the
    demo's Delivery row); the team adds the real charge to the order (Edit order → Add shipping → Recalculate) and tells
    the customer before dispatch. A weight/table-rate plugin can automate this later if the client wants.
-5. **Cart: no COD or free-delivery messaging.** The demo's mini-cart and `/cart` show only items, quantity, subtotal
-   and total: no “Pay in cash” note, no free-delivery progress bar, no Delivery row. In WordPress: no free-shipping
-   bar plugin; Settings → Shipping → Options: turn **off** “Enable the shipping calculator on the cart page”; hide the
-   shipping row on the cart with `add_filter('woocommerce_cart_ready_to_calc_shipping', fn($show) => is_cart() ? false : $show);`.
-   The checkout and the order page show “Delivery: Confirmed before dispatch” (`CartTotals showDelivery`).
+5. **Cart: no COD or free-delivery messaging; delivery line under the Total (R2).** The mini-cart drawer, `/cart`
+   and the checkout order summary show items, subtotal and **Total**, and directly beneath the Total the line
+   **“Delivery: Confirmed before dispatch”** (`CartTotals` in `src/components/cart/cart-totals.tsx`, text from
+   `SHIPPING.chargeNote`). No “Pay in cash” note, no free-delivery progress bar, no delivery fee, no separate Delivery
+   row. In WordPress: no free-shipping bar plugin; Settings → Shipping → Options: turn **off** “Enable the shipping
+   calculator on the cart page”; hide the shipping row on the cart with
+   `add_filter('woocommerce_cart_ready_to_calc_shipping', fn($show) => is_cart() ? false : $show);` and in the
+   checkout review (override `checkout/review-order.php` and drop the `wc_cart_totals_shipping_html()` block; the
+   single zero-cost method is still selected). Print the line after the total with
+   `woocommerce_cart_totals_after_order_total` (cart page), `woocommerce_review_order_after_order_total` (checkout)
+   and `woocommerce_widget_shopping_cart_total` at a later priority (mini-cart): small, muted, right-aligned.
 6. **Checkout fields** (classic checkout `[woocommerce_checkout]` + the `woocommerce_checkout_fields` filter, or a
    checkout field editor plugin; the block checkout makes the city select and the custom checkbox harder):
 
@@ -326,9 +396,10 @@ checkout, product pages, footer, announcement bar, FAQ, emails).
    above to place your order.” (shown while unticked, error colour) and “You'll get bank details + a WhatsApp link to
    send your receipt next.” Style the box like the demo: red-tinted border while unticked, olive when ticked. On
    phones the demo shows the box and button after the Payment section (the summary itself stays collapsible at the top).
-8. **Order-received page** (`checkout/thankyou.php`, R1): BACS already prints “Our bank details” via
-   `woocommerce_thankyou_bacs`; restyle it like the demo's “Bank transfer details” card (amount, bank, account title,
-   account number, IBAN, payment reference = order number, copy buttons). Add the **Send receipt on WhatsApp** button
+8. **Order-received page** (`checkout/thankyou.php`, R1, R2): BACS already prints “Our bank details” via
+   `woocommerce_thankyou_bacs`; restyle it like the demo's card: heading **“Complete Your Payment”** (R2), subheading
+   “Bank transfer details”, then amount, bank, account title, account number, IBAN, **branch** (R2), payment
+   reference = order number, copy buttons. Add the **Send receipt on WhatsApp** button
    with a `woocommerce_thankyou` hook: `wa.me/{WHATSAPP_NUMBER}?text=` + “Hi Lzzy Tech, I have paid {total} by bank
    transfer for order {number}. Here is my payment receipt:” (`receiptWhatsAppLink` in `src/lib/whatsapp.ts`). Next
    steps: Transfer → Send receipt → Dispatch (after verification, tracking number shared, 2–5 working days). Payment
@@ -396,3 +467,4 @@ client's plan) and WordPress on a subdomain such as `admin.lzzy.tech`.
 | 2026-12-09 | Images | Generated all 60 product photos (`public/products/<slug>-1.webp` studio + `-2.webp` hover) and 9 category covers (`public/categories/<slug>.webp`). Image manifest lists 69 files. WordPress: `-1` = Product image, `-2` = first gallery image, category cover = category thumbnail. |
 | 2026-12-17 | R1 · Client revision 1 | From `requirment/` (PDF, checkout DOCX, four policy DOCX). **Payment:** bank transfer only (WooCommerce BACS); every Cash on Delivery message, label, radio and button removed site-wide (announcement, hero, trust strip, product buy box incl. “Buy now, pay on delivery”, cart, checkout, order page, footer, mobile menu, FAQ, about, metadata, OG images, WhatsApp texts, demo reviews). `createOrder` sends `payment_method: "bacs"`, order `on-hold`. **Checkout:** single “Bank Transfer” option; required checkbox under “Edit cart” with helper texts; “Place order · Bank transfer” disabled until ticked; required **Province** after City (7 provinces/territories, pre-filled from the city), saved on the order and in WhatsApp messages. **Order page:** bank details card (placeholders in `BANK_DETAILS`, copy buttons) + “Send receipt on WhatsApp”. **Delivery:** no free-delivery threshold, progress bar or Rs 250 fee; cart shows subtotal + total only; checkout/order show “Delivery: Confirmed before dispatch”. 7-day replacement claims removed. **Location:** Lahore → Karachi (footer “Karachi, Pakistan”, about, warranty rows, contact page + JSON-LD). **Nav:** “Contact” replaced by a **Support** dropdown (Privacy, Shipping, Terms, Return, Contact), same links in the mobile menu. **Footer:** Help column has Shipping policy + Return policy; Facebook and Instagram links. **Pages:** `/privacy`, `/terms` replaced with client text; new `/shipping` and `/returns`; `/shipping-returns` redirects to `/shipping`; sitemap updated. |
 | 2026-12-17 | R1 fix · Horizontal scroll | Home could be scrolled sideways on desktop (and on mobile). Cause: the review cards and mobile brand chips are `position: static` inside sideways-scrolling rows, so their `.sr-only` text (absolutely positioned) used `<body>` as its containing block and escaped the row's `overflow`; it only showed once the GSAP reveal cleared the cards' `transform`. Fix: `relative` on each review card (`reviews-carousel.tsx`) and brand chip (`brand-strip.tsx`). Support dropdown panel is now right-aligned under “Support” (`right-0`) instead of centred. Safety net: `html, body { overflow-x: clip }` in `globals.css` (clip, not hidden, so the sticky header, drawers and Lenis are unaffected). **When porting:** any slide or chip inside a horizontal scroller that contains `.screen-reader-text` / `.sr-only` must be `position: relative`. |
+| 2026-12-18 | R2 · Client revision 2 | From `requirment/Lzzy_Tech_Confiremd_Requirements_and_some_changes.docx` and `requirment/LzzyTech Product Comparison Module.docx`. **Bank:** client's Meezan Bank account in `BANK_DETAILS` (title, number, IBAN, new `branch`), shown on the order page under “Complete Your Payment”; NayaPay left out until verified; bank transfer only. **Contact:** email lzzytechpk@gmail.com, phone/WhatsApp 0327 6644558 (`WHATSAPP_NUMBER` 923276644558), Instagram `lzzytechpk`; footer, contact, about and JSON-LD follow `site.ts`; email wraps after the @. **Delivery:** “Delivery: Confirmed before dispatch” directly beneath the Total in the cart drawer, cart page and checkout summary (and order page); `CartTotals` lost its `showDelivery` Delivery row. **Brands removed** from the menu, footer, home (BrandStrip deleted), shop filter and chips, search copy, sitemap and `getCollectionData`; `/brands` and `/brand/[slug]` deleted and 308-redirected to `/shop`; product pages show the brand as plain text; hero secondary buttons now open Compare. **Deals:** empty state “No deals are available right now.” + **Shop All Products** when nothing is on sale. **Pagination:** numbered pages with Previous / Next and the current page marked, replacing Load more; page kept in the URL with all filters; focus and scroll handled. **Categories:** 9 flat PC component categories (`CATEGORY_DEFS` moved to `src/data/category-defs.ts`), icons, image prompts, empty-category message. **Compare module:** `src/config/compare.ts`, `src/lib/compare.ts`, `src/lib/compare-actions.ts`, `src/store/compare-store.ts`, components in `src/components/compare/` (button, tray, selector, table), routes `/compare` and `/compare/view`, header “Compare (n)” + mobile icon, Add to Compare on cards and product pages, sitemap entry. Compare buttons start their accessible name with the visible text (WCAG 2.5.3). Checked: lint, typecheck, build; new R2 suite 99/99 and earlier suites updated; axe WCAG 2.1 AA clean on every new page in light and dark (the only remaining flag is the pre-existing product-page story panels, dimmed until scrolled to); no sideways scroll at 375–1440px with 4 products compared. |

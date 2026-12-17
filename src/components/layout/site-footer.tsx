@@ -90,10 +90,14 @@ export function SiteFooter() {
             </a>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="flex min-h-tap items-center gap-2.5 break-all transition-colors hover:text-ivory lg:min-h-9"
+              className="flex min-h-tap items-center gap-2.5 break-words transition-colors hover:text-ivory lg:min-h-9"
             >
               <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-              {CONTACT.email}
+              <span>
+                {/* Wraps after the @ in a narrow column, never mid-word. */}
+                {CONTACT.email.split("@")[0]}@<wbr />
+                {CONTACT.email.split("@")[1]}
+              </span>
             </a>
             <p className="flex gap-2.5 pt-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />

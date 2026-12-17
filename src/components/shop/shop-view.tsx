@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import type { WooProduct } from "@/types/woo";
 import { getProducts, SORT_OPTIONS, type CollectionData, type ProductPage, type ProductSort } from "@/lib/api";
@@ -9,12 +10,14 @@ import { formatPKR } from "@/lib/price";
 import { ProductCard } from "@/components/product/product-card";
 import { Sheet } from "@/components/ui/sheet";
 import { FilterPanel } from "./filter-panel";
+import { Pagination } from "./pagination";
 import { useShopFlip } from "./use-shop-flip";
 import {
   ATTRIBUTE_PARAMS,
   clearedFilters,
   countActiveFilters,
   parseShopParams,
+  PER_PAGE,
   serializeShopParams,
   toProductQuery,
   type ShopFilters,
@@ -32,36 +35,46 @@ type ShopViewProps = {
 
 const NO_SCOPE: ShopScope = {};
 
+const writeUrl = (filters: ShopFilters) =>
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}${serializeShopParams(filters)}`);
+
 /**
- * Filterable product grid. The server renders the first result set from the URL; afterwards every change updates
- * the URL (history.replaceState, no reload) and refetches through src/lib/api.ts.
+ * Filterable, paginated product grid. The server renders the page from the URL; afterwards every filter, sort or
+ * page change updates the URL (history.replaceState, no reload) and refetches through src/lib/api.ts. Changing a
+ * filter or the sort returns to page 1; the page number keeps every active filter.
  */
 export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE, showSearch = false }: ShopViewProps) {
-  const [filters, setFilters] = useState(initialFilters);
+  // The API clamps a page past the end (e.g. ?page=9 with 3 pages) to the last page; follow what it returned.
+  const [filters, setFilters] = useState({ ...initialFilters, page: initialPage.page });
   const [items, setItems] = useState<WooProduct[]>(initialPage.items);
   const [total, setTotal] = useState(initialPage.total);
   const [loading, setLoading] = useState(false);
-  const [loadingMore, setLoadingMore] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [searchText, setSearchText] = useState(initialFilters.q);
-  const filtersRef = useRef(initialFilters);
+  const filtersRef = useRef(filters);
   const requestRef = useRef(0);
-  const focusIndexRef = useRef<number | null>(null);
+  const pageChangedRef = useRef(false);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLUListElement>(null);
 
   const flip = useShopFlip(gridRef);
+  const pathname = usePathname();
 
   const apply = useCallback(
-    async (next: ShopFilters, writeUrl = true) => {
+    async (next: ShopFilters, updateUrl = true) => {
       filtersRef.current = next;
       setFilters(next);
-      if (writeUrl) {
-        window.history.replaceState(window.history.state, "", `${window.location.pathname}${serializeShopParams(next)}`);
-      }
+      if (updateUrl) writeUrl(next);
       const request = ++requestRef.current;
       setLoading(true);
       const page = await getProducts(toProductQuery(next, scope));
       if (request !== requestRef.current) return;
+      if (page.page !== next.page) {
+        const clamped = { ...next, page: page.page };
+        filtersRef.current = clamped;
+        setFilters(clamped);
+        writeUrl(clamped);
+      }
       flip.capture();
       setItems(page.items);
       setTotal(page.total);
@@ -69,6 +82,13 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
     },
     [scope, flip],
   );
+
+  // Fix the address bar if the server clamped the page number.
+  useEffect(() => {
+    if (initialFilters.page !== initialPage.page && serializeShopParams(parseShopParams(new URLSearchParams(window.location.search))) === serializeShopParams(initialFilters)) {
+      writeUrl({ ...initialFilters, page: initialPage.page });
+    }
+  }, [initialFilters, initialPage.page]);
 
   const change = useCallback(
     (patch: Partial<ShopFilters>) => void apply({ ...filtersRef.current, ...patch, page: 1 }),
@@ -91,28 +111,20 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
     return () => window.clearTimeout(timer);
   }, [searchText, change]);
 
-  // After "Load more", move focus to the first new product for keyboard and screen-reader users.
+  // After a page change, move focus to the first product of the new page (keyboard and screen-reader users).
   useEffect(() => {
     flip.play();
-    const index = focusIndexRef.current;
-    if (index === null) return;
-    focusIndexRef.current = null;
-    gridRef.current?.querySelectorAll<HTMLAnchorElement>("[data-card] h3 a")[index]?.focus();
+    if (!pageChangedRef.current) return;
+    pageChangedRef.current = false;
+    gridRef.current?.querySelector<HTMLAnchorElement>("[data-card] h3 a")?.focus({ preventScroll: true });
   }, [items, flip]);
 
-  const loadMore = async () => {
-    const current = filtersRef.current;
-    const nextPage = current.page + 1;
-    setLoadingMore(true);
-    const page = await getProducts(toProductQuery(current, scope, nextPage));
-    const next = { ...current, page: nextPage };
-    filtersRef.current = next;
-    setFilters(next);
-    window.history.replaceState(window.history.state, "", `${window.location.pathname}${serializeShopParams(next)}`);
-    focusIndexRef.current = items.length;
-    setItems((prev) => [...prev, ...page.items.filter((p) => !prev.some((q) => q.id === p.id))]);
-    setTotal(page.total);
-    setLoadingMore(false);
+  /** Page change from the pagination: keep every filter, bring the top of the results into view. */
+  const goToPage = (page: number) => {
+    pageChangedRef.current = true;
+    void apply({ ...filtersRef.current, page });
+    const top = resultsRef.current;
+    if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: "start" });
   };
 
   const clearAll = () => {
@@ -122,7 +134,9 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
 
   const activeCount = countActiveFilters(filters);
   const chips = buildChips(filters, facets, scope);
-  const remaining = total - items.length;
+  const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+  const firstShown = items.length ? (filters.page - 1) * PER_PAGE + 1 : 0;
+  const lastShown = (filters.page - 1) * PER_PAGE + items.length;
 
   return (
     <div className="lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:gap-10 xl:gap-14">
@@ -133,7 +147,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
         </div>
       </aside>
 
-      <div className="min-w-0">
+      <div ref={resultsRef} className="min-w-0 scroll-mt-[calc(var(--lz-header-h)+1rem)]">
         {/* Toolbar */}
         <div className="flex flex-wrap items-center gap-3">
           {showSearch && (
@@ -151,7 +165,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
                 type="search"
                 value={searchText}
                 onChange={(event) => setSearchText(event.target.value)}
-                placeholder="Search products or brands"
+                placeholder="Search products"
                 autoComplete="off"
                 enterKeyHint="search"
                 className="h-tap w-full rounded-pill border border-line bg-surface pl-11 pr-4 text-sm text-ink placeholder:text-muted focus:border-olive"
@@ -205,7 +219,17 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
               "Updating results…"
             ) : (
               <>
-                Showing <span className="font-medium text-ink tabular-nums">{items.length}</span> of{" "}
+                {total > PER_PAGE ? (
+                  <>
+                    Showing{" "}
+                    <span className="font-medium text-ink tabular-nums">
+                      {firstShown}–{lastShown}
+                    </span>{" "}
+                    of
+                  </>
+                ) : (
+                  "Showing"
+                )}{" "}
                 <span className="font-medium text-ink tabular-nums">{total}</span> {total === 1 ? "product" : "products"}
                 {filters.q.trim() && (
                   <>
@@ -270,7 +294,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
             <div className="mt-6 rounded-card bg-surface px-6 py-14 text-center">
               <p className="font-display text-lg font-bold">No products match these filters</p>
               <p className="mx-auto mt-2 max-w-sm text-sm text-muted">
-                Try removing a filter or searching for something broader, like a brand or a product type.
+                Try removing a filter or searching for something broader, like a product type.
               </p>
               <button type="button" onClick={clearAll} className="btn btn-primary mt-6">
                 Clear all filters
@@ -279,18 +303,14 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
           )
         )}
 
-        {remaining > 0 && (
-          <div className="mt-10 flex flex-col items-center gap-3">
-            <p className="text-sm text-muted" aria-hidden="true">
-              {items.length} of {total}
-            </p>
-            <div className="h-1 w-48 overflow-hidden rounded-pill bg-line" aria-hidden="true">
-              <div className="h-full bg-olive" style={{ width: `${(items.length / Math.max(1, total)) * 100}%` }} />
-            </div>
-            <button type="button" onClick={loadMore} disabled={loadingMore} className="btn btn-outline mt-2 min-w-48">
-              {loadingMore ? "Loading…" : `Load more (${remaining} left)`}
-            </button>
-          </div>
+        {items.length > 0 && (
+          <Pagination
+            page={filters.page}
+            totalPages={totalPages}
+            hrefFor={(page) => `${pathname}${serializeShopParams({ ...filters, page })}`}
+            onNavigate={goToPage}
+            className="mt-12"
+          />
         )}
       </div>
 
@@ -336,15 +356,6 @@ function buildChips(filters: ShopFilters, facets: CollectionData, scope: ShopSco
         key: `c-${value}`,
         label: labelOf(facets.categories, value),
         remove: (f) => ({ categories: f.categories.filter((v) => v !== value) }),
-      });
-    }
-  }
-  if (!scope.brand) {
-    for (const value of filters.brands) {
-      chips.push({
-        key: `b-${value}`,
-        label: labelOf(facets.brands, value),
-        remove: (f) => ({ brands: f.brands.filter((v) => v !== value) }),
       });
     }
   }

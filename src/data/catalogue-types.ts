@@ -13,6 +13,16 @@ export const CATEGORY_SLUGS = [
   "microphones",
   "controllers",
   "accessories",
+  // PC components: top-level categories of their own, not children of a "PC Components" parent (client request).
+  "processors-cpu",
+  "motherboards",
+  "graphics-cards-gpu",
+  "ram-memory",
+  "storage-ssd-hdd",
+  "power-supplies-psu",
+  "pc-cases",
+  "cpu-coolers",
+  "case-fans",
 ] as const;
 export type CategorySlug = (typeof CATEGORY_SLUGS)[number];
 

@@ -7,9 +7,14 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  // The combined page was split into the client's two policies (Shipping policy and Return policy).
   async redirects() {
-    return [{ source: "/shipping-returns", destination: "/shipping", permanent: true }];
+    return [
+      // The combined page was split into the client's two policies (Shipping policy and Return policy).
+      { source: "/shipping-returns", destination: "/shipping", permanent: true },
+      // Brand browsing was removed (client request); old links land on the full shop instead of a 404.
+      { source: "/brands", destination: "/shop", permanent: true },
+      { source: "/brand/:slug", destination: "/shop", permanent: true },
+    ];
   },
 };
 

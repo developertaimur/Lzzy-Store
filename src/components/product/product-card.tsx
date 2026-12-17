@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 import { getStockState } from "@/lib/stock";
 import { Price } from "@/components/ui/price";
 import { RatingSummary } from "@/components/ui/rating-stars";
+import { CompareButton } from "@/components/compare/compare-button";
 import { ProductBadges } from "./product-badges";
 import { CardAddButton, WishlistButton } from "./product-card-actions";
 import { ProductImage } from "./product-image";
@@ -12,7 +13,7 @@ export const CARD_IMAGE_SIZES = "(min-width: 1536px) 300px, (min-width: 768px) 3
 
 /**
  * Product tile used in every grid and carousel. The whole card is clickable (stretched link on the name);
- * the wishlist and add buttons sit above it. Hover swaps to the second image on devices with a mouse.
+ * the wishlist, add and "Add to Compare" buttons sit above it. Hover swaps to the second image on devices with a mouse.
  */
 export function ProductCard({
   product,
@@ -87,6 +88,7 @@ export function ProductCard({
           <Price product={product} />
           <CardAddButton product={cartProduct} variant="icon" />
         </div>
+        {category && <CompareButton product={{ ...cartProduct, category: category.slug }} variant="card" className="mt-1" />}
       </div>
     </article>
   );

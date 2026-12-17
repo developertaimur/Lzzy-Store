@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs, type Crumb } from "@/components/ui/breadcrumbs";
 
-/** Charcoal header band for category, brand and deals pages (identical in both themes). */
+/** Charcoal header band for category pages (identical in both themes). */
 export function CollectionHero({
   eyebrow,
   title,
@@ -16,7 +16,7 @@ export function CollectionHero({
   description?: string;
   count?: number;
   crumbs: Crumb[];
-  /** Large, faint graphic on the right (category icon, brand initial). */
+  /** Large, faint graphic on the right (category icon). */
   decoration?: ReactNode;
   children?: ReactNode;
 }) {

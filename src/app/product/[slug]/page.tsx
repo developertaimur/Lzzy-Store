@@ -102,11 +102,8 @@ export default async function ProductPage({ params }: Props) {
           <div className="min-w-0">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                {brand && (
-                  <Link href={`/brand/${brand.slug}`} className="eyebrow inline-flex min-h-tap items-center rounded-sm hover:text-ink">
-                    {brand.name}
-                  </Link>
-                )}
+                {/* Brand name as plain text: there are no brand pages to link to (client request). */}
+                {brand && <p className="eyebrow flex min-h-tap items-center">{brand.name}</p>}
                 <h1 className="text-2xl leading-tight sm:text-3xl md:text-2xl lg:text-[2.5rem] lg:leading-[1.15]">{product.name}</h1>
               </div>
               <WishlistButton productId={product.id} productName={product.name} className="relative -mr-2 mt-1 shrink-0 bg-surface" />
@@ -144,6 +141,7 @@ export default async function ProductPage({ params }: Props) {
                 low_stock_amount: product.low_stock_amount,
               }}
               warranty={warranty}
+              category={category?.slug}
             />
 
             <p className="mt-5 text-xs text-muted">

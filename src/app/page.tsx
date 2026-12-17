@@ -3,13 +3,12 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { WooProduct } from "@/types/woo";
 import { HERO_SLIDES, SETUP_BUNDLE } from "@/config/home";
-import { getBrands, getCategories, getDealOfTheWeek, getProduct, getProducts, getReviews } from "@/lib/api";
+import { getCategories, getDealOfTheWeek, getProduct, getProducts, getReviews } from "@/lib/api";
 import { formatPKR, getPrice } from "@/lib/price";
 import { HeroSlider, type HeroSlide } from "@/components/motion/hero-slider";
 import { ProductRail } from "@/components/product/product-rail";
 import { CategoryTile } from "@/components/shop/category-tile";
 import { DealOfTheWeek } from "@/components/shop/deal-of-the-week";
-import { BrandStrip } from "@/components/shop/brand-strip";
 import { SetupBundle } from "@/components/shop/setup-bundle";
 import { TrustStrip } from "@/components/layout/trust-strip";
 import { ReviewsCarousel, type CarouselReview } from "@/components/product/reviews-carousel";
@@ -46,14 +45,13 @@ async function getHomeReviews(): Promise<{ items: CarouselReview[]; average: num
 }
 
 export default async function HomePage() {
-  const [heroProducts, featured, categories, deal, newest, bundle, brands, reviews] = await Promise.all([
+  const [heroProducts, featured, categories, deal, newest, bundle, reviews] = await Promise.all([
     Promise.all(HERO_SLIDES.map((s) => getProduct(s.productSlug))),
     getProducts({ sort: "featured", perPage: 8 }),
     getCategories(),
     getDealOfTheWeek(),
     getProducts({ sort: "newest", perPage: 8 }),
     Promise.all(SETUP_BUNDLE.productSlugs.map((slug) => getProduct(slug))),
-    getBrands(),
     getHomeReviews(),
   ]);
   const bundleProducts = bundle.filter((p): p is WooProduct => p !== null);
@@ -129,8 +127,6 @@ export default async function HomePage() {
       />
 
       <SetupBundle products={bundleProducts} />
-
-      <BrandStrip brands={[...brands].sort((a, b) => b.count - a.count)} />
 
       <ReviewsCarousel reviews={reviews.items} average={reviews.average} total={reviews.total} />
 

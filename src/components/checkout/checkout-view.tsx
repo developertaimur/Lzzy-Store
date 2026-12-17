@@ -344,7 +344,7 @@ export function CheckoutView() {
                   </li>
                 ))}
               </ul>
-              <CartTotals subtotal={cart.subtotal} total={cart.total} showDelivery className="mt-3 border-t border-line pt-4" />
+              <CartTotals subtotal={cart.subtotal} total={cart.total} className="mt-3 border-t border-line pt-4" />
               <Link href="/cart" className="mt-3 inline-flex min-h-tap items-center text-sm font-medium link-underline">
                 Edit cart
               </Link>

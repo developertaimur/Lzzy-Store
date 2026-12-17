@@ -79,3 +79,12 @@ Style for every category prompt:
 | microphones | a USB microphone on a small stand next to headphones |
 | controllers | a wireless game controller next to a laptop |
 | accessories | a USB-C hub, a coiled cable and a monitor arm clamp |
+| processors-cpu | a desktop processor chip lying beside its open box, a small thermal paste syringe |
+| motherboards | an ATX motherboard seen from above at a slight angle, RAM slots and heatsinks visible |
+| graphics-cards-gpu | a graphics card with two fans lying at an angle, backplate edge visible |
+| ram-memory | two desktop RAM sticks with low-profile heat spreaders, one standing on its edge |
+| storage-ssd-hdd | an M.2 NVMe SSD, a 2.5-inch SATA SSD and a 3.5-inch hard drive in a neat row |
+| power-supplies-psu | a modular power supply unit with a few sleeved cables coiled beside it |
+| pc-cases | a compact mid-tower PC case with a tempered glass side panel, empty and clean |
+| cpu-coolers | a tower air CPU cooler with one fan, heat pipes visible, beside a small processor |
+| case-fans | three 120 mm case fans stacked and fanned out, one showing the blades head-on |

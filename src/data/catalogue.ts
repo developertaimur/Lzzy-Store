@@ -6,20 +6,7 @@
 import type { WooAttribute, WooBrand, WooCategory, WooProduct, WooReview, WooTerm } from "@/types/woo";
 import { PRODUCT_SEEDS, REVIEW_SEEDS } from "./catalogue-content";
 import type { BrandSlug, CategorySlug, ProductSeed } from "./catalogue-types";
-
-type CategoryDef = { slug: CategorySlug; name: string; description: string };
-
-const CATEGORY_DEFS: CategoryDef[] = [
-  { slug: "keyboards", name: "Keyboards", description: "Mechanical and low-profile keyboards for typing all day and playing all night." },
-  { slug: "mice", name: "Mice", description: "Precise wired and wireless mice, from ultralight esports shapes to all-day ergonomic designs." },
-  { slug: "headsets", name: "Headsets", description: "Comfortable headsets with clear microphones for calls, classes and long gaming sessions." },
-  { slug: "monitors", name: "Monitors", description: "Sharp, fast displays for work and play, from 24-inch 170Hz panels to 34-inch ultrawides." },
-  { slug: "webcams", name: "Webcams", description: "Full HD webcams that make you look clear on every meeting, class and stream." },
-  { slug: "mousepads", name: "Mousepads", description: "Cloth mousepads and felt desk mats that give your mouse a smooth glide and your desk a calm base." },
-  { slug: "microphones", name: "Microphones", description: "USB microphones for streaming, podcasts and clearer voice on calls." },
-  { slug: "controllers", name: "Controllers", description: "Wireless controllers for PC, laptop and console gaming." },
-  { slug: "accessories", name: "Accessories", description: "Hubs, monitor arms and coolers that make a setup tidier and more comfortable." },
-];
+import { CATEGORY_DEFS } from "./category-defs";
 
 const BRAND_DEFS: Record<BrandSlug, { name: string; description: string }> = {
   keychron: { name: "Keychron", description: "Wireless mechanical keyboards with Mac and Windows layouts and hot-swappable switches." },

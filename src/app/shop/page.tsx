@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Shop all accessories",
-  description: "Keyboards, mice, headsets, monitors, webcams and desk accessories. Filter by brand, price and connectivity. Delivery across Pakistan.",
+  description: "Keyboards, mice, headsets, monitors, PC components and desk accessories. Filter by category, price and connectivity. Delivery across Pakistan.",
   path: "/shop",
 });
 

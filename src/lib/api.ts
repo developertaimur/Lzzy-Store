@@ -59,7 +59,6 @@ export type ProductPage = {
 export type FacetOption = { value: string; label: string; count: number };
 export type CollectionData = {
   categories: FacetOption[];
-  brands: FacetOption[];
   attributes: { slug: string; name: string; options: FacetOption[] }[];
   price: { min: number; max: number };
 };
@@ -239,7 +238,7 @@ export async function getDealOfTheWeek(): Promise<WooProduct | null> {
  * which accepts the same query parameters as /products). Pass the page scope, e.g. { category: "mice" }.
  */
 export async function getCollectionData(scope: ProductQuery = {}): Promise<CollectionData> {
-  const { products, categories, brands, PA_CONNECTIVITY, PA_COLOUR } = await loadCatalogue();
+  const { products, categories, PA_CONNECTIVITY, PA_COLOUR } = await loadCatalogue();
   const inScope = filterProducts(products, scope);
   const prices = inScope.length ? inScope.map(getPrice) : [0];
   const countBy = (pick: (p: WooProduct) => string[]) => {
@@ -248,7 +247,6 @@ export async function getCollectionData(scope: ProductQuery = {}): Promise<Colle
     return counts;
   };
   const categoryCounts = countBy((p) => p.categories.map((c) => c.slug));
-  const brandCounts = countBy((p) => p.brands.map((b) => b.slug));
   const attributeFacet = (attr: { slug: string; name: string }) => {
     const counts = countBy((p) => p.attributes.find((a) => a.slug === attr.slug)?.options ?? []);
     return {
@@ -261,10 +259,6 @@ export async function getCollectionData(scope: ProductQuery = {}): Promise<Colle
     categories: categories
       .map((c) => ({ value: c.slug, label: c.name, count: categoryCounts.get(c.slug) ?? 0 }))
       .filter((o) => o.count > 0),
-    brands: brands
-      .map((b) => ({ value: b.slug, label: b.name, count: brandCounts.get(b.slug) ?? 0 }))
-      .filter((o) => o.count > 0)
-      .sort((a, b) => a.label.localeCompare(b.label)),
     attributes: [attributeFacet(PA_CONNECTIVITY), attributeFacet(PA_COLOUR)].filter((a) => a.options.length > 0),
     price: { min: Math.floor(Math.min(...prices) / 500) * 500, max: Math.ceil(Math.max(...prices) / 500) * 500 },
   };
@@ -282,12 +276,12 @@ export async function getCategory(slug: string): Promise<WooCategory | null> {
   return (await loadCatalogue()).categories.find((c) => c.slug === slug) ?? null;
 }
 
+/**
+ * Brands stay in the data (product JSON-LD, the brand name above a product title, the "brands we trust" number on
+ * /about), but customers cannot browse by brand: no brand pages, filter or home strip (client request).
+ */
 export async function getBrands(): Promise<WooBrand[]> {
   return (await loadCatalogue()).brands.filter((b) => b.count > 0);
-}
-
-export async function getBrand(slug: string): Promise<WooBrand | null> {
-  return (await loadCatalogue()).brands.find((b) => b.slug === slug) ?? null;
 }
 
 /** Newest first. */

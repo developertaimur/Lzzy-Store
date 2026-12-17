@@ -1,13 +1,22 @@
 import Image from "next/image";
 import {
+  CircuitBoard,
+  Cpu,
+  Fan,
   Gamepad2,
+  Gpu,
+  HardDrive,
   Headphones,
   Keyboard,
+  MemoryStick,
   Mic,
   Monitor,
   Mouse,
   Package,
+  PcCase,
+  PlugZap,
   RectangleHorizontal,
+  Snowflake,
   Usb,
   Webcam,
   type LucideIcon,
@@ -27,6 +36,15 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   microphones: Mic,
   controllers: Gamepad2,
   accessories: Usb,
+  "processors-cpu": Cpu,
+  motherboards: CircuitBoard,
+  "graphics-cards-gpu": Gpu,
+  "ram-memory": MemoryStick,
+  "storage-ssd-hdd": HardDrive,
+  "power-supplies-psu": PlugZap,
+  "pc-cases": PcCase,
+  "cpu-coolers": Snowflake,
+  "case-fans": Fan,
 };
 
 export function categoryIcon(categorySlug?: string): LucideIcon {

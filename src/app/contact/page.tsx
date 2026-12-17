@@ -50,8 +50,11 @@ export default function ContactPage() {
               </a>
             </ContactRow>
             <ContactRow icon={<Mail className="h-5 w-5" strokeWidth={1.5} />} title="Email">
-              <a href={`mailto:${CONTACT.email}`} className="inline-flex min-h-tap items-center break-all link-underline">
-                {CONTACT.email}
+              <a href={`mailto:${CONTACT.email}`} className="inline-flex min-h-tap items-center break-words link-underline">
+                <span>
+                  {CONTACT.email.split("@")[0]}@<wbr />
+                  {CONTACT.email.split("@")[1]}
+                </span>
               </a>
             </ContactRow>
             <ContactRow icon={<Clock className="h-5 w-5" strokeWidth={1.5} />} title="Hours">

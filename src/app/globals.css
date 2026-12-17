@@ -129,6 +129,8 @@
   }
 
   body {
+    /* Room for the sticky compare tray when it is showing (set by CompareTray, unset otherwise). */
+    padding-bottom: var(--lz-tray-h, 0px);
     background-color: var(--lz-bg);
     color: var(--lz-ink);
     font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
