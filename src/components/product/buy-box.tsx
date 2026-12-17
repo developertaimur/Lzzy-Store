@@ -22,7 +22,7 @@ export type BuyBoxProduct = Pick<
 
 /**
  * Stock state, quantity, Add to cart, Order on WhatsApp (no "Buy now, pay on delivery": payment is bank transfer)
- * and Add to Compare (eligible products only). Stock is re-checked on mount (and when the ?debugStock=1 simulator
+ * and Add to compare (eligible products only). Stock is re-checked on mount (and when the ?debugStock=1 simulator
  * changes it). WooCommerce: `woocommerce/single-product/add-to-cart/simple.php` + stock html.
  */
 export function BuyBox({ product, warranty, category }: { product: BuyBoxProduct; warranty: string; category?: string }) {

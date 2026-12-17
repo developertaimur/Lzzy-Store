@@ -56,7 +56,7 @@ export const BANK_DETAILS = {
 export const PAYMENT = {
   /** WooCommerce gateway id and title. */
   method: "bacs",
-  title: "Bank Transfer",
+  title: "Bank transfer",
   description: "Pay via IBFT, then send your receipt on WhatsApp",
 } as const;
 

@@ -8,9 +8,9 @@
  * so no page changes. Query names mirror WooCommerce parameters (category, brand, search, min_price,
  * max_price, stock_status, on_sale, attributes, orderby, page, per_page, include).
  */
-import type { WooBrand, WooCategory, WooProduct, WooReview } from "@/types/woo";
+import type { WooCategory, WooProduct, WooReview } from "@/types/woo";
 import { PAYMENT } from "@/config/site";
-import { discountPercent, getPrice } from "./price";
+import { discountPercent, getPrice, isOnSale } from "./price";
 import { getStockOverrides } from "./stock-simulator";
 
 const loadCatalogue = () => import("@/data/catalogue");
@@ -61,6 +61,8 @@ export type CollectionData = {
   categories: FacetOption[];
   attributes: { slug: string; name: string; options: FacetOption[] }[];
   price: { min: number; max: number };
+  /** Products on sale in this scope. 0 hides the "On sale" filter and the "Biggest discount" sort. */
+  onSale: number;
 };
 
 export type StockInfo = Pick<WooProduct, "id" | "stock_quantity" | "stock_status">;
@@ -261,6 +263,8 @@ export async function getCollectionData(scope: ProductQuery = {}): Promise<Colle
       .filter((o) => o.count > 0),
     attributes: [attributeFacet(PA_CONNECTIVITY), attributeFacet(PA_COLOUR)].filter((a) => a.options.length > 0),
     price: { min: Math.floor(Math.min(...prices) / 500) * 500, max: Math.ceil(Math.max(...prices) / 500) * 500 },
+    // Store API: collection-data has no on-sale count; read X-WP-Total from `GET /products?on_sale=true&per_page=1`.
+    onSale: inScope.filter(isOnSale).length,
   };
 }
 
@@ -276,13 +280,11 @@ export async function getCategory(slug: string): Promise<WooCategory | null> {
   return (await loadCatalogue()).categories.find((c) => c.slug === slug) ?? null;
 }
 
-/**
- * Brands stay in the data (product JSON-LD, the brand name above a product title, the "brands we trust" number on
- * /about), but customers cannot browse by brand: no brand pages, filter or home strip (client request).
+/*
+ * Brands stay in the product data only (product JSON-LD, search, the brand name above a product title as plain text).
+ * Customers cannot browse by brand: no brand pages, filter, home strip or brand count (client request), so there is
+ * no getBrands().
  */
-export async function getBrands(): Promise<WooBrand[]> {
-  return (await loadCatalogue()).brands.filter((b) => b.count > 0);
-}
 
 /** Newest first. */
 export async function getReviews(productId?: number): Promise<WooReview[]> {

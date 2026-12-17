@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Landmark, PackageCheck, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
-import { SITE } from "@/config/site";
+import { SHIPPING, SITE } from "@/config/site";
 import { CITIES } from "@/config/cities";
-import { getBrands, getProducts, getReviews } from "@/lib/api";
+import { getProducts, getReviews } from "@/lib/api";
 import { PageIntro } from "@/components/ui/page-intro";
 import { pageMetadata } from "@/lib/seo";
 
@@ -44,11 +44,12 @@ const STEPS = [
 ];
 
 export default async function AboutPage() {
-  const [{ total }, brands, reviews] = await Promise.all([getProducts({ perPage: 1 }), getBrands(), getReviews()]);
+  const [{ total }, reviews] = await Promise.all([getProducts({ perPage: 1 }), getReviews()]);
   const average = reviews.length ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length : 0;
   const stats = [
     { value: String(total), label: "products, each one tested" },
-    { value: String(brands.length), label: "brands we trust" },
+    // No brand count: customers do not browse by brand (client request). "2–5 working days" → "2–5".
+    { value: SHIPPING.deliveryDays.split(" ")[0], label: "working days to deliver" },
     { value: `${CITIES.length}+`, label: "cities we deliver to" },
     { value: average.toFixed(1), label: "average review rating" },
   ];

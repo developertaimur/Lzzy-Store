@@ -21,7 +21,7 @@ const writeUrl = (slug: string | null) =>
   window.history.replaceState(window.history.state, "", slug ? `/compare?category=${slug}` : "/compare");
 
 /**
- * Compare page, step 1: a standard (flat) category dropdown, then that category's products with an Add to Compare
+ * Compare page, step 1: a standard (flat) category dropdown, then that category's products with an Add to compare
  * action each. Products from different categories are never mixed: switching category while products from another
  * one are selected asks the shopper to clear the selection first. The selection shows in the sticky tray.
  */
@@ -185,7 +185,7 @@ export function CompareSelector({
             We are adding products to this category. Pick another category, or explore our full collection.
           </p>
           <Link href="/shop" className="btn btn-outline mt-6">
-            Shop All Products
+            Shop all products
           </Link>
         </div>
       ) : (
@@ -207,7 +207,7 @@ export function CompareSelector({
   );
 }
 
-/** Image, name, current price, stock and the Add to Compare (+) / Added (✓) action. */
+/** Image, name, current price, stock and the Add to compare (+) / Added (✓) action. */
 function CandidateCard({ product, category }: { product: WooProduct; category: string }) {
   const hydrated = useHydrated();
   const selected = useCompareStore((s) => s.ids.includes(product.id));
@@ -216,7 +216,7 @@ function CandidateCard({ product, category }: { product: WooProduct; category: s
   const out = getStockState(product) === "out";
   const full = hydrated && !selected && count >= COMPARE_MAX;
   const disabled = out || full;
-  const label = isSelected ? "Added" : out ? "Out of stock" : full ? `Compare full (${COMPARE_MAX})` : "Add to Compare";
+  const label = isSelected ? "Added" : out ? "Out of stock" : full ? `Compare full (${COMPARE_MAX})` : "Add to compare";
 
   return (
     <article className="relative flex h-full flex-col">

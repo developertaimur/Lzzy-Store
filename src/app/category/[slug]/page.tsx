@@ -59,7 +59,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link href="/shop" className="btn btn-primary">
-                Shop All Products
+                Shop all products
               </Link>
               <Link href="/categories" className="btn btn-outline">
                 All categories

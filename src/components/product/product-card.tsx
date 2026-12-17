@@ -13,7 +13,7 @@ export const CARD_IMAGE_SIZES = "(min-width: 1536px) 300px, (min-width: 768px) 3
 
 /**
  * Product tile used in every grid and carousel. The whole card is clickable (stretched link on the name);
- * the wishlist, add and "Add to Compare" buttons sit above it. Hover swaps to the second image on devices with a mouse.
+ * the wishlist, add and "Add to compare" buttons sit above it. Hover swaps to the second image on devices with a mouse.
  */
 export function ProductCard({
   product,

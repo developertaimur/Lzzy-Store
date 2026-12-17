@@ -71,7 +71,7 @@ export function CompareTray() {
             <ArrowLeftRight className="h-5 w-5" strokeWidth={1.75} />
           </span>
           <div className="min-w-0">
-            <p className="font-display text-sm font-bold sm:text-base">Compare Products</p>
+            <p className="font-display text-sm font-bold sm:text-base">Compare products</p>
             <p className="truncate text-xs text-ivory-muted">
               <span className="tabular-nums">
                 {count} of {COMPARE_MAX}
@@ -146,7 +146,7 @@ export function CompareTray() {
           )}
         >
           <Trash2 aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-          Clear All
+          Clear all
         </button>
 
         {canCompare ? (

@@ -17,8 +17,8 @@ import { useCompareProducts } from "./use-compare-products";
 
 /**
  * Compare page, step 2: the selected products side by side (2 to 4 columns) with price, availability and the
- * category's specification rows. "Show Differences Only" hides rows where every product has the same value; the
- * product with the lowest CURRENT selling price is labelled "Lowest Price". On narrow screens the table scrolls
+ * category's specification rows. "Show differences only" hides rows where every product has the same value; the
+ * product with the lowest CURRENT selling price is labelled "Lowest price". On narrow screens the table scrolls
  * sideways with the specification names pinned on the left.
  */
 export function CompareTable() {
@@ -91,7 +91,7 @@ export function CompareTable() {
         <DiffToggle checked={diffOnly} onChange={setDiffOnly} />
         <button type="button" onClick={clearAll} className="inline-flex min-h-tap items-center gap-1.5 text-sm font-medium link-underline">
           <Trash2 aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-          Clear All
+          Clear all
         </button>
       </div>
 
@@ -176,7 +176,7 @@ function DiffToggle({ checked, onChange }: { checked: boolean; onChange: (next: 
       onClick={() => onChange(!checked)}
       className="inline-flex min-h-tap items-center gap-3 text-sm font-medium"
     >
-      Show Differences Only
+      Show differences only
       <span
         aria-hidden="true"
         className={cn(
@@ -212,7 +212,7 @@ function ProductHeader({ product, lowest, onRemove }: { product: WooProduct; low
       {lowest && (
         <span className="absolute -top-3 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-pill bg-olive px-2.5 py-1 text-xs font-bold text-olive-ink">
           <Crown aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
-          Lowest Price
+          Lowest price
         </span>
       )}
       <button
@@ -255,7 +255,7 @@ function ProductHeader({ product, lowest, onRemove }: { product: WooProduct; low
           </s>
         )}
         {off > 0 && (
-          <span className="rounded-pill bg-sale/10 px-2 py-0.5 text-xs font-bold text-sale tabular-nums">{off}% OFF</span>
+          <span className="rounded-pill bg-sale/10 px-2 py-0.5 text-xs font-bold text-sale tabular-nums">{off}% off</span>
         )}
       </div>
       <div className="mt-auto pt-3">

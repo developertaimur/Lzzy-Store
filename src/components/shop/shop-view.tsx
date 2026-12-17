@@ -196,7 +196,10 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
               onChange={(event) => change({ sort: event.target.value as ProductSort })}
               className="h-tap w-full cursor-pointer appearance-none rounded-pill border border-ink/20 bg-bg pl-4 pr-10 font-display text-sm font-bold text-ink hover:border-ink focus:border-olive"
             >
-              {SORT_OPTIONS.map((option) => (
+              {SORT_OPTIONS.filter(
+                // "Biggest discount" means nothing while no product here is on sale.
+                (option) => option.value !== "discount" || facets.onSale > 0 || filters.sort === "discount",
+              ).map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>

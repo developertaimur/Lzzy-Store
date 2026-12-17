@@ -61,7 +61,8 @@ export function FilterPanel({ filters, facets, scope, onChange }: FilterPanelPro
               onChange={() => onChange({ inStock: !filters.inStock })}
             />
           </li>
-          {!scope.onSale && (
+          {/* Hidden while nothing in view is on sale (kept if already ticked, so it can be unticked). */}
+          {!scope.onSale && (facets.onSale > 0 || filters.onSale) && (
             <li>
               <Checkbox label="On sale" checked={filters.onSale} onChange={() => onChange({ onSale: !filters.onSale })} />
             </li>

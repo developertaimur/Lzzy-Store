@@ -11,7 +11,7 @@ import { getStockState } from "@/lib/stock";
 import { useCompareStore } from "@/store/compare-store";
 
 /**
- * "Add to Compare" (+) / "Added" (✓) toggle. Rendered only for eligible products: a comparable category and in
+ * "Add to compare" (+) / "Added" (✓) toggle. Rendered only for eligible products: a comparable category and in
  * stock. When 4 are already selected the action becomes unavailable (aria-disabled; a click explains why).
  * `card`: light text button under a product card (sits above the card's stretched link).
  * `detail`: outlined full-width button in the product page buy box, with a link to the comparison.
@@ -33,7 +33,7 @@ export function CompareButton({
 
   if (!isComparableCategory(product.category) || getStockState(product) === "out") return null;
 
-  const label = isSelected ? "Added" : full ? `Compare full (${COMPARE_MAX})` : "Add to Compare";
+  const label = isSelected ? "Added" : full ? `Compare full (${COMPARE_MAX})` : "Add to compare";
   const Icon = isSelected ? Check : Plus;
   // The accessible name starts with the visible text (WCAG 2.5.3); hidden text adds the product and the reason.
   const fullNote = ". Remove a product from your comparison to add this one";
@@ -76,7 +76,7 @@ export function CompareButton({
         )}
       >
         <Icon aria-hidden="true" className={cn("h-4.5 w-4.5", isSelected && "text-olive")} strokeWidth={2} />
-        {isSelected ? "Added to Compare" : label}
+        {isSelected ? "Added to compare" : label}
         {full && <span className="sr-only">{fullNote}</span>}
       </button>
       {hydrated && count > 0 && (

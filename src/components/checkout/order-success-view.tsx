@@ -96,7 +96,7 @@ export function OrderSuccessView() {
       >
         <h2 id="bank-details" className="flex items-center gap-2 text-lg">
           <Landmark aria-hidden="true" className="h-5 w-5 text-olive" strokeWidth={1.5} />
-          Complete Your Payment
+          Complete your payment
         </h2>
         <p className="mt-1 text-sm text-muted">Bank transfer details</p>
         <dl className="mt-3 divide-y divide-line text-sm">

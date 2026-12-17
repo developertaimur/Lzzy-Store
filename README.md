@@ -75,18 +75,23 @@ npm run dev        # http://localhost:3000
 - **Categories and deals:** `/categories` lists 18 categories, including the 9 PC component categories (Processors
   (CPU), Motherboards, Graphics Cards (GPU), RAM / Memory, Storage (SSD / HDD), Power Supplies (PSU), PC Cases, CPU
   Coolers, Case Fans). They have no products yet, so e.g. `/category/motherboards` shows a “No products … yet”
-  message with **Shop All Products**. `/deals` has the Deal of the week (countdown to Sunday midnight, Pakistan time)
-  and every product on sale; when nothing is on sale it shows “No deals are available right now…” with **Shop All
-  Products** instead. There is no brand browsing: the old `/brands` and `/brand/…` addresses redirect to `/shop`.
+  message with **Shop all products**. **Deals:** the demo has no sale prices (the client adds real deals later, based
+  on stock), so `/deals` shows “No deals are available right now…” with **Shop all products**, the home page has no
+  Deal of the week, and the shop hides the “On sale” filter and the “Biggest discount” sort. To see deals again,
+  give products a `sale` price in `src/data/catalogue-content.ts`: `/deals` then lists them with pagination, and the
+  product named by `DEAL_OF_THE_WEEK_SLUG` (`src/data/catalogue.ts`) becomes the Deal of the week (countdown to
+  Sunday midnight, Pakistan time). There is no brand browsing: the old `/brands` and `/brand/…` addresses redirect to
+  `/shop`.
 - **Compare products:** on any keyboard, mouse, headset, mousepad, controller, microphone, webcam or monitor card,
-  press **+ Add to Compare** (also on the product page, under Order on WhatsApp). A tray appears at the bottom (a
+  press **+ Add to compare** (also on the product page, under Order on WhatsApp). A tray appears at the bottom (a
   compact bar on phones; tap the arrow to see the products) and the header shows **Compare (n)** (an icon with a
   count on phones). Rules: one category at a time, 2 to 4 products, no duplicates, nothing out of stock. Try adding a
   headset while comparing mice: you are asked to clear the comparison first. Or start at `/compare`: pick a category
-  in the dropdown, press **Add to Compare** on 2–4 cards (✓ Added; press again to remove), then **Compare (n)**.
-  `/compare/view` shows the products side by side with image, stock, sale and original price, discount, the
-  **Lowest Price** label (by current selling price), a spec table (“Not specified” where a value is missing), **Show
-  Differences Only**, Add to cart, View product, remove per product and **Clear All**. On a phone the table scrolls
+  in the dropdown, press **Add to compare** on 2–4 cards (✓ Added; press again to remove), then **Compare (n)**.
+  `/compare/view` shows the products side by side with image, stock, price (plus the original price and discount
+  when a product is on sale), the
+  **Lowest price** label (by current selling price), a spec table (“Not specified” where a value is missing), **Show
+  differences only**, Add to cart, View product, remove per product and **Clear all**. On a phone the table scrolls
   sideways. The selection is remembered in this browser (`lzzy-compare` in `localStorage`). Spec rows per category
   are in `src/config/compare.ts`.
 - **Product page (`/product/keychron-k2-pro`):** click a thumbnail or swipe the image; hover the image to zoom; click
@@ -100,14 +105,15 @@ npm run dev        # http://localhost:3000
   until you tick the box under the order summary (“I understand Cash on Delivery is not available…”). Try submitting
   empty, a phone like `12345`, then a valid `03001234567`; type “kar” in City and press Enter: Province fills in as
   Sindh (you can change it). Place order goes to `/order-success`, which shows the bank details (copy buttons) and
-  **Send receipt on WhatsApp**. The page is headed **Complete Your Payment** and shows the client's Meezan Bank
+  **Send receipt on WhatsApp**. The page is headed **Complete your payment** and shows the client's Meezan Bank
   account (title, account number, IBAN, branch) from `BANK_DETAILS` in `src/config/site.ts`. NayaPay is left out
   until verified details arrive.
 - **Stock simulator (`?debugStock=1`):** open any page with `?debugStock=1` (e.g. `/cart?debugStock=1`) to show a
   small panel bottom-left. Add a product to the cart, press “Leave 1” or “Sell out”: the cart shows what changed with
   an **Update my cart** button, and checkout blocks Place order until you accept. “Reset all stock” undoes it;
   `?debugStock=0` or × hides the panel.
-- **Home page:** hero, store promises, featured products, categories, Deal of the week, new arrivals, then
+- **Home page:** hero, store promises, featured products, categories, Deal of the week (only while a product is on
+  sale), new arrivals, then
   **Build your setup**: untick an item and watch the total change, then add the rest in one click. Below that
   customer reviews (arrow buttons or swipe) and the newsletter form (try `bad@x`, then a real address).
 - **WhatsApp:** the green button bottom right (every page except cart and checkout, which have their own) opens a
@@ -169,8 +175,8 @@ The Lighthouse table above was measured before revision 2.
    `/order-success`.
 9. Heart two products, open `/wishlist`, add both to the cart; open each **Support** link, `/faq` and an unknown
    URL (404).
-10. Compare: add three mice with **+ Add to Compare**, try adding a headset (blocked), open **Compare (3)**, turn on
-    **Show Differences Only**, remove one product, then **Clear All**.
+10. Compare: add three mice with **+ Add to compare**, try adding a headset (blocked), open **Compare (3)**, turn on
+    **Show differences only**, remove one product, then **Clear all**.
 11. On a phone (or 375px in DevTools): menu, filters bottom sheet, sticky order summary, WhatsApp button, the
     compare bar and the comparison table scrolling sideways.
 12. Turn on “reduce motion” in the OS and reload: no smooth scroll, no autoplay, nothing hidden.

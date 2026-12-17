@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Deals",
-  description: "This week's deal plus every discounted keyboard, mouse, headset and monitor. Delivery across Pakistan.",
+  description: "Current discounts on keyboards, mice, headsets, monitors and more at Lzzy Tech. Delivery across Pakistan.",
   path: "/deals",
 });
 
@@ -33,9 +33,11 @@ export default async function DealsPage({ searchParams }: Props) {
       <Breadcrumbs items={[{ label: "Deals" }]} />
       <header className="mb-6 mt-4 lg:mb-10">
         <h1 className="text-2xl sm:text-3xl">Deals</h1>
-        <p className="mt-2 max-w-xl text-muted">
-          Real discounts on gear we would use ourselves. Prices are already reduced; no codes needed.
-        </p>
+        {anyDeal.total > 0 && (
+          <p className="mt-2 max-w-xl text-muted">
+            Real discounts on gear we would use ourselves. Prices are already reduced; no codes needed.
+          </p>
+        )}
       </header>
       {anyDeal.total === 0 ? (
         <NoDeals />
@@ -67,7 +69,7 @@ function NoDeals() {
         Explore our full product collection and find the right gear for your setup.
       </p>
       <Link href="/shop" className="btn btn-primary mt-6">
-        Shop All Products
+        Shop all products
       </Link>
     </section>
   );
