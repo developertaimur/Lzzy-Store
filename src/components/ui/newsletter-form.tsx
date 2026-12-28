@@ -79,20 +79,16 @@ export function NewsletterForm() {
                   if (error) setError(null);
                 }}
                 aria-invalid={error ? true : undefined}
-                aria-describedby={error ? `${id}-error` : `${id}-note`}
+                aria-describedby={error ? `${id}-error` : undefined}
                 className="h-12 min-w-0 flex-1 rounded-pill border border-line bg-bg px-5 text-base text-ink placeholder:text-muted focus:border-olive aria-invalid:border-sale"
               />
               <button type="submit" className="btn btn-primary h-12 shrink-0">
                 Subscribe
               </button>
             </div>
-            {error ? (
+            {error && (
               <p id={`${id}-error`} role="alert" className="mt-2 px-5 text-sm text-sale">
                 {error}
-              </p>
-            ) : (
-              <p id={`${id}-note`} className="mt-2 px-5 text-xs text-muted">
-                Demo store: your address stays in this browser.
               </p>
             )}
           </form>

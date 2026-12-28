@@ -88,7 +88,7 @@ export function ContactForm() {
         <h2 className="mt-4 text-xl">Thanks, {sent.name.split(" ")[0]}. Message received.</h2>
         <p className="mt-2 text-muted">
           We reply within working hours, usually the same day, by {sent.phone ? "WhatsApp or phone" : "email"}.
-          This is a demo store, so the form does not send anything. For a real answer, send it on WhatsApp.
+          Need an answer sooner? Send the same message on WhatsApp.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a href={whatsappLink(text)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -198,7 +198,6 @@ export function ContactForm() {
         <button type="submit" className="btn btn-primary h-12 w-full sm:w-auto">
           Send message
         </button>
-        <p className="mt-3 text-xs text-muted">Demo store: the form validates but does not send anything.</p>
       </div>
     </form>
   );

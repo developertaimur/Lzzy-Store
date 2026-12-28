@@ -13,7 +13,8 @@ import { useCompareStore } from "@/store/compare-store";
 /**
  * "Add to compare" (+) / "Added" (✓) toggle. Rendered only for eligible products: a comparable category and in
  * stock. When 4 are already selected the action becomes unavailable (aria-disabled; a click explains why).
- * `card`: light text button under a product card (sits above the card's stretched link).
+ * `card`: light text button under a product card (sits above the card's stretched link). ProductCard hides it below
+ * 640px, where that slot holds the wishlist toggle; phones add to compare from the product page.
  * `detail`: outlined full-width button in the product page buy box, with a link to the comparison.
  */
 export function CompareButton({

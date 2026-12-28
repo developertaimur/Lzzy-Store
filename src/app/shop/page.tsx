@@ -15,7 +15,10 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export default async function ShopPage({ searchParams }: Props) {
   const filters = parseShopParams(await searchParams);
-  const [page, facets] = await Promise.all([getProducts(toProductQuery(filters, {})), getCollectionData()]);
+  const [page, facets] = await Promise.all([
+    getProducts(toProductQuery(filters, {})),
+    getCollectionData({}, { allCategories: true }),
+  ]);
 
   return (
     <div className="container-page pb-20 pt-5 lg:pt-8">

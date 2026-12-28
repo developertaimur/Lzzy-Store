@@ -116,7 +116,6 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {SITE.name}. All prices in PKR.
           </p>
-          <p>Demo storefront. Product names belong to their owners; no brand partnership implied.</p>
         </div>
       </div>
     </footer>

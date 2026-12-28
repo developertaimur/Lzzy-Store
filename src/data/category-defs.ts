@@ -26,4 +26,13 @@ export const CATEGORY_DEFS: CategoryDef[] = [
   { slug: "pc-cases", name: "PC Cases", description: "Cases with good airflow and room for your graphics card, from compact builds to full towers." },
   { slug: "cpu-coolers", name: "CPU Coolers", description: "Air and liquid coolers that keep your processor cool and quiet under load." },
   { slug: "case-fans", name: "Case Fans", description: "Quiet, high-airflow fans that keep the whole build cool." },
+  // Revision 3: names exactly as in the client's "Category Additions" list. Flat (parent 0), empty until products are added.
+  { slug: "ps5", name: "PS5", description: "PS5 consoles, games and accessories for playing at home." },
+  { slug: "steering-wheels", name: "Steering Wheels", description: "Racing wheels and pedal sets for driving games on PC and console." },
+  { slug: "speakers", name: "Speakers", description: "Desktop and portable speakers for music, films and games." },
+  { slug: "power-banks", name: "Power Banks", description: "Portable power banks that keep your phone, earbuds and laptop charged on the go." },
+  { slug: "chargers", name: "Chargers", description: "Wall chargers and fast-charging adapters for phones, tablets and laptops." },
+  { slug: "earbuds-earphones", name: "Earbuds & Earphones", description: "Wireless earbuds and wired earphones for music, calls and gaming." },
+  { slug: "smart-watches-smart-bands", name: "Smart Watches & Smart Bands", description: "Smart watches and fitness bands that track your day, workouts and sleep." },
+  { slug: "wifi-routers", name: "WiFi Routers", description: "Wi-Fi routers for fast, stable internet in every room of your home or office." },
 ];

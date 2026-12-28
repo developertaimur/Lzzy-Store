@@ -1,8 +1,11 @@
 import Image from "next/image";
 import {
+  BatteryCharging,
   CircuitBoard,
   Cpu,
+  Earbuds,
   Fan,
+  Gamepad,
   Gamepad2,
   Gpu,
   HardDrive,
@@ -14,10 +17,15 @@ import {
   Mouse,
   Package,
   PcCase,
+  Plug,
   PlugZap,
   RectangleHorizontal,
+  Router,
   Snowflake,
+  Speaker,
+  SteeringWheel,
   Usb,
+  Watch,
   Webcam,
   type LucideIcon,
 } from "lucide-react";
@@ -45,6 +53,14 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   "pc-cases": PcCase,
   "cpu-coolers": Snowflake,
   "case-fans": Fan,
+  ps5: Gamepad,
+  "steering-wheels": SteeringWheel,
+  speakers: Speaker,
+  "power-banks": BatteryCharging,
+  chargers: Plug,
+  "earbuds-earphones": Earbuds,
+  "smart-watches-smart-bands": Watch,
+  "wifi-routers": Router,
 };
 
 export function categoryIcon(categorySlug?: string): LucideIcon {

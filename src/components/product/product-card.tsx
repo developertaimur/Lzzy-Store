@@ -14,6 +14,8 @@ export const CARD_IMAGE_SIZES = "(min-width: 1536px) 300px, (min-width: 768px) 3
 /**
  * Product tile used in every grid and carousel. The whole card is clickable (stretched link on the name);
  * the wishlist, add and "Add to compare" buttons sit above it. Hover swaps to the second image on devices with a mouse.
+ * Below 640px the action row under the price shows the wishlist toggle in place of "Add to compare", and the heart
+ * leaves the image corner, so each phone card has one wishlist control (client UI fix 2).
  */
 export function ProductCard({
   product,
@@ -65,7 +67,11 @@ export function ProductCard({
           )}
         </div>
         <ProductBadges product={product} className="right-14" />
-        <WishlistButton productId={product.id} productName={product.name} className="absolute right-2 top-2" />
+        <WishlistButton
+          productId={product.id}
+          productName={product.name}
+          className="absolute right-2 top-2 max-sm:hidden"
+        />
         <CardAddButton product={cartProduct} variant="bar" />
       </div>
 
@@ -88,7 +94,14 @@ export function ProductCard({
           <Price product={product} />
           <CardAddButton product={cartProduct} variant="icon" />
         </div>
-        {category && <CompareButton product={{ ...cartProduct, category: category.slug }} variant="card" className="mt-1" />}
+        <WishlistButton productId={product.id} productName={product.name} variant="text" className="mt-1 sm:hidden" />
+        {category && (
+          <CompareButton
+            product={{ ...cartProduct, category: category.slug }}
+            variant="card"
+            className="mt-1 max-sm:hidden"
+          />
+        )}
       </div>
     </article>
   );

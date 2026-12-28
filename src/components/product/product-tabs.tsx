@@ -238,7 +238,7 @@ function Reviews({
                 </span>
               )}
               {review.local && (
-                <span className="rounded-pill bg-surface px-2 py-0.5 text-xs text-muted">Saved on this device only</span>
+                <span className="rounded-pill bg-surface px-2 py-0.5 text-xs text-muted">Awaiting approval</span>
               )}
               <span className="text-xs text-muted">{dateFormat.format(new Date(review.date_created))}</span>
             </div>
@@ -312,7 +312,7 @@ function ReviewForm({
       <div className="mt-6">
         {sent && (
           <p role="status" className="mb-3 rounded-card bg-surface p-3 text-sm">
-            Thank you. Your review is saved on this device. On the live store it would appear after a quick check.
+            Thank you. Your review has been submitted and is awaiting approval.
           </p>
         )}
         <button type="button" className="btn btn-outline w-full sm:w-auto" onClick={() => setOpen(true)}>
@@ -328,7 +328,6 @@ function ReviewForm({
   return (
     <form onSubmit={onSubmit} noValidate className="mt-6 rounded-card border border-line p-4 sm:p-5">
       <p className="font-display font-bold">Review {productName}</p>
-      <p className="mt-1 text-xs text-muted">Demo: your review is stored only in this browser.</p>
 
       <label htmlFor={`${id}-name`} className="mt-4 block text-sm font-medium">
         Your name

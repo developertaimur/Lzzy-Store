@@ -42,7 +42,7 @@ npm run dev        # http://localhost:3000
 | `src/config/home.ts`, `faq.ts` | Editable content: hero slides, trust strip, “Build your setup” products, newsletter copy, FAQ |
 | `src/lib` | `api.ts` (the only data layer), price, stock and stock-simulator helpers, hooks, `seo.ts` (page metadata) and `og.tsx` (social images) |
 | `src/store` | Zustand stores: cart, wishlist, compare selection, recently viewed (persisted, hydrated after mount), UI panels, toasts, notify-me |
-| `src/data`, `src/types` | Demo catalogue (30 products, 18 categories of which the 9 PC component ones are still empty, reviews) and WooCommerce-shaped types. Brands stay in the data for product names and search only; there is no brand browsing |
+| `src/data`, `src/types` | Demo catalogue (30 products, 26 categories of which the 9 PC component ones and the 8 Revision 3 ones are still empty, reviews) and WooCommerce-shaped types. Brands stay in the data for product names and search only; there is no brand browsing |
 | `scripts` | Image manifest generator, `image-prompts.md` (photo brief and AI prompts for every product image) |
 | `public/brand` | Logo files (SVG + PNG, light and dark) |
 
@@ -62,8 +62,8 @@ npm run dev        # http://localhost:3000
 - **Search:** the search icon opens the search panel. Type two letters for instant results (name, brand, category,
   price; arrow keys move through them); Enter goes to `/shop?q=…`.
 - **Product photos:** all 30 products ship with studio (`-1.webp`) and hover (`-2.webp`) images under
-  `public/products/`, plus 9 category covers under `public/categories/`. The 9 PC component categories show an
-  icon until their covers are added (prompts are in `scripts/image-prompts.md`). To replace a photo, drop a new WebP
+  `public/products/`, plus 9 category covers under `public/categories/`. The 9 PC component categories and the 8 Revision 3
+  categories show an icon until their covers are added (prompts are in `scripts/image-prompts.md`). To replace a photo, drop a new WebP
   with the same name and restart `npm run dev` (see `scripts/image-prompts.md`).
 - **Shop (`/shop`):** filters on the left (bottom sheet on mobile via “Filters”), sort top right, search box,
   active filter chips with “Clear all”, and page numbers with Previous / Next under the grid (12 products a page;
@@ -71,11 +71,15 @@ npm run dev        # http://localhost:3000
   `/shop?category=mice&stock=in&sort=price-asc&page=2`; copy it into a new tab and the same results load. Changing a
   filter or the sort goes back to page 1.
 - **Product cards:** hover a card with a mouse for the second image and the slide-up “Add to cart”; on a phone use
-  the round + button. Sold-out products show “Notify me” (email or `03XXXXXXXXX`). The heart saves to the wishlist.
-- **Categories and deals:** `/categories` lists 18 categories, including the 9 PC component categories (Processors
+  the round + button. Sold-out products show “Notify me” (email or `03XXXXXXXXX`). The heart saves to the wishlist:
+  on a phone it is the **♡ Add to wishlist** / **Saved** button under the price (where larger screens show **+ Add to
+  compare**), elsewhere the round heart on the image.
+- **Categories and deals:** `/categories` lists 26 categories, including the 9 PC component categories (Processors
   (CPU), Motherboards, Graphics Cards (GPU), RAM / Memory, Storage (SSD / HDD), Power Supplies (PSU), PC Cases, CPU
-  Coolers, Case Fans). They have no products yet, so e.g. `/category/motherboards` shows a “No products … yet”
-  message with **Shop all products**. **Deals:** the demo has no sale prices (the client adds real deals later, based
+  Coolers, Case Fans) and the 8 added in Revision 3 (PS5, Steering Wheels, Speakers, Power Banks, Chargers, Earbuds &
+  Earphones, Smart Watches & Smart Bands, WiFi Routers). They have no products yet, so e.g. `/category/power-banks`
+  shows a “No products … yet” message with **Shop all products**. In the `/shop` Category filter they come after the
+  categories with products: press **Show all 26 categories**. **Deals:** the demo has no sale prices (the client adds real deals later, based
   on stock), so `/deals` shows “No deals are available right now…” with **Shop all products**, the home page has no
   Deal of the week, and the shop hides the “On sale” filter and the “Biggest discount” sort. To see deals again,
   give products a `sale` price in `src/data/catalogue-content.ts`: `/deals` then lists them with pagination, and the
@@ -85,19 +89,21 @@ npm run dev        # http://localhost:3000
 - **Compare products:** on any keyboard, mouse, headset, mousepad, controller, microphone, webcam or monitor card,
   press **+ Add to compare** (also on the product page, under Order on WhatsApp). A tray appears at the bottom (a
   compact bar on phones; tap the arrow to see the products) and the header shows **Compare (n)** (an icon with a
-  count on phones). Rules: one category at a time, 2 to 4 products, no duplicates, nothing out of stock. Try adding a
+  count on tablets; phones reach it from the menu and the tray). Rules: one category at a time, 2 to 4 products, no duplicates, nothing out of stock. Try adding a
   headset while comparing mice: you are asked to clear the comparison first. Or start at `/compare`: pick a category
   in the dropdown, press **Add to compare** on 2–4 cards (✓ Added; press again to remove), then **Compare (n)**.
-  `/compare/view` shows the products side by side with image, stock, price (plus the original price and discount
-  when a product is on sale), the
-  **Lowest price** label (by current selling price), a spec table (“Not specified” where a value is missing), **Show
-  differences only**, Add to cart, View product, remove per product and **Clear all**. On a phone the table scrolls
-  sideways. The selection is remembered in this browser (`lzzy-compare` in `localStorage`). Spec rows per category
+  `/compare/view` shows each product's image, stock, price (plus the original price and discount when on sale), the
+  **Lowest price** label (by current selling price), wishlist heart, Add to cart and remove (×), then
+  **Specifications** tabs: pick a tab (or use ← → Home End) to see that specification for every product (“Not
+  specified” where a value is missing). **Show differences only** keeps the tabs whose values differ; **Clear all**
+  empties the comparison. Desktop: four product columns, the tabs in one row and the values aligned under each
+  product. Phones and tablets: swipe the product cards sideways (about two at a time, with dots), swipe the tabs, and
+  read the values as a vertical list of cards in the same order. The selection is remembered in this browser (`lzzy-compare` in `localStorage`). Spec rows per category
   are in `src/config/compare.ts`.
 - **Product page (`/product/keychron-k2-pro`):** click a thumbnail or swipe the image; hover the image to zoom; click
-  it for full screen (← → keys, Escape). The quantity stepper stops at the stock (try `/product/logitech-mx-master-3s`,
-  2 left). “Order on WhatsApp” opens a pre-filled message. Reviews tab: rating breakdown and a review form that saves
-  in this browser only. “Recently viewed” appears after you open a second product.
+  it for full screen (← → keys, Escape); the full-screen view covers the whole page, header included. The quantity stepper stops at the stock (try `/product/logitech-mx-master-3s`,
+  2 left). “Order on WhatsApp” opens a pre-filled message. Reviews tab: rating breakdown and a review form (in the demo
+  it saves in this browser only and shows “Awaiting approval”). “Recently viewed” appears after you open a second product.
 - **Cart:** the bag icon opens the mini-cart drawer (also “View cart” in the toast after adding). Remove an item and
   press **Undo** in the toast. The drawer, `/cart` and the checkout summary show subtotal and total, with
   “Delivery: Confirmed before dispatch” directly beneath the total (no delivery fee, no free-delivery bar).
@@ -120,8 +126,8 @@ npm run dev        # http://localhost:3000
   chat that includes the page you were on. The number is `WHATSAPP_NUMBER` in `src/config/site.ts` (0327 6644558).
   The same file holds the email (lzzytechpk@gmail.com), phone and the Instagram and Facebook links used in the
   footer, `/contact`, `/about` and the structured data.
-- **Wishlist (`/wishlist`):** heart a few products, then open the heart icon in the header (640px and up; on phones
-  it is in the menu). “Add N in stock to cart” adds everything available; “Clear wishlist” has Undo.
+- **Wishlist (`/wishlist`):** heart a few products, then open the heart icon in the header (on every screen size;
+  on phones it sits where the compare icon is on tablets). “Add N in stock to cart” adds everything available; “Clear wishlist” has Undo.
 - **Contact (`/contact`):** submit empty to see the messages, then fill it in: the confirmation offers to send the
   same message on WhatsApp. Also `/about`, `/faq` (open answers with Enter or Space) and a custom 404 at any unknown
   URL, e.g. `/nothing-here`.
@@ -158,7 +164,8 @@ stop, focus kept inside drawers and returned on Escape). No console errors or hy
 
 Revision 2 (compare, pagination, empty states, PC categories) was checked with axe-core (WCAG 2.1 AA, light and
 dark, desktop and 375px) and for sideways scroll at 375, 1024, 1280 and 1440px with four products in the comparison.
-The Lighthouse table above was measured before revision 2.
+Revision 3 (phone wishlist, lightbox, comparison layout, 8 categories) was checked the same way at 375, 390, 768,
+1024, 1280 and 1440px. The Lighthouse table above was measured before revision 2.
 
 ## Handover test checklist
 
@@ -175,10 +182,11 @@ The Lighthouse table above was measured before revision 2.
    `/order-success`.
 9. Heart two products, open `/wishlist`, add both to the cart; open each **Support** link, `/faq` and an unknown
    URL (404).
-10. Compare: add three mice with **+ Add to compare**, try adding a headset (blocked), open **Compare (3)**, turn on
-    **Show differences only**, remove one product, then **Clear all**.
-11. On a phone (or 375px in DevTools): menu, filters bottom sheet, sticky order summary, WhatsApp button, the
-    compare bar and the comparison table scrolling sideways.
+10. Compare: add three mice with **+ Add to compare**, try adding a headset (blocked), open **Compare (3)**, switch
+    specification tabs, turn on **Show differences only**, remove one product, then **Clear all**.
+11. On a phone (or 375px in DevTools): menu, the wishlist heart in the header and **Add to wishlist** on the cards,
+    filters bottom sheet, sticky order summary, WhatsApp button, the compare bar, and on `/compare/view` the product
+    carousel, the sideways tabs and the value cards (the page itself never scrolls sideways).
 12. Turn on “reduce motion” in the OS and reload: no smooth scroll, no autoplay, nothing hidden.
 
 ## Frontend-only boundary

@@ -45,7 +45,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       />
       <div className="container-page pb-20 pt-6 lg:pt-10">
         {category.count === 0 ? (
-          // A new category (e.g. the PC components) before its first product is published.
+          // A new category (e.g. the PC components or the Revision 3 additions) before its first product is published.
           <section aria-labelledby="category-empty" className="rounded-card bg-surface px-6 py-16 text-center">
             <span className="mx-auto flex size-16 items-center justify-center rounded-pill bg-bg text-muted">
               <Icon aria-hidden="true" className="h-7 w-7" strokeWidth={1.5} />
@@ -55,7 +55,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             </h2>
             <p className="mx-auto mt-2 max-w-md text-muted">
               We are adding products to this category. Explore our full product collection, or ask us on WhatsApp about
-              a specific part.
+              a specific product.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link href="/shop" className="btn btn-primary">

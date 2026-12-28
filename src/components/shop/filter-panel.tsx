@@ -27,6 +27,8 @@ const toggle = (list: string[], value: string) =>
 
 /** All filter groups. Rendered in the desktop sidebar and inside the mobile bottom sheet. */
 export function FilterPanel({ filters, facets, scope, onChange }: FilterPanelProps) {
+  // The full shop also lists categories without products yet (after the others); "Show all" reveals them.
+  const stocked = facets.categories.filter((option) => option.count > 0).length;
   return (
     <div className="divide-y divide-line border-y border-line">
       {!scope.category && facets.categories.length > 1 && (
@@ -35,6 +37,8 @@ export function FilterPanel({ filters, facets, scope, onChange }: FilterPanelPro
             options={facets.categories}
             selected={filters.categories}
             onToggle={(value) => onChange({ categories: toggle(filters.categories, value) })}
+            limit={stocked > 0 && stocked < facets.categories.length ? stocked : undefined}
+            noun="categories"
           />
         </FilterGroup>
       )}

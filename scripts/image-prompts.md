@@ -88,3 +88,11 @@ Style for every category prompt:
 | pc-cases | a compact mid-tower PC case with a tempered glass side panel, empty and clean |
 | cpu-coolers | a tower air CPU cooler with one fan, heat pipes visible, beside a small processor |
 | case-fans | three 120 mm case fans stacked and fanned out, one showing the blades head-on |
+| ps5 | a white games console standing upright beside a wireless controller, no logos |
+| steering-wheels | a racing steering wheel clamped to the desk edge with a pedal set below |
+| speakers | a pair of compact desktop speakers either side of a closed laptop |
+| power-banks | two slim power banks, one charging a phone with a short braided cable |
+| chargers | a compact USB-C wall charger, a two-port charger and a coiled cable |
+| earbuds-earphones | an open wireless earbuds case with both buds beside a pair of wired earphones |
+| smart-watches-smart-bands | a smart watch and a slim fitness band lying side by side |
+| wifi-routers | a matte black Wi-Fi router with its antennas raised, a network cable beside it |

@@ -172,13 +172,16 @@ function CompareCount() {
   return <span className="tabular-nums">{`\u00a0(${count})`}</span>;
 }
 
-/** Compact compare icon with a count, below 1024px (the desktop nav has the "Compare (2)" link instead). */
+/**
+ * Compact compare icon with a count, 640–1023px only. Phones show the wishlist heart in this place (client UI fix 2)
+ * and reach Compare from the menu and the compare tray; the desktop nav has the "Compare (2)" link instead.
+ */
 function CompareIconLink({ active }: { active: boolean }) {
   const count = useCompareCount();
   return (
     <Link
       href="/compare"
-      className="icon-btn lg:hidden"
+      className="icon-btn hidden sm:inline-flex lg:hidden"
       aria-current={active ? "page" : undefined}
       aria-label={count === 1 ? "Compare, 1 product selected" : `Compare, ${count} products selected`}
     >
@@ -192,7 +195,7 @@ function CompareIconLink({ active }: { active: boolean }) {
   );
 }
 
-/** Hidden below 640px, where the mobile menu lists the wishlist instead. */
+/** Wishlist heart with a count, on every screen size (the same icon on phones and desktop). */
 function WishlistLink({ active }: { active: boolean }) {
   const hydrated = useHydrated();
   const count = useWishlistStore((s) => s.ids.length);
@@ -200,7 +203,7 @@ function WishlistLink({ active }: { active: boolean }) {
   return (
     <Link
       href="/wishlist"
-      className="icon-btn hidden sm:inline-flex"
+      className="icon-btn"
       aria-current={active ? "page" : undefined}
       aria-label={shown === 1 ? "Wishlist, 1 item" : `Wishlist, ${shown} items`}
     >

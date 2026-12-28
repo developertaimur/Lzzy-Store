@@ -238,8 +238,14 @@ export async function getDealOfTheWeek(): Promise<WooProduct | null> {
 /**
  * Filter options with counts and the price range for a scope (Store API: /products/collection-data,
  * which accepts the same query parameters as /products). Pass the page scope, e.g. { category: "mice" }.
+ * `allCategories` (the full shop): every category is a filter option, empty ones included and listed after the
+ * ones with products, so new categories can be found before their first product (client request). Store API:
+ * merge `GET /products/categories?hide_empty=false` into the counts.
  */
-export async function getCollectionData(scope: ProductQuery = {}): Promise<CollectionData> {
+export async function getCollectionData(
+  scope: ProductQuery = {},
+  { allCategories = false }: { allCategories?: boolean } = {},
+): Promise<CollectionData> {
   const { products, categories, PA_CONNECTIVITY, PA_COLOUR } = await loadCatalogue();
   const inScope = filterProducts(products, scope);
   const prices = inScope.length ? inScope.map(getPrice) : [0];
@@ -260,7 +266,9 @@ export async function getCollectionData(scope: ProductQuery = {}): Promise<Colle
   return {
     categories: categories
       .map((c) => ({ value: c.slug, label: c.name, count: categoryCounts.get(c.slug) ?? 0 }))
-      .filter((o) => o.count > 0),
+      .filter((o) => allCategories || o.count > 0)
+      // Stable sort: categories with products first, each group in the store's own order.
+      .sort((a, b) => Number(b.count > 0) - Number(a.count > 0)),
     attributes: [attributeFacet(PA_CONNECTIVITY), attributeFacet(PA_COLOUR)].filter((a) => a.options.length > 0),
     price: { min: Math.floor(Math.min(...prices) / 500) * 500, max: Math.ceil(Math.max(...prices) / 500) * 500 },
     // Store API: collection-data has no on-sale count; read X-WP-Total from `GET /products?on_sale=true&per_page=1`.

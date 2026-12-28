@@ -15,10 +15,11 @@ export const NOT_SPECIFIED = "Not specified";
 export type CompareRow = { label: string; keys?: string[] };
 
 const WARRANTY: CompareRow = { label: "Warranty" };
+const WATER_RESISTANCE: CompareRow = { label: "Water resistance", keys: ["IP rating", "Water rating"] };
 
 /**
- * In the client's dropdown order. Accessories is left out: it mixes hubs, monitor arms and cooling pads, which
- * share no specifications. The client's "Gaming Mice" is the store's "Mice" category.
+ * In the client's dropdown order, then the Revision 3 categories. Accessories is left out: it mixes hubs, monitor
+ * arms and cooling pads, which share no specifications. The client's "Gaming Mice" is the store's "Mice" category.
  */
 const ROWS: Partial<Record<CategorySlug, CompareRow[]>> = {
   keyboards: [
@@ -159,6 +160,71 @@ const ROWS: Partial<Record<CategorySlug, CompareRow[]>> = {
     { label: "RPM", keys: ["Fan speed"] },
     { label: "Airflow" },
     { label: "Noise level" },
+    WARRANTY,
+  ],
+  // Revision 3 categories: the usual specifications for each kind of product (no client table for these yet).
+  ps5: [
+    { label: "Type", keys: ["Product type"] },
+    { label: "Edition" },
+    { label: "Storage" },
+    { label: "Compatibility" },
+    WARRANTY,
+  ],
+  "steering-wheels": [
+    { label: "Compatibility" },
+    { label: "Rotation", keys: ["Rotation angle", "Max rotation"] },
+    { label: "Force feedback" },
+    { label: "Pedals" },
+    { label: "Connectivity" },
+    WARRANTY,
+  ],
+  speakers: [
+    { label: "Type", keys: ["Speaker type"] },
+    { label: "Output power", keys: ["Power output", "RMS power"] },
+    { label: "Connectivity" },
+    { label: "Battery life" },
+    WATER_RESISTANCE,
+    { label: "Weight" },
+    WARRANTY,
+  ],
+  "power-banks": [
+    { label: "Capacity" },
+    { label: "Output power", keys: ["Max output"] },
+    { label: "Ports" },
+    { label: "Fast charging" },
+    { label: "Weight" },
+    WARRANTY,
+  ],
+  chargers: [
+    { label: "Output power", keys: ["Wattage", "Max output"] },
+    { label: "Ports" },
+    { label: "Fast charging" },
+    { label: "Compatibility" },
+    WARRANTY,
+  ],
+  "earbuds-earphones": [
+    { label: "Type", keys: ["Earphone type"] },
+    { label: "Connectivity" },
+    { label: "Noise cancellation", keys: ["ANC"] },
+    { label: "Battery life" },
+    { label: "Microphone" },
+    WATER_RESISTANCE,
+    WARRANTY,
+  ],
+  "smart-watches-smart-bands": [
+    { label: "Display", keys: ["Screen size"] },
+    { label: "Battery life" },
+    WATER_RESISTANCE,
+    { label: "Health sensors", keys: ["Sensors"] },
+    { label: "Compatibility" },
+    WARRANTY,
+  ],
+  "wifi-routers": [
+    { label: "Wi-Fi standard", keys: ["WiFi standard"] },
+    { label: "Speed", keys: ["Max speed"] },
+    { label: "Bands" },
+    { label: "Ports" },
+    { label: "Coverage" },
     WARRANTY,
   ],
 };

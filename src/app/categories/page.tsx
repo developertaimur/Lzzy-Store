@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Shop by category",
   description:
-    "Browse keyboards, mice, headsets, monitors, webcams, mousepads, microphones, controllers, accessories and PC components: processors, motherboards, graphics cards, RAM, storage, power supplies, cases, coolers and fans.",
+    "Browse keyboards, mice, headsets, monitors, webcams, mousepads, microphones, controllers, accessories, PC components, PS5, steering wheels, speakers, power banks, chargers, earbuds, smart watches and WiFi routers.",
   path: "/categories",
 });
 
@@ -19,7 +19,7 @@ export default async function CategoriesPage() {
       <header className="mb-8 mt-4 lg:mb-12">
         <h1 className="text-2xl sm:text-3xl">Shop by category</h1>
         <p className="mt-2 max-w-xl text-muted">
-          From desk essentials to PC components, one calm setup. Pick where you want to start.
+          From desk essentials and PC components to audio, charging and gaming gear. Pick where you want to start.
         </p>
       </header>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-3">

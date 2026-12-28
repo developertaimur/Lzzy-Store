@@ -23,6 +23,16 @@ export const CATEGORY_SLUGS = [
   "pc-cases",
   "cpu-coolers",
   "case-fans",
+  // Revision 3 (client's "Category Additions"): also top level. Earbuds & earphones and smart watches & bands are
+  // one category each, never split.
+  "ps5",
+  "steering-wheels",
+  "speakers",
+  "power-banks",
+  "chargers",
+  "earbuds-earphones",
+  "smart-watches-smart-bands",
+  "wifi-routers",
 ] as const;
 export type CategorySlug = (typeof CATEGORY_SLUGS)[number];
 

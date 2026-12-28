@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type TouchEvent } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import type { WooImage } from "@/types/woo";
 import { cn } from "@/lib/cn";
-import { useFocusTrap, useLockBodyScroll } from "@/lib/hooks";
+import { useFocusTrap, useHydrated, useLockBodyScroll } from "@/lib/hooks";
 import { ProductImage } from "./product-image";
 
 type GalleryProps = {
@@ -19,8 +20,11 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 /**
  * Product gallery: swipeable track (scroll-snap) with thumbnails, hover zoom on mouse devices and a
  * full-screen lightbox (arrow keys, swipe, Escape). WooCommerce: product image + gallery images.
+ * The lightbox is portalled to <body>: the gallery column is sticky from 768px, and a sticky element is its own
+ * stacking context, so inside it the lightbox sat under the header, the buy box and the WhatsApp button.
  */
 export function ProductGallery({ images, name, category }: GalleryProps) {
+  const hydrated = useHydrated();
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState<{ index: number; x: number; y: number } | null>(null);
@@ -133,17 +137,21 @@ export function ProductGallery({ images, name, category }: GalleryProps) {
         </ul>
       )}
 
-      <Lightbox
-        images={images}
-        name={name}
-        category={category}
-        index={lightbox}
-        onIndex={(index) => {
-          setLightbox(index);
-          goTo(index);
-        }}
-        onClose={() => setLightbox(null)}
-      />
+      {hydrated &&
+        createPortal(
+          <Lightbox
+            images={images}
+            name={name}
+            category={category}
+            index={lightbox}
+            onIndex={(index) => {
+              setLightbox(index);
+              goTo(index);
+            }}
+            onClose={() => setLightbox(null)}
+          />,
+          document.body,
+        )}
     </div>
   );
 }

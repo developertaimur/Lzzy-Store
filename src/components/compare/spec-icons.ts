@@ -1,0 +1,108 @@
+import {
+  Activity,
+  AudioWaveform,
+  BadgeCheck,
+  Battery,
+  BatteryCharging,
+  Cable,
+  Camera,
+  Cpu,
+  Crosshair,
+  Disc3,
+  Droplets,
+  Fan,
+  Focus,
+  Footprints,
+  Gamepad2,
+  Gauge,
+  HardDrive,
+  HeartPulse,
+  Keyboard,
+  Layers,
+  LayoutGrid,
+  Link2,
+  Lock,
+  MemoryStick,
+  Mic,
+  Monitor,
+  MousePointerClick,
+  Radio,
+  RotateCw,
+  Ruler,
+  ShieldCheck,
+  Signal,
+  SlidersHorizontal,
+  Sun,
+  Tag,
+  Timer,
+  ToggleLeft,
+  Volume2,
+  Waves,
+  Weight,
+  Wifi,
+  Wind,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+
+/**
+ * Icon for a specification tab on the compare page, matched on the row label (first match wins).
+ * Purely decorative: the tab's text is its name. Unknown labels get a plain tag.
+ */
+const SPEC_ICONS: [RegExp, LucideIcon][] = [
+  [/warranty/, ShieldCheck],
+  [/switch/, ToggleLeft],
+  [/keycap/, Keyboard],
+  [/layout|form factor/, LayoutGrid],
+  [/wi-?fi|bands?$/, Wifi],
+  [/connectiv/, Wifi],
+  [/interface|ports?$|modular/, Cable],
+  [/light/, Sun],
+  [/polling|adaptive|force feedback/, Activity],
+  [/battery/, Battery],
+  [/weight/, Weight],
+  [/dpi|sensor$/, Crosshair],
+  [/button/, MousePointerClick],
+  [/control/, SlidersHorizontal],
+  [/cancel/, Waves],
+  [/output power|wattage|tdp|psu|fast charging/, Zap],
+  [/driver|audio|surround|noise/, Volume2],
+  [/microphone/, Mic],
+  [/frequency|sample rate/, AudioWaveform],
+  [/polar/, Radio],
+  [/fan|cooler/, Fan],
+  [/airflow/, Wind],
+  [/video|camera/, Camera],
+  [/screen|display|resolution/, Monitor],
+  [/response time|latency/, Timer],
+  [/refresh|speed|clock|rpm/, Gauge],
+  [/surface|base|panel|edges|thickness|material/, Layers],
+  [/dimension|size|clearance/, Ruler],
+  [/privacy/, Lock],
+  [/field of view|focus/, Focus],
+  [/core|thread|chipset|socket/, Cpu],
+  [/cache|vram|memory|ram /, MemoryStick],
+  [/storage|drive/, HardDrive],
+  [/compatib/, Link2],
+  [/rotation/, RotateCw],
+  [/pedal/, Footprints],
+  [/water/, Droplets],
+  [/health/, HeartPulse],
+  [/coverage|range/, Signal],
+  [/edition/, Disc3],
+  [/efficiency/, BadgeCheck],
+];
+
+/** "Capacity" means memory on RAM and SSD pages but charge on power banks. */
+const CAPACITY_ICONS: Partial<Record<string, LucideIcon>> = {
+  "power-banks": BatteryCharging,
+  "ram-memory": MemoryStick,
+  "storage-ssd-hdd": HardDrive,
+};
+
+export function specIcon(label: string, category: string): LucideIcon {
+  const name = label.toLowerCase();
+  if (name === "capacity") return CAPACITY_ICONS[category] ?? HardDrive;
+  if (name === "type") return category === "ps5" ? Gamepad2 : Tag;
+  return SPEC_ICONS.find(([pattern]) => pattern.test(name))?.[1] ?? Tag;
+}
