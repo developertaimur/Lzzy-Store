@@ -63,7 +63,7 @@ export function CompareTray() {
       ref={ref}
       aria-label="Compare products"
       data-compare-tray
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-charcoal-line bg-charcoal pb-[env(safe-area-inset-bottom)] text-ivory shadow-drawer"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-charcoal-line bg-charcoal pb-[env(safe-area-inset-bottom)] text-white shadow-drawer"
     >
       <div className="container-page flex flex-wrap items-center gap-x-3 gap-y-3 py-2.5 lg:flex-nowrap lg:gap-x-5 lg:py-3.5">
         <div className="order-1 flex min-w-0 flex-1 items-center gap-3 lg:w-52 lg:flex-none">
@@ -72,7 +72,7 @@ export function CompareTray() {
           </span>
           <div className="min-w-0">
             <p className="font-display text-sm font-bold sm:text-base">Compare products</p>
-            <p className="truncate text-xs text-ivory-muted">
+            <p className="truncate text-xs text-white">
               <span className="tabular-nums">
                 {count} of {COMPARE_MAX}
               </span>{" "}
@@ -87,7 +87,7 @@ export function CompareTray() {
           aria-expanded={expanded}
           aria-controls={listId}
           aria-label={expanded ? "Hide selected products" : "Show selected products"}
-          className="order-2 inline-flex size-tap shrink-0 items-center justify-center rounded-pill text-ivory-muted hover:text-ivory lg:hidden"
+          className="order-2 inline-flex size-tap shrink-0 items-center justify-center rounded-pill text-white hover:bg-white/10 lg:hidden"
         >
           <ChevronUp aria-hidden="true" className={cn("h-5 w-5 transition-transform duration-200", expanded && "rotate-180")} />
         </button>
@@ -102,7 +102,7 @@ export function CompareTray() {
         >
           {products.map((product) => (
             <li key={product.id} className="flex min-w-0 items-center gap-2 rounded-card bg-charcoal-2 p-1.5 lg:flex-1 lg:basis-0">
-              <span className="relative size-11 shrink-0 overflow-hidden rounded-[10px] bg-ivory">
+              <span className="relative size-11 shrink-0 overflow-hidden rounded-[10px] bg-white">
                 <ProductImage
                   src={product.images[0]?.src ?? ""}
                   alt=""
@@ -111,16 +111,16 @@ export function CompareTray() {
                 />
               </span>
               <span className="min-w-0 flex-1">
-                <Link href={`/product/${product.slug}`} className="line-clamp-2 text-xs font-medium leading-snug hover:underline">
+                <Link href={`/product/${product.slug}`} className="line-clamp-2 text-xs font-semibold leading-snug hover:underline">
                   {product.name}
                 </Link>
-                <span className="block text-xs text-ivory-muted tabular-nums">{formatPKR(getPrice(product))}</span>
+                <span className="block text-xs text-white tabular-nums">{formatPKR(getPrice(product))}</span>
               </span>
               <button
                 type="button"
                 onClick={() => remove(product.id)}
                 aria-label={`Remove ${product.name} from compare`}
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-pill text-ivory-muted transition-colors hover:bg-charcoal hover:text-ivory"
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-pill text-white transition-colors hover:bg-charcoal"
               >
                 <X aria-hidden="true" className="h-4 w-4" />
               </button>
@@ -130,7 +130,7 @@ export function CompareTray() {
             <li
               key={`empty-${i}`}
               aria-hidden="true"
-              className="hidden h-14 items-center justify-center rounded-card border border-dashed border-charcoal-line text-xs text-ivory-muted xl:flex xl:flex-1 xl:basis-0"
+              className="hidden h-14 items-center justify-center rounded-card border border-dashed border-white/25 text-xs text-white xl:flex xl:flex-1 xl:basis-0"
             >
               Add a product
             </li>
@@ -141,7 +141,7 @@ export function CompareTray() {
           type="button"
           onClick={clearAll}
           className={cn(
-            "order-5 inline-flex min-h-tap items-center gap-1.5 text-sm font-medium text-ivory-muted underline decoration-ivory/30 underline-offset-4 hover:text-ivory lg:order-3 lg:inline-flex",
+            "order-5 inline-flex min-h-tap items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white lg:order-3 lg:inline-flex",
             !expanded && "max-lg:hidden",
           )}
         >
@@ -159,7 +159,7 @@ export function CompareTray() {
             <span aria-disabled="true" className="btn btn-on-dark cursor-not-allowed px-5 opacity-50">
               Compare ({count})
             </span>
-            <span className="mt-0.5 text-[11px] text-ivory-muted">Add 1 more to compare</span>
+            <span className="mt-0.5 text-[11px] text-white">Add 1 more to compare</span>
           </span>
         )}
       </div>

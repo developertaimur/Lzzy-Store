@@ -89,7 +89,7 @@ type ProductImageProps = {
 
 /**
  * Renders the product photo when it exists, otherwise a calm placeholder:
- * ivory (light) / charcoal (dark) square with a line-art category icon and the product name.
+ * a white (light) / charcoal (dark) square with a line-art category icon and the product name.
  * Always fills its parent; give the parent an aspect ratio (e.g. `aspect-square`) to avoid layout shift.
  */
 export function ProductImage({
@@ -146,7 +146,7 @@ export function ProductImage({
   );
 }
 
-/** 4:3 category cover with the same fallback approach. */
+/** 4:3 category cover. Without a photo it shows a Graphite tile (the cover photos are dark) with an olive icon. */
 export function CategoryImage({
   src,
   alt,
@@ -171,8 +171,8 @@ export function CategoryImage({
   }
   const Icon = categoryIcon(category);
   return (
-    <div role="img" aria-label={alt} className={cn("absolute inset-0 flex items-center justify-center bg-surface", className)}>
-      <Icon aria-hidden="true" strokeWidth={0.8} className="size-[38%] text-muted/60" />
+    <div role="img" aria-label={alt} className={cn("absolute inset-0 flex items-center justify-center bg-charcoal", className)}>
+      <Icon aria-hidden="true" strokeWidth={0.8} className="size-[38%] text-olive-on-dark" />
     </div>
   );
 }

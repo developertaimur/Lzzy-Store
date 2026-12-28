@@ -69,16 +69,16 @@ export function ReviewsCarousel({
     <section
       aria-labelledby="home-reviews"
       aria-roledescription="carousel"
-      className="overflow-hidden bg-charcoal py-12 text-ivory lg:py-20"
+      className="overflow-hidden bg-charcoal py-12 text-white lg:py-20"
       data-anim="reveal"
     >
       <div className="container-page flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow text-olive-on-dark">Reviews</p>
-          <h2 id="home-reviews" className="mt-2 text-xl text-ivory lg:text-2xl">
+          <h2 id="home-reviews" className="mt-2 text-xl text-white lg:text-2xl">
             What customers say after a month, not a minute
           </h2>
-          <p className="mt-2 flex items-center gap-2 text-sm text-ivory-muted">
+          <p className="mt-2 flex items-center gap-2 text-sm text-white">
             <RatingStars rating={average} />
             <span>
               {average.toFixed(1)} out of 5 from {total} reviews
@@ -92,7 +92,7 @@ export function ReviewsCarousel({
             disabled={edges.start}
             aria-label="Previous reviews"
             aria-controls="home-reviews-track"
-            className="inline-flex size-tap items-center justify-center rounded-pill border border-charcoal-line text-ivory transition-colors hover:border-ivory/60 disabled:opacity-35 disabled:hover:border-charcoal-line"
+            className="inline-flex size-tap items-center justify-center rounded-pill border border-white/40 text-white transition-colors hover:border-white disabled:opacity-35 disabled:hover:border-white/40"
           >
             <ChevronLeft aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
           </button>
@@ -102,7 +102,7 @@ export function ReviewsCarousel({
             disabled={edges.end}
             aria-label="Next reviews"
             aria-controls="home-reviews-track"
-            className="inline-flex size-tap items-center justify-center rounded-pill border border-charcoal-line text-ivory transition-colors hover:border-ivory/60 disabled:opacity-35 disabled:hover:border-charcoal-line"
+            className="inline-flex size-tap items-center justify-center rounded-pill border border-white/40 text-white transition-colors hover:border-white disabled:opacity-35 disabled:hover:border-white/40"
           >
             <ChevronRight aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
           </button>
@@ -125,23 +125,23 @@ export function ReviewsCarousel({
           >
             <p className="sr-only">Rated {review.rating} out of 5</p>
             <RatingStars rating={review.rating} />
-            <blockquote className="mt-4 flex-1 text-base leading-relaxed text-ivory/90">
+            <blockquote className="mt-4 flex-1 text-base leading-relaxed text-white">
               <p>“{review.review}”</p>
             </blockquote>
             <div className="mt-6 border-t border-charcoal-line pt-4 text-sm">
-              <p className="flex items-center gap-1.5 font-medium text-ivory">
+              <p className="flex items-center gap-1.5 font-semibold text-white">
                 {review.reviewer}
                 {review.verified && (
-                  <span className="inline-flex items-center gap-1 text-xs font-normal text-olive-on-dark">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-olive-on-dark">
                     <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
                     Verified buyer
                   </span>
                 )}
               </p>
-              <p className="mt-1 text-ivory-muted">
+              <p className="mt-1 text-white">
                 <Link
                   href={`/product/${review.productSlug}#reviews`}
-                  className="inline-flex min-h-tap items-center underline decoration-ivory/25 underline-offset-4 transition-colors hover:text-ivory hover:decoration-ivory sm:min-h-0"
+                  className="inline-flex min-h-tap items-center underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white sm:min-h-0"
                 >
                   {review.productName}
                 </Link>

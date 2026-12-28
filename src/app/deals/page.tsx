@@ -34,7 +34,7 @@ export default async function DealsPage({ searchParams }: Props) {
       <header className="mb-6 mt-4 lg:mb-10">
         <h1 className="text-2xl sm:text-3xl">Deals</h1>
         {anyDeal.total > 0 && (
-          <p className="mt-2 max-w-xl text-muted">
+          <p className="mt-2 max-w-xl">
             Real discounts on gear we would use ourselves. Prices are already reduced; no codes needed.
           </p>
         )}
@@ -58,14 +58,14 @@ export default async function DealsPage({ searchParams }: Props) {
  */
 function NoDeals() {
   return (
-    <section aria-labelledby="no-deals" className="rounded-card bg-surface px-6 py-16 text-center">
-      <span className="mx-auto flex size-16 items-center justify-center rounded-pill bg-bg text-muted">
+    <section aria-labelledby="no-deals" className="rounded-card border border-line bg-surface px-6 py-16 text-center">
+      <span className="mx-auto flex size-16 items-center justify-center rounded-pill bg-surface-2 text-ink">
         <Tag aria-hidden="true" className="h-7 w-7" strokeWidth={1.5} />
       </span>
       <h2 id="no-deals" className="mt-4 text-xl">
         No deals are available right now.
       </h2>
-      <p className="mx-auto mt-2 max-w-md text-muted">
+      <p className="mx-auto mt-2 max-w-md">
         Explore our full product collection and find the right gear for your setup.
       </p>
       <Link href="/shop" className="btn btn-primary mt-6">

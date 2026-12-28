@@ -19,7 +19,10 @@ WordPress: upload the same files to the Media Library. `-1` is the **Product ima
 
 ## Shared style (append to every product prompt)
 
-> Studio product photograph, single product centered, soft diffused light, warm ivory seamless background (#F5F3EE), subtle natural shadow under the product, high detail, sharp focus, 1:1 square, no text, no watermark, no visible brand logo, premium minimal ecommerce style.
+R4: the site's image tiles are Pure White, so new product photos use a pure white backdrop. The 60 demo
+photos in `public/products` were made earlier with a warm ivory backdrop and have not been regenerated.
+
+> Studio product photograph, single product centered, soft diffused light, pure white seamless background (#FFFFFF), subtle natural shadow under the product, high detail, sharp focus, 1:1 square, no text, no watermark, no visible brand logo, premium minimal ecommerce style.
 
 ## Image 2 (`-2.webp`, hover image)
 

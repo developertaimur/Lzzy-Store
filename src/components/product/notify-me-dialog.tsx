@@ -49,21 +49,21 @@ export function NotifyMeDialog() {
     >
       {done ? (
         <div className="flex flex-col items-center py-4 text-center" role="status">
-          <span className="flex size-14 items-center justify-center rounded-pill bg-surface text-olive">
+          <span className="flex size-14 items-center justify-center rounded-pill bg-surface-2 text-olive">
             <BellRing aria-hidden="true" className="h-6 w-6" strokeWidth={1.75} />
           </span>
           <p className="mt-4 font-display text-lg font-bold">You are on the list</p>
-          <p className="mt-1 text-sm text-muted">We will message you as soon as it is back in stock.</p>
+          <p className="mt-1 text-sm">We will message you as soon as it is back in stock.</p>
           <button type="button" className="btn btn-primary mt-6 w-full" onClick={onClose} autoFocus>
             Done
           </button>
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate>
-          <p className="text-sm text-muted">
+          <p className="text-sm">
             Leave your email or mobile number. We will let you know once, when new stock arrives. No spam.
           </p>
-          <label htmlFor="notify-contact" className="mt-5 block text-sm font-medium">
+          <label htmlFor="notify-contact" className="mt-5 block text-sm font-semibold">
             Email or mobile number
           </label>
           <input

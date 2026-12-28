@@ -90,7 +90,7 @@ export function CompareSelector({
   return (
     <div>
       <div className="max-w-sm">
-        <label htmlFor="compare-category" className="block text-sm font-medium">
+        <label htmlFor="compare-category" className="block text-sm font-semibold">
           Category
         </label>
         <div className="relative mt-2">
@@ -121,10 +121,10 @@ export function CompareSelector({
 
       {pending && (
         <div role="alert" className="mt-5 max-w-2xl rounded-card border border-olive bg-olive/5 p-4 sm:p-5">
-          <p className="font-medium">
+          <p className="font-semibold">
             You are comparing {nameOf(selectedCategory)}. Products from different categories cannot be mixed.
           </p>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-sm">
             Clear your current selection ({ids.length} {ids.length === 1 ? "product" : "products"}) to compare{" "}
             {nameOf(pending)} instead?
           </p>
@@ -150,14 +150,14 @@ export function CompareSelector({
       )}
 
       {mismatch && (
-        <div className="mt-5 flex max-w-2xl flex-wrap items-center gap-x-4 gap-y-2 rounded-card bg-surface p-4 text-sm">
+        <div className="mt-5 flex max-w-2xl flex-wrap items-center gap-x-4 gap-y-2 rounded-card border border-line bg-surface p-4 text-sm">
           <p className="flex-1 basis-64">
             Your comparison has {nameOf(selectedCategory)} products. Clear it to compare {nameOf(category)}.
           </p>
-          <button type="button" onClick={() => void show(selectedCategory)} className="font-medium link-underline">
+          <button type="button" onClick={() => void show(selectedCategory)} className="font-semibold link-underline">
             Show {nameOf(selectedCategory)}
           </button>
-          <button type="button" onClick={clear} className="font-medium text-olive link-underline">
+          <button type="button" onClick={clear} className="font-semibold link-underline">
             Clear selection
           </button>
         </div>
@@ -165,23 +165,23 @@ export function CompareSelector({
 
       <h2 className="sr-only">{category ? `${nameOf(category)} you can compare` : "Products"}</h2>
       {!category ? (
-        <p className="mt-8 rounded-card bg-surface px-6 py-12 text-center text-muted">
+        <p className="mt-8 rounded-card border border-line bg-surface px-6 py-12 text-center">
           Choose a category above to see the products you can compare.
         </p>
       ) : loading ? (
         <ul aria-busy="true" aria-label="Loading products" className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
             <li key={i}>
-              <div className="aspect-square animate-pulse rounded-card bg-surface" />
-              <div className="mt-3 h-3 w-3/4 animate-pulse rounded bg-surface" />
-              <div className="mt-2 h-3 w-1/3 animate-pulse rounded bg-surface" />
+              <div className="aspect-square animate-pulse rounded-card bg-surface-2" />
+              <div className="mt-3 h-3 w-3/4 animate-pulse rounded bg-surface-2" />
+              <div className="mt-2 h-3 w-1/3 animate-pulse rounded bg-surface-2" />
             </li>
           ))}
         </ul>
       ) : products.length === 0 ? (
-        <div className="mt-8 rounded-card bg-surface px-6 py-12 text-center">
+        <div className="mt-8 rounded-card border border-line bg-surface px-6 py-12 text-center">
           <p className="font-display text-lg font-bold">No products in {nameOf(category)} yet</p>
-          <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+          <p className="mx-auto mt-2 max-w-md text-sm">
             We are adding products to this category. Pick another category, or explore our full collection.
           </p>
           <Link href="/shop" className="btn btn-outline mt-6">
@@ -244,7 +244,7 @@ function CandidateCard({ product, category }: { product: WooProduct; category: s
           </span>
         )}
       </Link>
-      <h3 className="mt-3 font-sans text-sm font-medium leading-snug tracking-normal sm:text-base">
+      <h3 className="mt-3 font-sans text-sm font-semibold leading-snug tracking-normal sm:text-base">
         <Link href={`/product/${product.slug}`} className="line-clamp-2 hover:text-olive">
           {product.name}
         </Link>

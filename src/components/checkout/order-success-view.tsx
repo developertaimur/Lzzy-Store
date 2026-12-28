@@ -47,7 +47,7 @@ export function OrderSuccessView() {
     return (
       <div className="text-center">
         <h1 className="text-2xl sm:text-3xl">No recent order in this tab</h1>
-        <p className="mx-auto mt-3 max-w-md text-muted">
+        <p className="mx-auto mt-3 max-w-md">
           Order details are kept only in the tab where the order was placed. If you just ordered, send your bank
           transfer receipt and order number (it starts with LZ-) on WhatsApp.
         </p>
@@ -56,7 +56,7 @@ export function OrderSuccessView() {
             href={whatsappLink("Hi Lzzy Tech, here is my bank transfer receipt for order LZ-")}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-olive"
+            className="btn btn-primary"
           >
             <WhatsAppIcon className="h-4.5 w-4.5" />
             Send receipt on WhatsApp
@@ -84,8 +84,8 @@ export function OrderSuccessView() {
         <CheckMark />
         <p className="eyebrow mt-6">Order {order.number}</p>
         <h1 className="mt-2 text-2xl sm:text-3xl">Thank you, {order.customer.fullName.split(" ")[0]}. Your order is placed.</h1>
-        <p className="mt-3 max-w-lg text-muted">
-          To confirm it, transfer <span className="font-medium text-ink tabular-nums">{amount}</span> to the account
+        <p className="mt-3 max-w-lg">
+          To confirm it, transfer <span className="font-semibold text-ink tabular-nums">{amount}</span> to the account
           below, then send your receipt on WhatsApp. We dispatch your order once the payment is verified.
         </p>
       </div>
@@ -116,7 +116,7 @@ export function OrderSuccessView() {
             {order.number}
           </BankRow>
         </dl>
-        <a href={receiptHref} target="_blank" rel="noopener noreferrer" className="btn btn-olive mt-5 h-12 w-full sm:w-auto">
+        <a href={receiptHref} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-5 h-12 w-full sm:w-auto">
           <WhatsAppIcon className="h-4.5 w-4.5" />
           Send receipt on WhatsApp
           <span className="sr-only">(opens WhatsApp)</span>
@@ -133,10 +133,10 @@ export function OrderSuccessView() {
           ["Send receipt", "Share your payment receipt on WhatsApp. We verify every payment by hand."],
           ["Dispatch", `Once verified, we pack your order and share the tracking number. Delivery in ${SHIPPING.deliveryDays}.`],
         ].map(([title, body], index) => (
-          <li key={title} className="rounded-card bg-surface p-4">
+          <li key={title} className="rounded-card border border-line bg-surface p-4">
             <span className="font-display text-sm font-bold text-olive tabular-nums">0{index + 1}</span>
             <p className="mt-1 font-display font-bold">{title}</p>
-            <p className="mt-1 text-sm text-muted">{body}</p>
+            <p className="mt-1 text-sm">{body}</p>
           </li>
         ))}
       </ol>
@@ -164,8 +164,8 @@ export function OrderSuccessView() {
         <CartTotals subtotal={order.subtotal} total={order.total} className="mt-2 border-t border-line pt-4" />
         <div className="mt-6 grid gap-4 border-t border-line pt-5 text-sm sm:grid-cols-2">
           <div>
-            <p className="font-medium">Delivery to</p>
-            <p className="mt-1 text-muted">
+            <p className="font-semibold">Delivery to</p>
+            <p className="mt-1">
               {order.customer.fullName}
               <br />
               {order.customer.address}
@@ -180,12 +180,12 @@ export function OrderSuccessView() {
             </p>
           </div>
           <div>
-            <p className="font-medium">Payment</p>
-            <p className="mt-1 text-muted">Bank transfer · awaiting your receipt</p>
+            <p className="font-semibold">Payment</p>
+            <p className="mt-1">Bank transfer · awaiting your receipt</p>
             {order.customer.notes && (
               <>
-                <p className="mt-3 font-medium">Notes</p>
-                <p className="mt-1 text-muted">{order.customer.notes}</p>
+                <p className="mt-3 font-semibold">Notes</p>
+                <p className="mt-1">{order.customer.notes}</p>
               </>
             )}
           </div>
@@ -215,7 +215,7 @@ function BankRow({
   return (
     <div className="flex min-h-12 items-center justify-between gap-4 py-1.5">
       <dt className="text-muted">{label}</dt>
-      <dd className="flex min-w-0 items-center gap-1 text-right font-medium text-ink">
+      <dd className="flex min-w-0 items-center gap-1 text-right font-semibold text-ink">
         <span className="break-all tabular-nums">{children}</span>
         {copy && <CopyButton value={copy} label={copyLabel} />}
       </dd>

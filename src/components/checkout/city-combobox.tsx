@@ -137,8 +137,8 @@ export const CityCombobox = forwardRef<HTMLInputElement, CityComboboxProps>(func
             onMouseEnter={() => setActive(index)}
             className={cn(
               "flex min-h-tap cursor-pointer items-center justify-between px-4 text-sm",
-              index === active && "bg-surface",
-              city === OTHER_CITY && "border-t border-line text-muted",
+              index === active && "bg-surface-2",
+              city === OTHER_CITY && "border-t border-line",
             )}
           >
             {city === OTHER_CITY ? "Other (type your city)" : city}

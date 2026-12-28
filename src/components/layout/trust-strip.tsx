@@ -18,12 +18,12 @@ export function TrustStrip({ className }: { className?: string }) {
           const Icon = ICONS[item.id];
           return (
             <li key={item.id} className="flex flex-col gap-3 sm:flex-row sm:items-start" data-anim-item>
-              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-pill bg-bg text-olive">
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-pill border border-line bg-bg text-olive">
                 <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
               </span>
               <span>
                 <span className="block font-display text-sm font-bold">{item.title}</span>
-                <span className="mt-0.5 block text-sm text-muted">{item.body}</span>
+                <span className="mt-0.5 block text-sm">{item.body}</span>
               </span>
             </li>
           );

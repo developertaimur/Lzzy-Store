@@ -70,7 +70,7 @@ export default async function AboutPage() {
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4" data-anim="reveal">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end border-t border-line pt-4" data-anim-item>
-              <dt className="text-sm text-muted">{stat.label}</dt>
+              <dt className="text-sm">{stat.label}</dt>
               <dd className="font-display text-3xl font-bold tracking-heading tabular-nums lg:text-4xl">
                 {stat.value}
               </dd>
@@ -79,7 +79,7 @@ export default async function AboutPage() {
         </dl>
       </section>
 
-      <section aria-labelledby="about-values" className="bg-surface py-12 lg:py-20">
+      <section aria-labelledby="about-values" className="border-y border-line bg-surface py-12 lg:py-20">
         <div className="container-page">
           <p className="eyebrow">What we promise</p>
           <h2 id="about-values" className="mt-2 max-w-xl text-xl lg:text-2xl">
@@ -87,10 +87,10 @@ export default async function AboutPage() {
           </h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-anim="reveal">
             {VALUES.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="rounded-card bg-bg p-5 lg:p-6" data-anim-item>
+              <li key={title} className="rounded-card border border-line bg-bg p-5 lg:p-6" data-anim-item>
                 <Icon aria-hidden="true" className="h-6 w-6 text-olive" strokeWidth={1.5} />
                 <h3 className="mt-4 text-lg">{title}</h3>
-                <p className="mt-2 text-sm text-muted">{body}</p>
+                <p className="mt-2 text-sm">{body}</p>
               </li>
             ))}
           </ul>
@@ -103,7 +103,7 @@ export default async function AboutPage() {
           <h2 id="about-process" className="mt-2 text-xl lg:text-2xl">
             Two weeks on our desks before it reaches yours
           </h2>
-          <p className="mt-3 max-w-md text-muted">
+          <p className="mt-3 max-w-md">
             It is slower than listing everything a distributor offers. It is also why our replacement rate stays low and our
             reviews stay honest.
           </p>
@@ -124,17 +124,17 @@ export default async function AboutPage() {
       </section>
 
       <section className="container-page pb-20">
-        <div className="flex flex-col gap-6 rounded-card bg-charcoal p-6 text-ivory sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-6 rounded-card bg-charcoal p-6 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="text-xl text-ivory lg:text-2xl">Ready to upgrade your desk?</h2>
-            <p className="mt-2 text-ivory-muted">Browse the range, or ask us to pick for your budget.</p>
+            <h2 className="text-xl text-white lg:text-2xl">Ready to upgrade your desk?</h2>
+            <p className="mt-2 text-white">Browse the range, or ask us to pick for your budget.</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link href="/shop" className="btn btn-on-dark">
               Shop all products
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
-            <Link href="/contact" className="btn border border-charcoal-line text-ivory hover:border-ivory/60">
+            <Link href="/contact" className="btn border border-white/40 text-white hover:border-white">
               Contact us
             </Link>
           </div>

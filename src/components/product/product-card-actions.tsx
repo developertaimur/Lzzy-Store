@@ -44,7 +44,7 @@ export function WishlistButton({
         aria-pressed={isSaved}
         onClick={onClick}
         className={cn(
-          "relative z-10 -ml-1 inline-flex min-h-tap items-center gap-1.5 self-start rounded-pill px-1 text-xs font-medium text-ink",
+          "relative z-10 -ml-1 inline-flex min-h-tap items-center gap-1.5 self-start rounded-pill px-1 text-xs font-semibold text-ink",
           className,
         )}
       >
@@ -118,7 +118,7 @@ export function CardAddButton({ product, variant }: { product: CartProduct; vari
         <span
           className={cn(
             "inline-flex size-9 items-center justify-center rounded-pill",
-            out ? "border border-line text-ink" : "bg-ink text-bg",
+            out ? "border border-line text-ink" : "bg-olive text-olive-ink",
           )}
         >
           {out ? (
@@ -140,7 +140,7 @@ export function CardAddButton({ product, variant }: { product: CartProduct; vari
         "absolute inset-x-3 bottom-3 z-10 hidden min-h-tap items-center justify-center gap-2 rounded-pill font-display text-sm font-bold shadow-soft",
         "translate-y-[calc(100%+0.75rem)] opacity-0 transition-[translate,opacity,background-color,color] duration-300 ease-out",
         "pointer-fine:flex group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100",
-        out ? "bg-bg text-ink hover:bg-surface" : "bg-ink text-bg hover:bg-olive hover:text-olive-ink",
+        out ? "bg-bg text-ink hover:bg-surface-2" : "bg-olive text-olive-ink hover:bg-ink hover:text-bg",
       )}
     >
       {out ? (

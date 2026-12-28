@@ -46,9 +46,9 @@ export function CompareTable() {
       <div aria-busy="true" aria-label="Loading your comparison" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className={cn(i > 1 && "max-lg:hidden")}>
-            <div className="aspect-square animate-pulse rounded-card bg-surface" />
-            <div className="mt-3 h-3 w-3/4 animate-pulse rounded bg-surface" />
-            <div className="mt-2 h-3 w-1/3 animate-pulse rounded bg-surface" />
+            <div className="aspect-square animate-pulse rounded-card bg-surface-2" />
+            <div className="mt-3 h-3 w-3/4 animate-pulse rounded bg-surface-2" />
+            <div className="mt-2 h-3 w-1/3 animate-pulse rounded bg-surface-2" />
           </div>
         ))}
       </div>
@@ -60,12 +60,12 @@ export function CompareTable() {
 
   if (products.length < 2 || !settings || !category) {
     return (
-      <div className="rounded-card bg-surface px-6 py-14 text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-pill bg-bg text-muted">
+      <div className="rounded-card border border-line bg-surface px-6 py-14 text-center">
+        <span className="mx-auto flex size-16 items-center justify-center rounded-pill bg-surface-2 text-ink">
           <ArrowLeftRight aria-hidden="true" className="h-7 w-7" strokeWidth={1.5} />
         </span>
         <h2 className="mt-4 text-xl">Select at least 2 products to compare</h2>
-        <p className="mx-auto mt-2 max-w-md text-muted">
+        <p className="mx-auto mt-2 max-w-md">
           {products.length === 1
             ? `You have selected ${products[0].name}. Add one more ${settings?.name ?? ""} product to see them side by side.`
             : `Choose a category, then add 2 to ${COMPARE_MAX} in-stock products from it.`}
@@ -97,17 +97,17 @@ export function CompareTable() {
   return (
     <div>
       {/* Phones: the count in its own bar, the two controls under it. Desktop: one bar. */}
-      <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-6 lg:rounded-card lg:bg-surface lg:px-5 lg:py-1">
-        <p className="rounded-card bg-surface px-4 py-3 font-display font-bold lg:mr-auto lg:bg-transparent lg:px-0 lg:py-2">
+      <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-6 lg:rounded-card lg:border lg:border-line lg:bg-surface lg:px-5 lg:py-1">
+        <p className="rounded-card border border-line bg-surface px-4 py-3 font-display font-bold lg:mr-auto lg:border-0 lg:bg-transparent lg:px-0 lg:py-2">
           <span className="tabular-nums">{products.length}</span> products
-          <span className="font-sans font-normal text-muted"> · {settings.name}</span>
+          <span className="font-sans font-medium text-muted"> · {settings.name}</span>
         </p>
         <div className="flex flex-wrap items-center justify-between gap-x-4 px-1 lg:gap-x-6 lg:px-0">
           <DiffToggle checked={diffOnly} onChange={setDiffOnly} />
           <button
             type="button"
             onClick={clearAll}
-            className="inline-flex min-h-tap items-center gap-1.5 text-sm font-medium link-underline"
+            className="inline-flex min-h-tap items-center gap-1.5 text-sm font-semibold link-underline"
           >
             <Trash2 aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
             Clear all
@@ -125,7 +125,7 @@ export function CompareTable() {
         {activeRow ? (
           <SpecTabs rows={shown} active={activeRow} onSelect={setTab} products={products} category={category} />
         ) : (
-          <p className="mt-4 rounded-card bg-surface px-5 py-8 text-center text-muted">
+          <p className="mt-4 rounded-card border border-line bg-surface px-5 py-8 text-center">
             These products have the same value for every listed specification.
           </p>
         )}
@@ -152,7 +152,7 @@ function DiffToggle({ checked, onChange }: { checked: boolean; onChange: (next: 
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="inline-flex min-h-tap items-center gap-3 text-sm font-medium"
+      className="inline-flex min-h-tap items-center gap-3 text-sm font-semibold"
     >
       Show differences only
       <span
@@ -238,9 +238,9 @@ function ProductRow({
             {index === 0 ? (
               <Link
                 href={addHref}
-                className="flex h-full min-h-64 flex-col items-center justify-center gap-3 rounded-card border border-dashed border-ink/20 px-4 text-sm font-medium text-muted transition-colors hover:border-olive hover:text-ink"
+                className="flex h-full min-h-64 flex-col items-center justify-center gap-3 rounded-card border border-dashed border-ink/20 px-4 text-sm font-semibold text-ink transition-colors hover:border-olive hover:text-ink"
               >
-                <span className="inline-flex size-11 items-center justify-center rounded-pill bg-surface text-ink">
+                <span className="inline-flex size-11 items-center justify-center rounded-pill bg-surface-2 text-ink">
                   <Plus aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
                 </span>
                 Add a product
@@ -321,7 +321,7 @@ function CompareCard({ product, lowest, onRemove }: { product: WooProduct; lowes
         </div>
         <Link
           href={href}
-          className="mt-3 line-clamp-4 text-sm font-medium leading-snug text-ink hover:text-olive sm:line-clamp-3 lg:line-clamp-2 lg:text-base"
+          className="mt-3 line-clamp-4 text-sm font-semibold leading-snug text-ink hover:text-olive sm:line-clamp-3 lg:line-clamp-2 lg:text-base"
         >
           {product.name}
         </Link>
@@ -371,9 +371,13 @@ function CompareCard({ product, lowest, onRemove }: { product: WooProduct; lowes
               <span className="sr-only">: {product.name}</span>
             </button>
           )}
+          {/* Olive link text only passes AA on pure white, so the tinted lowest-price card keeps it Graphite. */}
           <Link
             href={href}
-            className="mt-1 hidden min-h-tap items-center justify-center text-sm font-medium link-underline lg:flex"
+            className={cn(
+              "mt-1 hidden min-h-tap items-center justify-center text-sm font-semibold link-underline lg:flex",
+              lowest && "text-ink",
+            )}
           >
             View product
             <span className="sr-only">: {product.name}</span>
@@ -455,10 +459,10 @@ function SpecTabs({
               tabIndex={selected ? 0 : -1}
               onClick={() => onSelect(row.label)}
               className={cn(
-                "inline-flex min-h-tap shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border px-4 text-sm font-medium transition-colors lg:grow",
+                "inline-flex min-h-tap shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border px-4 text-sm font-semibold transition-colors lg:grow",
                 selected
                   ? "border-olive bg-olive text-olive-ink"
-                  : "border-line bg-surface text-ink hover:border-ink/30 lg:border-transparent lg:bg-transparent lg:hover:border-transparent lg:hover:bg-bg",
+                  : "border-line bg-surface text-ink hover:border-ink/30 lg:border-transparent lg:bg-transparent lg:hover:border-transparent lg:hover:bg-surface-2",
               )}
             >
               <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -498,7 +502,7 @@ function SpecCard({ product, label, value }: { product: WooProduct; label: strin
       </div>
       <div className="min-w-0 flex-1">
         <p className="line-clamp-3 text-sm font-bold leading-snug text-ink lg:hidden">{product.name}</p>
-        <p className="text-sm font-medium text-ink max-lg:sr-only lg:rounded-lg lg:bg-olive/10 lg:px-3 lg:py-1.5">
+        <p className="text-sm font-semibold text-ink max-lg:sr-only lg:rounded-lg lg:bg-olive/10 lg:px-3 lg:py-1.5">
           {label}
         </p>
         <p

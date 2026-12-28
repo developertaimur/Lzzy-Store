@@ -31,14 +31,14 @@ export default function ContactPage() {
             href={whatsappLink("Hi Lzzy Tech! I have a question:")}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 rounded-card bg-charcoal p-5 text-ivory transition-colors hover:bg-charcoal-2 sm:p-6"
+            className="flex items-center gap-4 rounded-card bg-charcoal p-5 text-white transition-colors hover:bg-charcoal-2 sm:p-6"
           >
             <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-pill bg-[#1C7A45] text-white">
               <WhatsAppIcon className="h-6 w-6" />
             </span>
             <span>
               <span className="block font-display text-lg font-bold">Chat on WhatsApp</span>
-              <span className="block text-sm text-ivory-muted">{CONTACT.whatsappDisplay} · fastest reply</span>
+              <span className="block text-sm text-white">{CONTACT.whatsappDisplay} · fastest reply</span>
             </span>
             <span className="sr-only">(opens WhatsApp)</span>
           </a>
@@ -67,7 +67,7 @@ export default function ContactPage() {
             </ContactRow>
           </ul>
 
-          <p className="mt-6 text-sm text-muted">
+          <p className="mt-6 text-sm">
             Looking for delivery times or returns? See our{" "}
             <Link href="/shipping" className="link-underline">
               shipping policy

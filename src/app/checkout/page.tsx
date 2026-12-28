@@ -16,7 +16,7 @@ export default function CheckoutPage() {
       <Breadcrumbs items={[{ label: "Cart", href: "/cart" }, { label: "Checkout" }]} />
       <div className="mb-6 mt-4 flex flex-wrap items-end justify-between gap-3 lg:mb-10">
         <h1 className="text-2xl sm:text-3xl">Checkout</h1>
-        <p className="flex items-center gap-1.5 text-sm text-muted">
+        <p className="flex items-center gap-1.5 text-sm font-semibold">
           <Lock aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
           Bank transfer only
         </p>

@@ -74,13 +74,13 @@ export function Countdown({
             key={label}
             className={cn(
               "flex min-w-[3.75rem] flex-col items-center rounded-card px-2 py-2.5",
-              onDark ? "bg-charcoal-2 text-ivory" : "bg-surface text-ink",
+              onDark ? "bg-charcoal-2 text-white" : "border border-line bg-surface text-ink",
             )}
           >
             <span className="font-display text-xl font-bold tabular-nums leading-none">
               {value === undefined ? "--" : pad(value)}
             </span>
-            <span className={cn("mt-1.5 text-[11px] uppercase tracking-eyebrow", onDark ? "text-ivory-muted" : "text-muted")}>
+            <span className={cn("mt-1.5 text-[11px] uppercase tracking-eyebrow", onDark ? "text-white" : "text-muted")}>
               {label}
             </span>
           </li>

@@ -19,7 +19,7 @@ export default async function NotFound() {
           404
         </p>
         <h1 className="mt-4 text-2xl sm:text-3xl">This page is not on our shelves</h1>
-        <p className="mt-3 max-w-md text-muted">
+        <p className="mt-3 max-w-md">
           The link may be old or mistyped. Try a search, or start from one of these.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">

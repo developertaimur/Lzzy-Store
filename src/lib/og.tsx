@@ -10,8 +10,8 @@ export const OG_ALT = "Lzzy Tech — Your Setup. Your Standard.";
 const COLORS = {
   charcoal: "#252724",
   line: "#3a3c37",
-  ivory: "#F5F3EE",
-  muted: "#A3A59B",
+  white: "#FFFFFF", // all text on the Graphite card (R4)
+  ivory: "#F5F3EE", // logo only: the dark logo keeps its colours
   olive: "#8E9370",
 };
 
@@ -39,7 +39,7 @@ export function OgFrame({ children, footer }: { children: ReactNode; footer: str
         justifyContent: "space-between",
         position: "relative",
         backgroundColor: COLORS.charcoal,
-        color: COLORS.ivory,
+        color: COLORS.white,
         padding: "64px 72px",
         fontFamily: "sans-serif",
       }}
@@ -49,7 +49,7 @@ export function OgFrame({ children, footer }: { children: ReactNode; footer: str
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
         <Mark size={56} />
-        <div style={{ display: "flex", fontSize: 34, letterSpacing: -1 }}>
+        <div style={{ display: "flex", fontSize: 34, letterSpacing: -1, color: COLORS.ivory }}>
           <span>Lzzy</span>
           <span style={{ color: COLORS.olive, marginLeft: 8 }}>Tech</span>
         </div>
@@ -61,7 +61,7 @@ export function OgFrame({ children, footer }: { children: ReactNode; footer: str
           borderTop: `2px solid ${COLORS.line}`,
           paddingTop: 24,
           fontSize: 24,
-          color: COLORS.muted,
+          color: COLORS.white,
         }}
       >
         {footer}

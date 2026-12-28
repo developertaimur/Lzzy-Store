@@ -21,22 +21,22 @@ export function CartView() {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]" aria-busy="true" aria-label="Loading cart">
         <div className="space-y-4">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-28 animate-pulse rounded-card bg-surface" />
+            <div key={i} className="h-28 animate-pulse rounded-card bg-surface-2" />
           ))}
         </div>
-        <div className="h-64 animate-pulse rounded-card bg-surface" />
+        <div className="h-64 animate-pulse rounded-card bg-surface-2" />
       </div>
     );
   }
 
   if (cart.lines.length === 0) {
     return (
-      <div className="rounded-card bg-surface px-6 py-16 text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-pill bg-bg text-muted">
+      <div className="rounded-card border border-line bg-surface px-6 py-16 text-center">
+        <span className="mx-auto flex size-16 items-center justify-center rounded-pill bg-surface-2 text-ink">
           <ShoppingBag aria-hidden="true" className="h-7 w-7" strokeWidth={1.5} />
         </span>
         <p className="mt-4 font-display text-xl font-bold">Your cart is empty</p>
-        <p className="mx-auto mt-2 max-w-sm text-muted">Find something that makes your desk feel like yours.</p>
+        <p className="mx-auto mt-2 max-w-sm">Find something that makes your desk feel like yours.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href="/shop" className="btn btn-primary">
             Shop all products
@@ -58,7 +58,7 @@ export function CartView() {
             <CartLineRow key={line.product.id} line={line} />
           ))}
         </ul>
-        <Link href="/shop" className="mt-6 inline-flex min-h-tap items-center gap-2 text-sm font-medium link-underline">
+        <Link href="/shop" className="mt-6 inline-flex min-h-tap items-center gap-2 text-sm font-semibold link-underline">
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           Continue shopping
         </Link>
@@ -96,7 +96,7 @@ export function CartView() {
             Order on WhatsApp
             <span className="sr-only">(opens WhatsApp)</span>
           </a>
-          <ul className="mt-6 space-y-3 border-t border-line pt-5 text-sm text-muted">
+          <ul className="mt-6 space-y-3 border-t border-line pt-5 text-sm">
             <li className="flex gap-3">
               <Truck aria-hidden="true" className="h-5 w-5 shrink-0 text-olive" strokeWidth={1.5} />
               Delivery in {SHIPPING.deliveryDays} anywhere in Pakistan.

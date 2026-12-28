@@ -152,7 +152,7 @@ export function SearchOverlay() {
                         <Link
                           href={`/product/${product.slug}`}
                           onClick={close}
-                          className="flex min-h-tap items-center gap-3 rounded-card p-2 transition-colors hover:bg-surface"
+                          className="flex min-h-tap items-center gap-3 rounded-card p-2 transition-colors hover:bg-surface-2"
                         >
                           <span className="relative aspect-square w-14 shrink-0 overflow-hidden rounded-md">
                             <ProductImage
@@ -163,7 +163,7 @@ export function SearchOverlay() {
                             />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-medium text-ink">{product.name}</span>
+                            <span className="block truncate text-sm font-semibold text-ink">{product.name}</span>
                             <span className="block truncate text-xs text-muted">
                               {product.brands[0]?.name} · {product.categories[0]?.name}
                             </span>
@@ -176,14 +176,14 @@ export function SearchOverlay() {
                   <button
                     type="button"
                     onClick={() => go(query)}
-                    className="mt-4 inline-flex min-h-tap items-center gap-2 text-sm font-medium text-ink link-underline"
+                    className="mt-4 inline-flex min-h-tap items-center gap-2 text-sm font-semibold link-underline"
                   >
                     See all results for “{shown.term}”
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </>
               ) : (
-                <p className="text-sm text-muted">
+                <p className="text-sm">
                   No products match “{shown.term}”. Try a product name like Keychron K2 or a type like “headset”.
                 </p>
               )}

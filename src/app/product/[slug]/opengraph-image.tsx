@@ -36,7 +36,7 @@ export default async function ProductOgImage({ params }: { params: Promise<{ slu
           <div style={{ display: "flex", alignItems: "baseline", gap: 22, marginTop: 34 }}>
             <span style={{ fontSize: 56 }}>{formatPKR(getPrice(product))}</span>
             {sale && (
-              <span style={{ fontSize: 32, color: OG_COLORS.muted, textDecoration: "line-through" }}>
+              <span style={{ fontSize: 32, color: OG_COLORS.white, textDecoration: "line-through" }}>
                 {formatPKR(getRegularPrice(product))}
               </span>
             )}

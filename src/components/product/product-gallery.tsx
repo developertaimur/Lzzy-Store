@@ -103,7 +103,7 @@ export function ProductGallery({ images, name, category }: GalleryProps) {
 
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-pill bg-bg/90 px-3 py-1.5 text-xs font-medium text-ink tabular-nums"
+          className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-pill bg-bg/90 px-3 py-1.5 text-xs font-semibold text-ink tabular-nums"
         >
           <Expand className="h-3.5 w-3.5" strokeWidth={1.75} />
           {active + 1} / {images.length}
@@ -221,12 +221,12 @@ function Lightbox({
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
         className={cn(
-          "absolute inset-0 flex flex-col bg-charcoal text-ivory duration-300",
+          "absolute inset-0 flex flex-col bg-charcoal text-white duration-300",
           open ? "visible opacity-100 transition-opacity" : "invisible opacity-0 transition-[opacity,visibility]",
         )}
       >
         <div className="flex shrink-0 items-center justify-between px-4 py-3">
-          <p className="text-sm text-ivory-muted tabular-nums" aria-live="polite">
+          <p className="text-sm font-semibold text-white tabular-nums" aria-live="polite">
             {current + 1} / {count}
           </p>
           <button
@@ -234,7 +234,7 @@ function Lightbox({
             type="button"
             onClick={onClose}
             aria-label="Close full screen image"
-            className="inline-flex size-tap items-center justify-center rounded-pill text-ivory hover:bg-ivory/10"
+            className="inline-flex size-tap items-center justify-center rounded-pill text-white hover:bg-white/10"
           >
             <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
           </button>
@@ -259,7 +259,7 @@ function Lightbox({
                 type="button"
                 onClick={prev}
                 aria-label="Previous image"
-                className="absolute left-2 top-1/2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-pill bg-charcoal-2 text-ivory hover:bg-charcoal-line sm:left-6"
+                className="absolute left-2 top-1/2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-pill bg-charcoal-2 text-white hover:bg-charcoal-line sm:left-6"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -267,7 +267,7 @@ function Lightbox({
                 type="button"
                 onClick={next}
                 aria-label="Next image"
-                className="absolute right-2 top-1/2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-pill bg-charcoal-2 text-ivory hover:bg-charcoal-line sm:right-6"
+                className="absolute right-2 top-1/2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-pill bg-charcoal-2 text-white hover:bg-charcoal-line sm:right-6"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>

@@ -86,7 +86,7 @@ export function ContactForm() {
       <div ref={doneRef} tabIndex={-1} role="status" className="rounded-card border border-line p-5 outline-none sm:p-8">
         <CheckCircle2 aria-hidden="true" className="h-8 w-8 text-success" strokeWidth={1.5} />
         <h2 className="mt-4 text-xl">Thanks, {sent.name.split(" ")[0]}. Message received.</h2>
-        <p className="mt-2 text-muted">
+        <p className="mt-2">
           We reply within working hours, usually the same day, by {sent.phone ? "WhatsApp or phone" : "email"}.
           Need an answer sooner? Send the same message on WhatsApp.
         </p>
@@ -223,9 +223,9 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold">
         {label}
-        {optional && <span className="ml-1 font-normal text-muted">(optional)</span>}
+        {optional && <span className="ml-1 font-medium text-muted">(optional)</span>}
       </label>
       {children}
       {error ? (

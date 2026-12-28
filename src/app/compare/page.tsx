@@ -29,7 +29,7 @@ export default async function ComparePage({ searchParams }: Props) {
       <Breadcrumbs items={[{ label: "Compare" }]} />
       <header className="mb-6 mt-4 lg:mb-8">
         <h1 className="text-2xl sm:text-3xl">Compare products</h1>
-        <p className="mt-2 max-w-xl text-muted">
+        <p className="mt-2 max-w-xl">
           Choose a category, then add 2 to {COMPARE_MAX} in-stock products to compare their prices and specifications
           side by side.
         </p>

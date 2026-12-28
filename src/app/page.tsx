@@ -83,7 +83,7 @@ export default async function HomePage() {
         title="Featured this week"
         products={featured.items.filter((p) => p.featured).slice(0, 8)}
         action={
-          <Link href="/shop" className="inline-flex min-h-tap items-center gap-1.5 text-sm font-medium link-underline">
+          <Link href="/shop" className="inline-flex min-h-tap items-center gap-1.5 text-sm font-semibold link-underline">
             Shop all
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
@@ -95,7 +95,7 @@ export default async function HomePage() {
           <h2 id="home-categories" className="text-xl lg:text-2xl">
             Shop by category
           </h2>
-          <Link href="/categories" className="inline-flex min-h-tap items-center gap-1.5 text-sm font-medium link-underline">
+          <Link href="/categories" className="inline-flex min-h-tap items-center gap-1.5 text-sm font-semibold link-underline">
             All categories
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
@@ -119,7 +119,7 @@ export default async function HomePage() {
         title="New arrivals"
         products={newest.items}
         action={
-          <Link href="/shop?sort=newest" className="inline-flex min-h-tap items-center gap-1.5 text-sm font-medium link-underline">
+          <Link href="/shop?sort=newest" className="inline-flex min-h-tap items-center gap-1.5 text-sm font-semibold link-underline">
             See what is new
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>

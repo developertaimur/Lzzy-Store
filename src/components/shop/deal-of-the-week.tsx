@@ -22,20 +22,20 @@ export function DealOfTheWeek({
   const Heading = headingLevel;
   const shortText = product.short_description.replace(/<[^>]+>/g, "");
   return (
-    <section aria-labelledby="deal-heading" className="overflow-hidden rounded-card bg-charcoal text-ivory">
+    <section aria-labelledby="deal-heading" className="overflow-hidden rounded-card bg-charcoal text-white">
       <div className="grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
         <div className="order-2 lg:order-1">
           <p className="eyebrow text-olive-on-dark">Deal of the week · −{discountPercent(product)}%</p>
-          <Heading id="deal-heading" className="mt-3 text-xl text-ivory sm:text-2xl lg:text-3xl">
+          <Heading id="deal-heading" className="mt-3 text-xl text-white sm:text-2xl lg:text-3xl">
             {product.name}
           </Heading>
-          <p className="mt-3 max-w-lg text-sm text-ivory-muted sm:text-base">{shortText}</p>
+          <p className="mt-3 max-w-lg text-sm text-white sm:text-base">{shortText}</p>
           <p className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="price text-2xl text-ivory lg:text-3xl">
+            <span className="price text-2xl text-white lg:text-3xl">
               <span className="sr-only">Deal price </span>
               {formatPKR(getPrice(product))}
             </span>
-            <s className="text-base tabular-nums text-ivory-muted">
+            <s className="text-base tabular-nums text-white">
               <span className="sr-only">Regular price </span>
               {formatPKR(getRegularPrice(product))}
             </s>
@@ -43,16 +43,16 @@ export function DealOfTheWeek({
               You save {formatPKR(savingAmount(product))}
             </span>
           </p>
-          <p className="mt-6 text-xs uppercase tracking-eyebrow text-ivory-muted">Ends Sunday midnight</p>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-eyebrow text-white">Ends Sunday midnight</p>
           <Countdown deadline={product.date_on_sale_to} onDark className="mt-2" />
-          <p className="mt-4 text-sm text-ivory-muted">{stockLabel(product)}</p>
+          <p className="mt-4 text-sm font-semibold text-white">{stockLabel(product)}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={`/product/${product.slug}`} className="btn btn-on-dark">
               Shop the deal
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
             {showAllDealsLink && (
-              <Link href="/deals" className="btn border border-ivory/25 text-ivory hover:border-ivory">
+              <Link href="/deals" className="btn border border-white/40 text-white hover:border-white">
                 All deals
               </Link>
             )}

@@ -6,17 +6,20 @@
 /*
  * Lzzy Tech design tokens.
  * Theme-dependent colors are CSS variables; the dark theme only swaps them.
+ * Light theme follows the client palette (Revision 4): Graphite #252724, Pure White #FFFFFF,
+ * Muted Olive #7B8065, Stone Gray #E6E3DB, Secondary Gray #777970. No warm ivory surfaces.
  * WordPress: copy this block into the theme stylesheet (or theme.json); see WORDPRESS-NOTES.md.
  */
 :root {
-  --lz-bg: #ffffff;
-  --lz-surface: #f5f3ee; /* warm ivory */
-  --lz-surface-2: #efeee8;
-  --lz-ink: #252724; /* charcoal */
-  --lz-muted: #6e7068;
-  --lz-line: #e6e3db;
-  --lz-olive: #686c4d; /* AA for small text on white and ivory (brand olive #767A5A darkened) */
+  --lz-bg: #ffffff; /* Pure White: page */
+  --lz-surface: #ffffff; /* Pure White: cards, forms, image tiles, light bands */
+  --lz-surface-2: #e6e3db; /* Stone Gray: small fills only (loading shapes, hover, chips, bar tracks) */
+  --lz-ink: #252724; /* Graphite: all main text on white */
+  --lz-muted: #6e7068; /* supporting text only. Secondary Gray #777970 is 4.4:1 on white; this is 5.0:1 (AA) */
+  --lz-line: #e6e3db; /* Stone Gray: borders and dividers */
+  --lz-olive: #74795e; /* Muted Olive #7B8065, darkened a touch for 4.5:1 with white labels and as link text (AA) */
   --lz-olive-ink: #ffffff;
+  --lz-logo-olive: #686c4d; /* logo only: the logo keeps its colours */
   --lz-sale: #9a4a3a; /* muted brick */
   --lz-success: #4f6b45;
   --lz-header-h: 64px;
@@ -32,6 +35,7 @@
   --lz-line: #3a3c37;
   --lz-olive: #8e9370;
   --lz-olive-ink: #1a1b19;
+  --lz-logo-olive: #8e9370;
   --lz-sale: #cc7c69;
   --lz-success: #8ba57f;
   color-scheme: dark;
@@ -53,6 +57,7 @@
   --color-line: var(--lz-line);
   --color-olive: var(--lz-olive);
   --color-olive-ink: var(--lz-olive-ink);
+  --color-logo-olive: var(--lz-logo-olive);
   --color-sale: var(--lz-sale);
   --color-success: var(--lz-success);
 
@@ -61,13 +66,14 @@
 }
 
 @theme {
-  /* Fixed colors for charcoal sections (hero, footer, deal banner): identical in both themes. */
-  --color-charcoal: #252724;
-  --color-charcoal-2: #2e302c;
-  --color-charcoal-line: #3a3c37;
-  --color-ivory: #f5f3ee;
-  --color-ivory-muted: #a3a59b;
-  --color-olive-on-dark: #9a9f7b; /* AA for small text on charcoal-2 */
+  /* Fixed colors for charcoal (Graphite) sections: hero, footer, setup bundle, reviews, deal banner.
+     Identical in both themes. All text on them is Pure White (text-white). */
+  --color-charcoal: #252724; /* Graphite */
+  --color-charcoal-2: #2e302c; /* slightly lighter Graphite for cards on charcoal sections */
+  --color-charcoal-line: #3a3c37; /* subtle dividers on charcoal */
+  --color-ivory: #f5f3ee; /* logo on charcoal only (the logo keeps its colours); never for text */
+  --color-olive-on-dark: #9a9f7b; /* olive accents (eyebrows, icons) on charcoal; AA on charcoal-2 */
+  --color-olive-fill: #74795e; /* Muted Olive buttons and checkboxes on charcoal, with white text */
 
   /* Type scale from the brand spec: 14 / 16 / 18 / 24 / 32 / 48 / 72 (+12 for micro labels). */
   --text-*: initial;
@@ -134,6 +140,9 @@
     background-color: var(--lz-bg);
     color: var(--lz-ink);
     font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+    /* Medium is the lightest weight on the site (client brief, R4): body copy, descriptions, filters,
+       form fields, product meta and footer links. Emphasis steps up to semibold, headings to bold. */
+    font-weight: 500;
   }
 
   h1,
@@ -194,26 +203,25 @@
   .btn {
     @apply inline-flex min-h-tap items-center justify-center gap-2 rounded-pill px-6 font-display text-sm font-bold transition-[background-color,color,border-color,box-shadow] duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-50;
   }
+  /* Primary actions are Muted Olive with white labels; hover turns Graphite. */
   .btn-primary {
-    @apply bg-ink text-bg hover:bg-olive hover:text-olive-ink;
-  }
-  .btn-olive {
     @apply bg-olive text-olive-ink hover:bg-ink hover:text-bg;
   }
   .btn-outline {
     @apply border border-ink/20 bg-transparent text-ink hover:border-ink;
   }
-  /* For charcoal sections; identical in both themes. */
+  /* Primary action on charcoal sections: the same Muted Olive in both themes; hover turns white. */
   .btn-on-dark {
-    @apply bg-ivory text-charcoal hover:bg-olive-on-dark;
+    @apply bg-olive-fill text-white hover:bg-white hover:text-charcoal;
   }
 
   .icon-btn {
     @apply relative inline-flex size-tap items-center justify-center rounded-pill text-ink transition-colors duration-200 hover:bg-ink/5;
   }
 
+  /* Text links are Muted Olive (R4). */
   .link-underline {
-    @apply underline decoration-ink/25 decoration-1 underline-offset-4 transition-colors hover:decoration-olive;
+    @apply text-olive underline decoration-olive/40 decoration-1 underline-offset-4 transition-colors hover:decoration-olive;
   }
 
   .price {
@@ -320,7 +328,7 @@
   background: var(--lz-olive);
 }
 .prose-lz strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Order success check mark: circle then tick draw in. */
@@ -388,8 +396,10 @@
   margin-top: 0.6em;
 }
 .prose-lz a {
+  color: var(--lz-olive);
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--lz-ink) 30%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--lz-olive) 40%, transparent);
   text-underline-offset: 4px;
 }
 .prose-lz a:hover {

@@ -18,7 +18,7 @@ export function ProductBadges({ product, className }: { product: BadgeProduct; c
         off > 0 && <span className="rounded-pill bg-sale px-2.5 py-1 text-xs font-bold text-bg tabular-nums">−{off}%</span>
       )}
       {stock === "low" && (
-        <span className="rounded-pill bg-bg/90 px-2.5 py-1 text-xs font-medium text-ink">
+        <span className="rounded-pill bg-bg/90 px-2.5 py-1 text-xs font-semibold text-ink">
           Only {product.stock_quantity} left
         </span>
       )}

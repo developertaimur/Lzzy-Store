@@ -104,20 +104,20 @@ export function CheckoutView() {
   if (!cart.ready) {
     return (
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px]" aria-busy="true" aria-label="Loading checkout">
-        <div className="h-96 animate-pulse rounded-card bg-surface" />
-        <div className="h-72 animate-pulse rounded-card bg-surface" />
+        <div className="h-96 animate-pulse rounded-card bg-surface-2" />
+        <div className="h-72 animate-pulse rounded-card bg-surface-2" />
       </div>
     );
   }
 
   if (cart.lines.length === 0 && !placing) {
     return (
-      <div className="rounded-card bg-surface px-6 py-16 text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-pill bg-bg text-muted">
+      <div className="rounded-card border border-line bg-surface px-6 py-16 text-center">
+        <span className="mx-auto flex size-16 items-center justify-center rounded-pill bg-surface-2 text-ink">
           <ShoppingBag aria-hidden="true" className="h-7 w-7" strokeWidth={1.5} />
         </span>
         <p className="mt-4 font-display text-xl font-bold">Your cart is empty</p>
-        <p className="mx-auto mt-2 max-w-sm text-muted">Add something to your cart to check out.</p>
+        <p className="mx-auto mt-2 max-w-sm">Add something to your cart to check out.</p>
         <Link href="/shop" className="btn btn-primary mt-6">
           Shop all products
         </Link>
@@ -288,7 +288,7 @@ export function CheckoutView() {
                 <Landmark aria-hidden="true" className="h-5 w-5 text-olive" strokeWidth={1.5} />
                 {PAYMENT.title}
               </span>
-              <span className="mt-1 block text-sm text-muted">{PAYMENT.description}</span>
+              <span className="mt-1 block text-sm">{PAYMENT.description}</span>
             </label>
           </div>
         </Section>
@@ -310,7 +310,7 @@ export function CheckoutView() {
               aria-controls={summaryId}
               className="flex min-h-14 w-full items-center justify-between gap-3 px-4 text-left lg:hidden"
             >
-              <span className="flex items-center gap-2 text-sm font-medium">
+              <span className="flex items-center gap-2 text-sm font-semibold">
                 <ShoppingBag aria-hidden="true" className="h-4.5 w-4.5" strokeWidth={1.75} />
                 {summaryOpen ? "Hide" : "Show"} order summary
                 <ChevronDown
@@ -345,7 +345,7 @@ export function CheckoutView() {
                 ))}
               </ul>
               <CartTotals subtotal={cart.subtotal} total={cart.total} className="mt-3 border-t border-line pt-4" />
-              <Link href="/cart" className="mt-3 inline-flex min-h-tap items-center text-sm font-medium link-underline">
+              <Link href="/cart" className="mt-3 inline-flex min-h-tap items-center text-sm font-semibold link-underline">
                 Edit cart
               </Link>
             </div>
@@ -382,8 +382,8 @@ export function CheckoutView() {
             {placing ? "Placing your order…" : "Place order · Bank transfer"}
           </button>
           <div id="place-order-help" className="space-y-1 text-center text-xs">
-            {!acknowledged && <p className="font-medium text-sale">Tick the box above to place your order.</p>}
-            <p className="text-muted">You&apos;ll get bank details + a WhatsApp link to send your receipt next.</p>
+            {!acknowledged && <p className="font-semibold text-sale">Tick the box above to place your order.</p>}
+            <p>You&apos;ll get bank details + a WhatsApp link to send your receipt next.</p>
           </div>
           <p className="text-center text-xs text-muted">
             By placing your order you agree to our{" "}
@@ -446,9 +446,9 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold">
         {label}
-        {optional && <span className="ml-1 font-normal text-muted">(optional)</span>}
+        {optional && <span className="ml-1 font-medium text-muted">(optional)</span>}
       </label>
       {children}
       {error ? (

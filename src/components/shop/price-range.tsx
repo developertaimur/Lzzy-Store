@@ -118,7 +118,7 @@ export function PriceRange({ bounds, min, max, onCommit }: PriceRangeProps) {
       </div>
       <div className="mt-2 grid grid-cols-2 gap-3">
         <div>
-          <label htmlFor={`${id}-min`} className="text-xs text-muted">
+          <label htmlFor={`${id}-min`} className="text-xs font-semibold">
             Min (Rs)
           </label>
           <input
@@ -133,7 +133,7 @@ export function PriceRange({ bounds, min, max, onCommit }: PriceRangeProps) {
           />
         </div>
         <div>
-          <label htmlFor={`${id}-max`} className="text-xs text-muted">
+          <label htmlFor={`${id}-max`} className="text-xs font-semibold">
             Max (Rs)
           </label>
           <input

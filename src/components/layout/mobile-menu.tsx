@@ -88,7 +88,7 @@ export function MobileMenu() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="flex min-h-tap items-center rounded-card bg-surface px-4 text-sm font-medium text-ink"
+                  className="flex min-h-tap items-center rounded-card border border-line bg-surface px-4 text-sm font-semibold text-ink"
                 >
                   {link.label}
                 </Link>
@@ -99,18 +99,18 @@ export function MobileMenu() {
 
         <div className="shrink-0 space-y-3 border-t border-line px-4 py-4">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-muted">Theme</span>
+            <span className="text-sm font-semibold">Theme</span>
             <ThemeToggle className="icon-btn border border-line" />
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-olive px-4">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-primary px-4">
               <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
             </a>
             <a href={CONTACT.phoneHref} className="btn btn-outline px-4">
               <Phone className="h-4 w-4" aria-hidden="true" /> Call us
             </a>
           </div>
-          <p className="text-xs text-muted">
+          <p className="text-xs">
             Pay by bank transfer · Delivery in {SHIPPING.deliveryDays}
           </p>
         </div>
@@ -152,7 +152,7 @@ function MenuGroup({ label, links, pathname }: { label: string; links: NavLink[]
               <Link
                 href={link.href}
                 aria-current={current ? "page" : undefined}
-                className={cn("flex min-h-tap items-center pl-4 text-base font-medium", current ? "text-olive" : "text-ink")}
+                className={cn("flex min-h-tap items-center pl-4 text-base font-semibold", current ? "text-olive" : "text-ink")}
               >
                 {link.label}
               </Link>

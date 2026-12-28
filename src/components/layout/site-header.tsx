@@ -48,7 +48,8 @@ function CartButton() {
   );
 }
 
-const navItemClass = "relative inline-flex min-h-tap items-center rounded-pill px-4 text-sm font-medium transition-colors";
+/** Nav items: Graphite, semibold; the current page is Muted Olive with an olive underline (R4). */
+const navItemClass = "relative inline-flex min-h-tap items-center rounded-pill px-4 text-sm font-semibold transition-colors";
 
 /**
  * "Support" dropdown (disclosure pattern: a button plus a list of links). Opens on hover with a mouse and on
@@ -114,7 +115,7 @@ function NavDropdown({ label, links, pathname }: { label: string; links: NavLink
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setState(mode === "click" ? null : { mode: "click", path: pathname })}
-        className={cn(navItemClass, "gap-1", active || open ? "text-ink" : "text-muted hover:text-ink")}
+        className={cn(navItemClass, "gap-1", active ? "text-olive" : "text-ink hover:text-olive")}
       >
         {label}
         <ChevronDown
@@ -122,7 +123,7 @@ function NavDropdown({ label, links, pathname }: { label: string; links: NavLink
           className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")}
           strokeWidth={1.75}
         />
-        {active && <span aria-hidden="true" className="absolute inset-x-4 bottom-2 h-px bg-olive" />}
+        {active && <span aria-hidden="true" className="absolute inset-x-4 bottom-2 h-0.5 rounded-pill bg-olive" />}
       </button>
       {/* pt-2 bridges the gap so the pointer can travel from the button to the list. */}
       <div
@@ -142,7 +143,7 @@ function NavDropdown({ label, links, pathname }: { label: string; links: NavLink
                   aria-current={current ? "page" : undefined}
                   onClick={() => setState(null)}
                   className={cn(
-                    "flex min-h-tap items-center rounded-[10px] px-3 text-sm font-medium transition-colors hover:bg-surface",
+                    "flex min-h-tap items-center rounded-[10px] px-3 text-sm font-semibold transition-colors hover:bg-surface-2",
                     current ? "text-olive" : "text-ink",
                   )}
                 >
@@ -253,12 +254,12 @@ export function SiteHeader() {
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={cn(navItemClass, active ? "text-ink" : "text-muted hover:text-ink")}
+                    className={cn(navItemClass, active ? "text-olive" : "text-ink hover:text-olive")}
                   >
                     {link.label}
                     {link.href === "/compare" && <CompareCount />}
                     {active && (
-                      <span aria-hidden="true" className="absolute inset-x-4 bottom-2 h-px bg-olive" />
+                      <span aria-hidden="true" className="absolute inset-x-4 bottom-2 h-0.5 rounded-pill bg-olive" />
                     )}
                   </Link>
                 </li>

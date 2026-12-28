@@ -26,7 +26,7 @@ export function CategoryTile({ category, priority = false }: { category: WooCate
           {category.count} {category.count === 1 ? "product" : "products"}
         </span>
       </div>
-      <p className="mt-1 hidden text-sm text-muted sm:line-clamp-2">{category.description}</p>
+      <p className="mt-1 hidden text-sm sm:line-clamp-2">{category.description}</p>
     </Link>
   );
 }

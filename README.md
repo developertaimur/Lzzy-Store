@@ -50,10 +50,15 @@ npm run dev        # http://localhost:3000
 
 - Theme colors are CSS variables (`--lz-*`) in `src/app/globals.css`, exposed to Tailwind 4 through `@theme` as
   `bg`, `surface`, `surface-2`, `ink`, `muted`, `line`, `olive`, `olive-ink`, `sale`, `success`. The dark theme swaps the
-  variables under `.dark`. Charcoal sections (hero, footer, deal banner) use fixed `charcoal` / `ivory` colors.
+  variables under `.dark`. Light theme (client revision 4): Graphite `#252724` text, Pure White pages, cards and
+  image tiles, Stone Gray `#E6E3DB` borders (`line`) and small fills (`surface-2`), Muted Olive for primary buttons,
+  links and selected states. Graphite sections (hero, category hero, setup bundle, reviews, footer, announcement bar)
+  use fixed `charcoal` colors with white text; `ivory` is kept for the logo only.
+- Type weights: body text is medium (500, set on `body`); labels, product names, nav and key figures are semibold;
+  headings, prices and buttons are bold.
 - Type: Manrope (headings) and DM Sans (body). `text-sm … text-4xl` = 14 / 16 / 18 / 24 / 32 / 48 / 72; `text-xs` = 12.
 - Shapes: `rounded-card` (14px), `rounded-pill`, 1px `line` borders, `shadow-soft` on hover only.
-- Buttons: `btn` plus `btn-primary`, `btn-olive`, `btn-outline` or `btn-on-dark`.
+- Buttons: `btn` plus `btn-primary` (Muted Olive), `btn-outline` or `btn-on-dark` (Muted Olive on Graphite sections).
 
 ## Demo guide
 
@@ -165,7 +170,10 @@ stop, focus kept inside drawers and returned on Escape). No console errors or hy
 Revision 2 (compare, pagination, empty states, PC categories) was checked with axe-core (WCAG 2.1 AA, light and
 dark, desktop and 375px) and for sideways scroll at 375, 1024, 1280 and 1440px with four products in the comparison.
 Revision 3 (phone wishlist, lightbox, comparison layout, 8 categories) was checked the same way at 375, 390, 768,
-1024, 1280 and 1440px. The Lighthouse table above was measured before revision 2.
+1024, 1280 and 1440px. Revision 4 (white and Graphite colours, heavier type) was checked with an audit of the
+colour and weight of every visible text element on 27 page views, axe-core in light and dark on 25 page views plus
+the lightbox, mobile menu, search, cart drawer and toast, and for sideways scroll on 14 routes at the same six
+widths. The Lighthouse table above was measured before revision 2.
 
 ## Handover test checklist
 

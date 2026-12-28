@@ -23,20 +23,20 @@ export function Breadcrumbs({ items, className, onDark = false }: { items: Crumb
                     className={cn(
                       // The ::after extends the tap area to 44px tall without changing the layout.
                       "relative rounded-sm py-1 transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-2",
-                      onDark ? "text-ivory-muted hover:text-ivory" : "text-muted hover:text-ink",
+                      onDark ? "text-white decoration-olive-on-dark underline-offset-4 hover:underline" : "text-muted hover:text-ink",
                     )}
                   >
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span aria-current={last ? "page" : undefined} className={cn("truncate py-1", onDark ? "text-ivory" : "text-ink")}>
+                  <span aria-current={last ? "page" : undefined} className={cn("truncate py-1 font-semibold", onDark ? "text-white" : "text-ink")}>
                     {crumb.label}
                   </span>
                 )}
                 {!last && (
                   <ChevronRight
                     aria-hidden="true"
-                    className={cn("h-3.5 w-3.5 shrink-0", onDark ? "text-ivory-muted" : "text-muted")}
+                    className={cn("h-3.5 w-3.5 shrink-0", onDark ? "text-white" : "text-muted")}
                   />
                 )}
               </li>

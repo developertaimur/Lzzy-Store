@@ -26,21 +26,21 @@ export const StockAlert = forwardRef<HTMLDivElement, { issues: StockIssue[]; onA
         <ul className="mt-2 space-y-1.5 text-ink">
           {issues.map((issue) => (
             <li key={issue.productId} className="flex flex-wrap gap-x-2">
-              <span className="font-medium">{issue.name}:</span>
+              <span className="font-semibold">{issue.name}:</span>
               {issue.available === 0 ? (
                 <span>
-                  now <span className="font-medium text-sale">sold out</span>, will be removed
+                  now <span className="font-semibold text-sale">sold out</span>, will be removed
                 </span>
               ) : (
                 <span>
                   you had <s className="tabular-nums">{issue.requested}</s>, only{" "}
-                  <span className="font-medium tabular-nums text-sale">{issue.available}</span> left
+                  <span className="font-semibold tabular-nums text-sale">{issue.available}</span> left
                 </span>
               )}
             </li>
           ))}
         </ul>
-        {blocking && <p className="mt-2 text-muted">Please accept the changes before placing your order.</p>}
+        {blocking && <p className="mt-2">Please accept the changes before placing your order.</p>}
         <button type="button" onClick={onAccept} className="btn btn-primary mt-3 w-full sm:w-auto">
           Update my cart
         </button>

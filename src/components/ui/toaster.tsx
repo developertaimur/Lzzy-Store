@@ -22,7 +22,7 @@ export function Toaster() {
         return (
           <div
             key={t.id}
-            className="lz-toast pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-card bg-charcoal py-2 pl-4 pr-2 text-sm text-ivory shadow-soft"
+            className="lz-toast pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-card bg-charcoal py-2 pl-4 pr-2 text-sm text-white shadow-soft"
           >
             {t.tone !== "default" && (
               <Icon
@@ -56,7 +56,7 @@ export function Toaster() {
             <button
               type="button"
               onClick={() => dismiss(t.id)}
-              className="inline-flex size-tap shrink-0 items-center justify-center rounded-pill text-ivory-muted hover:text-ivory"
+              className="inline-flex size-tap shrink-0 items-center justify-center rounded-pill text-white hover:bg-white/10"
               aria-label="Dismiss message"
             >
               <X className="h-4 w-4" aria-hidden="true" />

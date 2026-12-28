@@ -38,7 +38,7 @@ export function BuyBox({ product, warranty, category }: { product: BuyBoxProduct
 
   return (
     <div className="mt-6">
-      <p className="flex items-center gap-2 text-sm font-medium" aria-live="polite">
+      <p className="flex items-center gap-2 text-sm font-semibold" aria-live="polite">
         <span
           aria-hidden="true"
           className={cn(
@@ -123,8 +123,8 @@ function InfoRow({ icon, title, children }: { icon: React.ReactNode; title: stri
         {icon}
       </span>
       <span>
-        <span className="block font-medium text-ink">{title}</span>
-        <span className="mt-0.5 block text-muted">{children}</span>
+        <span className="block font-semibold text-ink">{title}</span>
+        <span className="mt-0.5 block">{children}</span>
       </span>
     </li>
   );

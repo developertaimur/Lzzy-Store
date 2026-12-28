@@ -138,7 +138,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       ref={rootRef}
       aria-roledescription="carousel"
       aria-label="Featured"
-      className="relative overflow-hidden bg-charcoal text-ivory"
+      className="relative overflow-hidden bg-charcoal text-white"
       data-anim="parallax"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -174,11 +174,11 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                   </p>
                   <h2
                     data-hero-title
-                    className="mt-4 max-w-[14ch] text-[2.5rem] leading-[1.05] tracking-tightest text-ivory sm:text-3xl lg:text-4xl"
+                    className="mt-4 max-w-[14ch] text-[2.5rem] leading-[1.05] tracking-tightest text-white sm:text-3xl lg:text-4xl"
                   >
                     {slide.title}
                   </h2>
-                  <p className="mt-5 max-w-md text-base text-ivory-muted lg:text-lg" data-hero-fade>
+                  <p className="mt-5 max-w-md text-base text-white lg:text-lg" data-hero-fade>
                     {slide.body}
                   </p>
                   <div className="mt-8 flex flex-wrap gap-3" data-hero-fade>
@@ -188,7 +188,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                     </Link>
                     <Link
                       href={slide.secondary.href}
-                      className="btn h-12 border border-ivory/25 px-6 text-ivory hover:border-ivory"
+                      className="btn h-12 border border-white/40 px-6 text-white hover:border-white"
                     >
                       {slide.secondary.label}
                     </Link>
@@ -218,9 +218,9 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                   <span
                     data-depth="0.55"
                     data-hero-fade
-                    className="absolute bottom-[10%] left-0 rounded-card bg-ivory px-3.5 py-2.5 text-charcoal shadow-soft sm:left-[2%]"
+                    className="absolute bottom-[10%] left-0 rounded-card bg-white px-3.5 py-2.5 text-charcoal shadow-soft sm:left-[2%]"
                   >
-                    <span className="block text-[11px] uppercase tracking-eyebrow text-charcoal/75">{slide.product.name.split(" ").slice(0, 3).join(" ")}</span>
+                    <span className="block text-[11px] font-semibold uppercase tracking-eyebrow text-charcoal">{slide.product.name.split(" ").slice(0, 3).join(" ")}</span>
                     <span className="price block text-base">{slide.product.price}</span>
                   </span>
                   <span
@@ -251,11 +251,11 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                     aria-current={i === index ? "true" : undefined}
                     className="group flex h-tap w-full items-center"
                   >
-                    <span className="relative h-0.5 w-full overflow-hidden rounded-pill bg-charcoal-line group-hover:bg-ivory-muted">
+                    <span className="relative h-0.5 w-full overflow-hidden rounded-pill bg-charcoal-line group-hover:bg-white/60">
                       {i === index && (
                         <span
                           key={`${index}-${running}`}
-                          className={cn("absolute inset-y-0 left-0 bg-ivory", running ? "lz-hero-progress" : "w-full")}
+                          className={cn("absolute inset-y-0 left-0 bg-white", running ? "lz-hero-progress" : "w-full")}
                           style={running ? { animationDuration: `${HERO_INTERVAL_MS}ms` } : undefined}
                         />
                       )}
@@ -269,7 +269,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
                 aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-                className="inline-flex size-tap items-center justify-center rounded-pill text-ivory hover:bg-ivory/10"
+                className="inline-flex size-tap items-center justify-center rounded-pill text-white hover:bg-white/10"
               >
                 {playing ? <Pause aria-hidden="true" className="h-4 w-4" /> : <Play aria-hidden="true" className="h-4 w-4" />}
               </button>
@@ -277,7 +277,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 type="button"
                 onClick={() => go(index - 1)}
                 aria-label="Previous slide"
-                className="inline-flex size-tap items-center justify-center rounded-pill text-ivory hover:bg-ivory/10"
+                className="inline-flex size-tap items-center justify-center rounded-pill text-white hover:bg-white/10"
               >
                 <ChevronLeft aria-hidden="true" className="h-5 w-5" />
               </button>
@@ -285,7 +285,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 type="button"
                 onClick={() => go(index + 1)}
                 aria-label="Next slide"
-                className="inline-flex size-tap items-center justify-center rounded-pill text-ivory hover:bg-ivory/10"
+                className="inline-flex size-tap items-center justify-center rounded-pill text-white hover:bg-white/10"
               >
                 <ChevronRight aria-hidden="true" className="h-5 w-5" />
               </button>

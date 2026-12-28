@@ -217,7 +217,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
 
         {/* Result count + active filter chips */}
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <p role="status" aria-live="polite" className="text-sm text-muted">
+          <p role="status" aria-live="polite" className="text-sm">
             {loading ? (
               "Updating results…"
             ) : (
@@ -225,7 +225,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
                 {total > PER_PAGE ? (
                   <>
                     Showing{" "}
-                    <span className="font-medium text-ink tabular-nums">
+                    <span className="font-semibold text-ink tabular-nums">
                       {firstShown}–{lastShown}
                     </span>{" "}
                     of
@@ -233,11 +233,11 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
                 ) : (
                   "Showing"
                 )}{" "}
-                <span className="font-medium text-ink tabular-nums">{total}</span> {total === 1 ? "product" : "products"}
+                <span className="font-semibold text-ink tabular-nums">{total}</span> {total === 1 ? "product" : "products"}
                 {filters.q.trim() && (
                   <>
                     {" "}
-                    for <span className="font-medium text-ink">“{filters.q.trim()}”</span>
+                    for <span className="font-semibold text-ink">“{filters.q.trim()}”</span>
                   </>
                 )}
               </>
@@ -254,10 +254,10 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
                       change(chip.remove(filtersRef.current));
                     }}
                     aria-label={`Remove filter: ${chip.label}`}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-pill bg-surface py-1.5 pl-3 pr-2 text-xs font-medium text-ink transition-colors hover:bg-surface-2"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-pill border border-line bg-surface py-1.5 pl-3 pr-2 text-xs font-semibold text-ink transition-colors hover:bg-surface-2"
                   >
                     {chip.label}
-                    <X aria-hidden="true" className="h-3.5 w-3.5 text-muted" />
+                    <X aria-hidden="true" className="h-3.5 w-3.5 text-ink" />
                   </button>
                 </li>
               ))}
@@ -265,7 +265,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="inline-flex min-h-9 items-center px-1 text-xs font-medium text-olive link-underline"
+                  className="inline-flex min-h-9 items-center px-1 text-xs font-semibold link-underline"
                 >
                   Clear all
                 </button>
@@ -294,9 +294,9 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
           </ul>
         ) : (
           !loading && (
-            <div className="mt-6 rounded-card bg-surface px-6 py-14 text-center">
+            <div className="mt-6 rounded-card border border-line bg-surface px-6 py-14 text-center">
               <p className="font-display text-lg font-bold">No products match these filters</p>
-              <p className="mx-auto mt-2 max-w-sm text-sm text-muted">
+              <p className="mx-auto mt-2 max-w-sm text-sm">
                 Try removing a filter or searching for something broader, like a product type.
               </p>
               <button type="button" onClick={clearAll} className="btn btn-primary mt-6">

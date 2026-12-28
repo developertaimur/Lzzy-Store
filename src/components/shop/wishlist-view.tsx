@@ -60,9 +60,9 @@ export function WishlistView() {
       <div aria-busy="true" aria-label="Loading your wishlist" className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
         {[0, 1, 2, 3].map((i) => (
           <div key={i}>
-            <div className="aspect-square animate-pulse rounded-card bg-surface" />
-            <div className="mt-3 h-3 w-1/3 animate-pulse rounded bg-surface" />
-            <div className="mt-2 h-3 w-3/4 animate-pulse rounded bg-surface" />
+            <div className="aspect-square animate-pulse rounded-card bg-surface-2" />
+            <div className="mt-3 h-3 w-1/3 animate-pulse rounded bg-surface-2" />
+            <div className="mt-2 h-3 w-3/4 animate-pulse rounded bg-surface-2" />
           </div>
         ))}
       </div>
@@ -74,11 +74,11 @@ export function WishlistView() {
   if (saved.length === 0) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center py-10 text-center lg:py-16">
-        <span className="inline-flex size-16 items-center justify-center rounded-pill bg-surface text-muted">
+        <span className="inline-flex size-16 items-center justify-center rounded-pill bg-surface-2 text-ink">
           <Heart aria-hidden="true" className="h-7 w-7" strokeWidth={1.5} />
         </span>
         <h2 className="mt-5 text-xl">Your wishlist is empty</h2>
-        <p className="mt-2 text-muted">
+        <p className="mt-2">
           Tap the heart on any product to save it here. Saved items stay in this browser, no account needed.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">

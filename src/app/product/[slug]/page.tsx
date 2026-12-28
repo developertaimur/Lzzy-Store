@@ -106,12 +106,12 @@ export default async function ProductPage({ params }: Props) {
                 {brand && <p className="eyebrow flex min-h-tap items-center">{brand.name}</p>}
                 <h1 className="text-2xl leading-tight sm:text-3xl md:text-2xl lg:text-[2.5rem] lg:leading-[1.15]">{product.name}</h1>
               </div>
-              <WishlistButton productId={product.id} productName={product.name} className="relative -mr-2 mt-1 shrink-0 bg-surface" />
+              <WishlistButton productId={product.id} productName={product.name} className="relative -mr-2 mt-1 shrink-0 border border-line bg-surface" />
             </div>
 
             <a href="#reviews" className="mt-3 inline-flex min-h-tap items-center gap-2 rounded-sm text-sm hover:underline">
               <RatingSummary average={Number(product.average_rating)} count={product.rating_count} size="md" />
-              {product.rating_count > 0 && <span className="text-muted">Read reviews</span>}
+              {product.rating_count > 0 && <span className="font-semibold text-olive">Read reviews</span>}
             </a>
 
             <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -125,7 +125,7 @@ export default async function ProductPage({ params }: Props) {
             <p className="mt-1 text-xs text-muted">Price includes tax. Delivery charges are confirmed before dispatch.</p>
 
             <div
-              className="prose-lz mt-5 max-w-xl text-muted"
+              className="prose-lz mt-5 max-w-xl"
               dangerouslySetInnerHTML={{ __html: product.short_description }}
             />
 
@@ -177,7 +177,7 @@ export default async function ProductPage({ params }: Props) {
         products={related}
         action={
           category && (
-            <Link href={`/category/${category.slug}`} className="inline-flex min-h-tap items-center text-sm font-medium link-underline">
+            <Link href={`/category/${category.slug}`} className="inline-flex min-h-tap items-center text-sm font-semibold link-underline">
               All {category.name.toLowerCase()}
             </Link>
           )

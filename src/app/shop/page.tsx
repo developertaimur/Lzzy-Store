@@ -25,7 +25,7 @@ export default async function ShopPage({ searchParams }: Props) {
       <Breadcrumbs items={[{ label: "Shop" }]} />
       <header className="mb-6 mt-4 lg:mb-10">
         <h1 className="text-2xl sm:text-3xl">Shop all</h1>
-        <p className="mt-2 max-w-xl text-muted">
+        <p className="mt-2 max-w-xl">
           Every keyboard, mouse, headset and desk essential we stock, checked and delivered across Pakistan.
         </p>
       </header>

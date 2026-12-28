@@ -77,7 +77,7 @@ export function ProductCard({
 
       <div className="flex flex-1 flex-col pt-3">
         {brand && <p className="text-xs text-muted">{brand.name}</p>}
-        <h3 className="mt-0.5 font-sans text-sm font-medium leading-snug tracking-normal text-ink [text-wrap:pretty] sm:text-base">
+        <h3 className="mt-0.5 font-sans text-sm font-semibold leading-snug tracking-normal text-ink [text-wrap:pretty] sm:text-base">
           <Link
             href={`/product/${product.slug}`}
             className="line-clamp-2 rounded-sm after:absolute after:inset-0 after:content-[''] hover:text-olive"

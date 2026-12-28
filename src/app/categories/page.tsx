@@ -18,7 +18,7 @@ export default async function CategoriesPage() {
       <Breadcrumbs items={[{ label: "Categories" }]} />
       <header className="mb-8 mt-4 lg:mb-12">
         <h1 className="text-2xl sm:text-3xl">Shop by category</h1>
-        <p className="mt-2 max-w-xl text-muted">
+        <p className="mt-2 max-w-xl">
           From desk essentials and PC components to audio, charging and gaming gear. Pick where you want to start.
         </p>
       </header>

@@ -116,7 +116,7 @@ export default function ReturnsPage() {
           <p>
             For any return or refund-related questions, reach out via our <Link href="/contact">Contact</Link> page.
           </p>
-          <p className="rounded-card bg-surface p-4 text-sm text-muted">
+          <p className="rounded-card border border-line bg-surface p-4 text-sm">
             <strong>Note:</strong> Nothing in this policy is intended to limit any rights customers may have under
             applicable consumer-protection laws.
           </p>

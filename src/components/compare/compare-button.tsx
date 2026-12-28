@@ -51,9 +51,9 @@ export function CompareButton({
       <button
         {...common}
         className={cn(
-          "relative z-10 -ml-1 inline-flex min-h-9 items-center gap-1.5 self-start rounded-pill px-1 text-xs font-medium transition-colors",
-          isSelected ? "text-olive" : "text-muted hover:text-ink",
-          full && "cursor-not-allowed opacity-50 hover:text-muted",
+          "relative z-10 -ml-1 inline-flex min-h-9 items-center gap-1.5 self-start rounded-pill px-1 text-xs font-semibold transition-colors",
+          isSelected ? "text-olive" : "text-ink hover:text-olive",
+          full && "cursor-not-allowed opacity-50 hover:text-ink",
           className,
         )}
       >
@@ -85,7 +85,7 @@ export function CompareButton({
           <span>
             {count} of {COMPARE_MAX} selected
           </span>
-          <Link href={count >= 2 ? "/compare/view" : "/compare"} className="inline-flex min-h-tap items-center gap-1.5 font-medium text-ink link-underline">
+          <Link href={count >= 2 ? "/compare/view" : "/compare"} className="inline-flex min-h-tap items-center gap-1.5 font-semibold link-underline">
             <ArrowLeftRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
             {count >= 2 ? `Compare (${count})` : "Choose more to compare"}
           </Link>

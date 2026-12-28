@@ -75,7 +75,7 @@ export function CartDrawer() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 flex min-h-tap items-center justify-center gap-2 text-sm font-medium text-ink link-underline"
+              className="mt-2 flex min-h-tap items-center justify-center gap-2 text-sm font-semibold link-underline"
             >
               <WhatsAppIcon className="h-4 w-4 text-[#1F8F4E] dark:text-[#5BC489]" />
               Order this cart on WhatsApp
@@ -89,21 +89,21 @@ export function CartDrawer() {
         <div className="space-y-4 py-4" aria-busy="true" aria-label="Loading cart">
           {[0, 1].map((i) => (
             <div key={i} className="flex gap-3">
-              <div className="size-20 animate-pulse rounded-[10px] bg-surface" />
+              <div className="size-20 animate-pulse rounded-[10px] bg-surface-2" />
               <div className="flex-1 space-y-2 py-1">
-                <div className="h-3 w-1/3 animate-pulse rounded bg-surface" />
-                <div className="h-3 w-3/4 animate-pulse rounded bg-surface" />
+                <div className="h-3 w-1/3 animate-pulse rounded bg-surface-2" />
+                <div className="h-3 w-3/4 animate-pulse rounded bg-surface-2" />
               </div>
             </div>
           ))}
         </div>
       ) : empty ? (
         <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-          <span className="flex size-16 items-center justify-center rounded-pill bg-surface text-muted">
+          <span className="flex size-16 items-center justify-center rounded-pill bg-surface-2 text-ink">
             <ShoppingBag aria-hidden="true" className="h-7 w-7" strokeWidth={1.5} />
           </span>
           <p className="mt-4 font-display text-lg font-bold">Your cart is empty</p>
-          <p className="mt-1 max-w-xs text-sm text-muted">Keyboards, mice and headsets are a tap away.</p>
+          <p className="mt-1 max-w-xs text-sm">Keyboards, mice and headsets are a tap away.</p>
           <Link href="/shop" onClick={close} className="btn btn-primary mt-6">
             Start shopping
           </Link>

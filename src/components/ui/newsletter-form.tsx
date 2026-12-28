@@ -47,11 +47,11 @@ export function NewsletterForm() {
         <h2 id={`${id}-title`} className="mt-2 text-xl lg:text-2xl">
           {NEWSLETTER.title}
         </h2>
-        <p className="mt-3 text-muted">{NEWSLETTER.body}</p>
+        <p className="mt-3">{NEWSLETTER.body}</p>
 
         <div aria-live="polite">
           {done ? (
-            <p className="mx-auto mt-8 flex max-w-md items-center justify-center gap-2 rounded-card bg-surface px-4 py-4 text-sm">
+            <p className="mx-auto mt-8 flex max-w-md items-center justify-center gap-2 rounded-card border border-line bg-surface px-4 py-4 text-sm">
               <CheckCircle2 aria-hidden="true" className="h-5 w-5 shrink-0 text-success" strokeWidth={1.75} />
               <span>
                 You are on the list. We will write to <strong className="font-semibold">{done}</strong>.

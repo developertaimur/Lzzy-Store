@@ -65,7 +65,7 @@ export function StockSimulatorPanel() {
       <div className="flex items-center gap-2 border-b border-line py-1 pl-4 pr-1">
         <FlaskConical aria-hidden="true" className="h-4 w-4 text-olive" strokeWidth={1.75} />
         <p className="flex-1 font-display font-bold">Stock simulator</p>
-        <span className="rounded-pill bg-surface px-2 py-0.5 text-xs text-muted">demo</span>
+        <span className="rounded-pill bg-surface-2 px-2 py-0.5 text-xs text-ink">demo</span>
         <button
           type="button"
           className="icon-btn"

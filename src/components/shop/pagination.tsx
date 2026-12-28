@@ -88,7 +88,7 @@ export function Pagination({
                 aria-current={item === page ? "page" : undefined}
                 className={cn(
                   "inline-flex size-tap items-center justify-center rounded-pill text-sm font-bold tabular-nums transition-colors",
-                  item === page ? "bg-ink text-bg" : "text-ink hover:bg-surface",
+                  item === page ? "bg-olive text-olive-ink" : "text-ink hover:bg-surface-2",
                 )}
               >
                 {item}

@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 /**
  * The Lzzy Tech "LZ" mark, inlined so it follows the theme.
  * Charcoal parts use `currentColor` (ink in light theme, ivory in dark theme);
- * olive parts use the olive token. Same paths as /public/brand/lzzy-mark.svg — never redraw.
+ * olive parts use the logo olive token (kept as it was when the site accent changed in R4). Same paths as /public/brand/lzzy-mark.svg — never redraw.
  *
  * `onDark` locks colors for charcoal sections (footer, hero) that are dark in both themes.
  */
@@ -16,7 +16,7 @@ type LogoProps = {
 };
 
 export function LogoMark({ className, onDark = false }: { className?: string; onDark?: boolean }) {
-  const olive = onDark ? "fill-olive-on-dark" : "fill-olive";
+  const olive = onDark ? "fill-olive-on-dark" : "fill-logo-olive";
   return (
     <svg
       viewBox="460 170 660 680"
@@ -46,7 +46,7 @@ export function Logo({ className, withWordmark = true, onDark = false, markClass
             onDark ? "text-ivory" : "text-ink",
           )}
         >
-          Lzzy <span className={onDark ? "text-olive-on-dark" : "text-olive"}>Tech</span>
+          Lzzy <span className={onDark ? "text-olive-on-dark" : "text-logo-olive"}>Tech</span>
         </span>
       )}
     </span>

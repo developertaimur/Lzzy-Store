@@ -98,7 +98,7 @@ export function ProductTabs({ productId, productName, descriptionHtml, specs, re
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
               "relative min-h-tap shrink-0 whitespace-nowrap px-4 font-display text-sm font-bold transition-colors sm:text-base",
-              tab === t.id ? "text-ink" : "text-muted hover:text-ink",
+              tab === t.id ? "text-olive" : "text-ink hover:text-olive",
             )}
           >
             {t.label}
@@ -221,7 +221,7 @@ function Reviews({
             </ul>
           </>
         ) : (
-          <p className="mt-3 text-sm text-muted">No reviews yet. Be the first to share how it fits your setup.</p>
+          <p className="mt-3 text-sm">No reviews yet. Be the first to share how it fits your setup.</p>
         )}
         <ReviewForm productId={productId} productName={productName} onAdd={onAdd} />
       </div>
@@ -230,7 +230,7 @@ function Reviews({
         {reviews.map((review) => (
           <li key={review.id} className="py-6 first:pt-0">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="font-medium">{review.reviewer}</span>
+              <span className="font-semibold">{review.reviewer}</span>
               {review.verified && (
                 <span className="inline-flex items-center gap-1 text-xs text-success">
                   <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -238,7 +238,7 @@ function Reviews({
                 </span>
               )}
               {review.local && (
-                <span className="rounded-pill bg-surface px-2 py-0.5 text-xs text-muted">Awaiting approval</span>
+                <span className="rounded-pill bg-surface-2 px-2 py-0.5 text-xs font-semibold text-ink">Awaiting approval</span>
               )}
               <span className="text-xs text-muted">{dateFormat.format(new Date(review.date_created))}</span>
             </div>
@@ -246,7 +246,7 @@ function Reviews({
               <RatingStars rating={review.rating} />
               <span className="sr-only">Rated {review.rating} out of 5</span>
             </p>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/90">{review.review}</p>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed">{review.review}</p>
           </li>
         ))}
       </ol>
@@ -311,7 +311,7 @@ function ReviewForm({
     return (
       <div className="mt-6">
         {sent && (
-          <p role="status" className="mb-3 rounded-card bg-surface p-3 text-sm">
+          <p role="status" className="mb-3 rounded-card border border-line bg-surface p-3 text-sm">
             Thank you. Your review has been submitted and is awaiting approval.
           </p>
         )}
@@ -329,7 +329,7 @@ function ReviewForm({
     <form onSubmit={onSubmit} noValidate className="mt-6 rounded-card border border-line p-4 sm:p-5">
       <p className="font-display font-bold">Review {productName}</p>
 
-      <label htmlFor={`${id}-name`} className="mt-4 block text-sm font-medium">
+      <label htmlFor={`${id}-name`} className="mt-4 block text-sm font-semibold">
         Your name
       </label>
       <input
@@ -348,7 +348,7 @@ function ReviewForm({
       )}
 
       <fieldset className="mt-4" aria-describedby={errors.rating ? `${id}-rating-error` : undefined}>
-        <legend className="text-sm font-medium">Rating</legend>
+        <legend className="text-sm font-semibold">Rating</legend>
         <div className="mt-1 flex">
           {[1, 2, 3, 4, 5].map((n) => (
             <label key={n} className="group/star relative inline-flex size-tap cursor-pointer items-center justify-center">
@@ -382,7 +382,7 @@ function ReviewForm({
         )}
       </fieldset>
 
-      <label htmlFor={`${id}-text`} className="mt-4 block text-sm font-medium">
+      <label htmlFor={`${id}-text`} className="mt-4 block text-sm font-semibold">
         Your review
       </label>
       <textarea

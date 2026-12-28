@@ -157,7 +157,7 @@ function CheckboxList({
           aria-expanded={expanded}
           aria-controls={listId}
           onClick={() => setExpanded((v) => !v)}
-          className="mt-1 inline-flex min-h-tap items-center text-sm font-medium text-olive link-underline"
+          className="mt-1 inline-flex min-h-tap items-center text-sm font-semibold link-underline"
         >
           {expanded ? "Show fewer" : `Show all ${options.length} ${noun}`}
         </button>
@@ -201,7 +201,7 @@ function Checkbox({
           style={{ backgroundColor: swatch }}
         />
       )}
-      <span className={cn("flex-1", checked && "font-medium")}>{label}</span>
+      <span className={cn("flex-1", checked && "font-semibold")}>{label}</span>
       {count !== undefined && <span className="text-xs tabular-nums text-muted">{count}</span>}
     </label>
   );

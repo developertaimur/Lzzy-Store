@@ -15,7 +15,7 @@ export default function CompareViewPage() {
       <Breadcrumbs items={[{ label: "Compare", href: "/compare" }, { label: "Comparison" }]} />
       <header className="mb-6 mt-4 lg:mb-8">
         <h1 className="text-2xl sm:text-3xl">Compare products</h1>
-        <p className="mt-2 max-w-xl text-muted">Side-by-side comparison of your selected products.</p>
+        <p className="mt-2 max-w-xl">Side-by-side comparison of your selected products.</p>
       </header>
       <CompareTable />
     </div>

@@ -11,10 +11,10 @@ export function ProductStory({ product, panels }: { product: WooProduct; panels:
   if (panels.length === 0) return null;
   const image = product.images[1] ?? product.images[0];
   return (
-    <section aria-labelledby="story-heading" className="bg-charcoal text-ivory" data-anim="story">
+    <section aria-labelledby="story-heading" className="bg-charcoal text-white" data-anim="story">
       <div className="container-page py-16 lg:py-24">
         <p className="eyebrow text-olive-on-dark">Why it works</p>
-        <h2 id="story-heading" className="mt-3 max-w-2xl text-2xl text-ivory lg:text-3xl">
+        <h2 id="story-heading" className="mt-3 max-w-2xl text-2xl text-white lg:text-3xl">
           Made for the way you actually sit at your desk
         </h2>
         <div className="mt-10 lg:mt-4 lg:grid lg:grid-cols-2 lg:gap-16">
@@ -33,7 +33,7 @@ export function ProductStory({ product, panels }: { product: WooProduct; panels:
                   className="dark:bg-charcoal-2"
                 />
               )}
-              <p className="absolute bottom-4 left-4 rounded-pill bg-charcoal/85 px-3 py-1.5 font-display text-sm font-bold tabular-nums text-ivory">
+              <p className="absolute bottom-4 left-4 rounded-pill bg-charcoal/85 px-3 py-1.5 font-display text-sm font-bold tabular-nums text-white">
                 <span data-story-step>01</span> / {String(panels.length).padStart(2, "0")}
               </p>
             </div>
@@ -49,8 +49,8 @@ export function ProductStory({ product, panels }: { product: WooProduct; panels:
                   <span className="font-display text-sm font-bold tabular-nums text-olive-on-dark">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-2 text-xl text-ivory lg:text-2xl">{panel.title}</h3>
-                  <p className="mt-3 max-w-md text-ivory-muted lg:text-lg">{panel.body}</p>
+                  <h3 className="mt-2 text-xl text-white lg:text-2xl">{panel.title}</h3>
+                  <p className="mt-3 max-w-md text-white lg:text-lg">{panel.body}</p>
                 </div>
               </li>
             ))}

@@ -32,7 +32,7 @@ export default function FaqPage() {
               <li key={group.id}>
                 <a
                   href={`#${group.id}`}
-                  className="inline-flex min-h-tap items-center rounded-pill border border-line px-4 text-sm transition-colors hover:border-ink/40 lg:border-0 lg:px-0 lg:text-muted lg:hover:text-ink"
+                  className="inline-flex min-h-tap items-center rounded-pill border border-line px-4 text-sm font-semibold transition-colors hover:border-ink/40 lg:border-0 lg:px-0 lg:hover:text-olive"
                 >
                   {group.title}
                 </a>
@@ -63,17 +63,17 @@ export default function FaqPage() {
                         strokeWidth={1.75}
                       />
                     </summary>
-                    <p className="max-w-2xl pb-5 pr-9 text-muted">{item.a}</p>
+                    <p className="max-w-2xl pb-5 pr-9">{item.a}</p>
                   </details>
                 ))}
               </div>
             </section>
           ))}
 
-          <div className="mt-12 flex flex-col gap-4 rounded-card bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="mt-12 flex flex-col gap-4 rounded-card border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div>
               <p className="font-display font-bold">Did not find your answer?</p>
-              <p className="mt-1 text-sm text-muted">
+              <p className="mt-1 text-sm">
                 Message us, or see our <Link href="/shipping" className="link-underline">shipping policy</Link> and{" "}
                 <Link href="/returns" className="link-underline">return policy</Link>.
               </p>
