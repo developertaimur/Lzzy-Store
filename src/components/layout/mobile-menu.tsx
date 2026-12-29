@@ -62,7 +62,7 @@ export function MobileMenu() {
         )}
       >
         <div className="flex h-(--lz-header-h) shrink-0 items-center justify-between border-b border-line px-4">
-          <Logo markClassName="h-7 w-7" />
+          <Logo className="h-7" />
           <button type="button" className="icon-btn -mr-2.5" onClick={close} aria-label="Close menu">
             <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
           </button>
@@ -134,7 +134,7 @@ function MenuGroup({ label, links, pathname }: { label: string; links: NavLink[]
         onClick={() => setToggled(!expanded)}
         className={cn(
           "flex min-h-[56px] w-full items-center justify-between border-b border-line text-left font-display text-xl font-bold tracking-heading",
-          active ? "text-olive" : "text-ink",
+          active ? "text-link" : "text-ink",
         )}
       >
         {label}
@@ -152,7 +152,7 @@ function MenuGroup({ label, links, pathname }: { label: string; links: NavLink[]
               <Link
                 href={link.href}
                 aria-current={current ? "page" : undefined}
-                className={cn("flex min-h-tap items-center pl-4 text-base font-semibold", current ? "text-olive" : "text-ink")}
+                className={cn("flex min-h-tap items-center pl-4 text-base font-semibold", current ? "text-link" : "text-ink")}
               >
                 {link.label}
               </Link>
@@ -171,7 +171,7 @@ function MenuLink({ href, label, active }: { href: string; label: string; active
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex min-h-[56px] items-center justify-between border-b border-line font-display text-xl font-bold tracking-heading",
-        active ? "text-olive" : "text-ink",
+        active ? "text-link" : "text-ink",
       )}
     >
       {label}

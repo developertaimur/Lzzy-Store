@@ -88,7 +88,7 @@ export default async function AboutPage() {
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-anim="reveal">
             {VALUES.map(({ icon: Icon, title, body }) => (
               <li key={title} className="rounded-card border border-line bg-bg p-5 lg:p-6" data-anim-item>
-                <Icon aria-hidden="true" className="h-6 w-6 text-olive" strokeWidth={1.5} />
+                <Icon aria-hidden="true" className="h-6 w-6 text-link" strokeWidth={1.5} />
                 <h3 className="mt-4 text-lg">{title}</h3>
                 <p className="mt-2 text-sm">{body}</p>
               </li>

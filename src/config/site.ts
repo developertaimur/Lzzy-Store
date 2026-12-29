@@ -60,15 +60,25 @@ export const PAYMENT = {
   description: "Pay via IBFT, then send your receipt on WhatsApp",
 } as const;
 
-export const SOCIALS = [
-  { label: "Facebook", href: "https://www.facebook.com/lzzytechpk/" },
+/**
+ * Footer social icons, in the client's order. `href: null` shows the icon without a link: YouTube and TikTok stay
+ * unlinked until the client sends the official channel addresses (never a placeholder or "#" link). Paste the URL
+ * here to turn the icon into a link.
+ */
+export const SOCIALS: { label: "Instagram" | "Facebook" | "YouTube" | "TikTok"; href: string | null }[] = [
   { label: "Instagram", href: "https://www.instagram.com/lzzytechpk/" },
-] as const;
+  { label: "Facebook", href: "https://www.facebook.com/lzzytechpk/" },
+  { label: "YouTube", href: null },
+  { label: "TikTok", href: null },
+];
 
-/** Shown below 640px so the bar stays on one line. */
-export const ANNOUNCEMENT_SHORT = "Delivery across Pakistan · Local warranty";
-
-export const ANNOUNCEMENT = "Delivery across Pakistan in 2–5 working days · Local warranty on every product";
+/** Top announcement bar messages (white on charcoal). `highlight` is shown in Bright Cyan. */
+export const ANNOUNCEMENT = {
+  delivery: { text: "Delivery across Pakistan in", highlight: SHIPPING.deliveryDays },
+  warranty: "Local warranty on every product",
+  /** Phones: one short line above the search field. */
+  short: "Delivery across Pakistan · Local warranty",
+} as const;
 
 export type NavLink = { label: string; href: string };
 /** A top-level nav entry: a link, or a group shown as a dropdown (desktop) and an expandable list (mobile). */
@@ -92,15 +102,19 @@ export const MAIN_NAV: NavItem[] = [
   { label: "Support", children: SUPPORT_NAV },
 ];
 
+/**
+ * Footer link columns (client footer spec, R5). No Brands link (brand browsing stays removed) and no Track your order
+ * (there is no tracking page). "PC components" opens the PC components group on /categories, the closest existing
+ * page (there is no separate PC components route). The Contact column is built from CONTACT in the footer itself.
+ */
 export const FOOTER_NAV: { title: string; links: NavLink[] }[] = [
   {
     title: "Shop",
     links: [
       { label: "All products", href: "/shop" },
       { label: "Categories", href: "/categories" },
+      { label: "PC components", href: "/categories#pc-components" },
       { label: "Deals", href: "/deals" },
-      { label: "Compare products", href: "/compare" },
-      { label: "Wishlist", href: "/wishlist" },
     ],
   },
   {
@@ -109,8 +123,7 @@ export const FOOTER_NAV: { title: string; links: NavLink[] }[] = [
       { label: "FAQ", href: "/faq" },
       { label: "Shipping policy", href: "/shipping" },
       { label: "Return policy", href: "/returns" },
-      { label: "Contact us", href: "/contact" },
-      { label: "About Lzzy Tech", href: "/about" },
+      { label: "Support", href: "/contact" },
     ],
   },
   {

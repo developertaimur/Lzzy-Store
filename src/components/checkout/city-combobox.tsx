@@ -108,7 +108,7 @@ export const CityCombobox = forwardRef<HTMLInputElement, CityComboboxProps>(func
         onBlur={onInputBlur}
         onKeyDown={onKeyDown}
         className={cn(
-          "h-12 w-full rounded-card border border-line bg-bg pl-4 pr-10 text-base text-ink placeholder:text-muted focus:border-olive",
+          "h-12 w-full rounded-card border border-line bg-bg pl-4 pr-10 text-base text-ink placeholder:text-muted focus:border-primary",
           invalid && "border-sale",
         )}
       />
@@ -142,7 +142,7 @@ export const CityCombobox = forwardRef<HTMLInputElement, CityComboboxProps>(func
             )}
           >
             {city === OTHER_CITY ? "Other (type your city)" : city}
-            {city === value && <Check aria-hidden="true" className="h-4 w-4 text-olive" />}
+            {city === value && <Check aria-hidden="true" className="h-4 w-4 text-link" />}
           </li>
         ))}
       </ul>

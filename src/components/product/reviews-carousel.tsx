@@ -69,16 +69,16 @@ export function ReviewsCarousel({
     <section
       aria-labelledby="home-reviews"
       aria-roledescription="carousel"
-      className="overflow-hidden bg-charcoal py-12 text-white lg:py-20"
+      className="overflow-hidden py-12 text-ink lg:py-20"
       data-anim="reveal"
     >
       <div className="container-page flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow text-olive-on-dark">Reviews</p>
-          <h2 id="home-reviews" className="mt-2 text-xl text-white lg:text-2xl">
+          <p className="eyebrow text-accent-fg">Reviews</p>
+          <h2 id="home-reviews" className="mt-2 text-xl text-ink lg:text-2xl">
             What customers say after a month, not a minute
           </h2>
-          <p className="mt-2 flex items-center gap-2 text-sm text-white">
+          <p className="mt-2 flex items-center gap-2 text-sm text-ink">
             <RatingStars rating={average} />
             <span>
               {average.toFixed(1)} out of 5 from {total} reviews
@@ -92,7 +92,7 @@ export function ReviewsCarousel({
             disabled={edges.start}
             aria-label="Previous reviews"
             aria-controls="home-reviews-track"
-            className="inline-flex size-tap items-center justify-center rounded-pill border border-white/40 text-white transition-colors hover:border-white disabled:opacity-35 disabled:hover:border-white/40"
+            className="inline-flex size-tap items-center justify-center rounded-pill border border-ink/20 text-ink transition-colors hover:border-ink disabled:opacity-35 disabled:hover:border-ink/20"
           >
             <ChevronLeft aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
           </button>
@@ -102,7 +102,7 @@ export function ReviewsCarousel({
             disabled={edges.end}
             aria-label="Next reviews"
             aria-controls="home-reviews-track"
-            className="inline-flex size-tap items-center justify-center rounded-pill border border-white/40 text-white transition-colors hover:border-white disabled:opacity-35 disabled:hover:border-white/40"
+            className="inline-flex size-tap items-center justify-center rounded-pill border border-ink/20 text-ink transition-colors hover:border-ink disabled:opacity-35 disabled:hover:border-ink/20"
           >
             <ChevronRight aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
           </button>
@@ -112,7 +112,7 @@ export function ReviewsCarousel({
       <ul
         ref={trackRef}
         id="home-reviews-track"
-        className="container-page mt-8 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto pb-2 scrollbar-none sm:scroll-px-6 lg:scroll-px-10 lg:gap-5"
+        className="container-page mt-7 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto pb-3 pt-1 scrollbar-none sm:scroll-px-6 lg:scroll-px-10 lg:gap-5"
       >
         {reviews.map((review, index) => (
           <li
@@ -120,28 +120,28 @@ export function ReviewsCarousel({
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${reviews.length}`}
-            className="relative flex w-[86%] shrink-0 snap-start flex-col rounded-card border border-charcoal-line bg-charcoal-2 p-5 sm:w-[46%] lg:w-[31%] lg:p-6"
+            className="card relative flex w-[86%] shrink-0 snap-start flex-col p-5 sm:w-[46%] lg:w-[31%] lg:p-6"
             data-anim-item
           >
             <p className="sr-only">Rated {review.rating} out of 5</p>
             <RatingStars rating={review.rating} />
-            <blockquote className="mt-4 flex-1 text-base leading-relaxed text-white">
+            <blockquote className="mt-4 flex-1 text-base leading-relaxed text-ink">
               <p>“{review.review}”</p>
             </blockquote>
-            <div className="mt-6 border-t border-charcoal-line pt-4 text-sm">
-              <p className="flex items-center gap-1.5 font-semibold text-white">
+            <div className="mt-6 border-t border-line pt-4 text-sm">
+              <p className="flex items-center gap-1.5 font-semibold text-ink">
                 {review.reviewer}
                 {review.verified && (
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-olive-on-dark">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-accent-fg">
                     <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
                     Verified buyer
                   </span>
                 )}
               </p>
-              <p className="mt-1 text-white">
+              <p className="mt-1 text-ink">
                 <Link
                   href={`/product/${review.productSlug}#reviews`}
-                  className="inline-flex min-h-tap items-center underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white sm:min-h-0"
+                  className="inline-flex min-h-tap items-center underline decoration-link/40 underline-offset-4 transition-colors hover:decoration-link sm:min-h-0"
                 >
                   {review.productName}
                 </Link>

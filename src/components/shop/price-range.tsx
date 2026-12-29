@@ -90,7 +90,7 @@ export function PriceRange({ bounds, min, max, onCommit }: PriceRangeProps) {
       <div className="relative mt-1 h-tap">
         <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-pill bg-line" />
         <div
-          className="absolute top-1/2 h-1 -translate-y-1/2 rounded-pill bg-olive"
+          className="absolute top-1/2 h-1 -translate-y-1/2 rounded-pill bg-primary"
           style={{ left: `${left}%`, right: `${right}%` }}
         />
         <input
@@ -129,7 +129,7 @@ export function PriceRange({ bounds, min, max, onCommit }: PriceRangeProps) {
             onFocus={(event) => event.currentTarget.select()}
             onBlur={commitText}
             onKeyDown={onEnter}
-            className="mt-1 h-tap w-full rounded-card border border-line bg-bg px-3 text-sm tabular-nums focus:border-olive"
+            className="mt-1 h-tap w-full rounded-card border border-line bg-bg px-3 text-sm tabular-nums focus:border-primary"
           />
         </div>
         <div>
@@ -144,7 +144,7 @@ export function PriceRange({ bounds, min, max, onCommit }: PriceRangeProps) {
             onFocus={(event) => event.currentTarget.select()}
             onBlur={commitText}
             onKeyDown={onEnter}
-            className="mt-1 h-tap w-full rounded-card border border-line bg-bg px-3 text-sm tabular-nums focus:border-olive"
+            className="mt-1 h-tap w-full rounded-card border border-line bg-bg px-3 text-sm tabular-nums focus:border-primary"
           />
         </div>
       </div>

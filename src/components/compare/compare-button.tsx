@@ -13,8 +13,9 @@ import { useCompareStore } from "@/store/compare-store";
 /**
  * "Add to compare" (+) / "Added" (✓) toggle. Rendered only for eligible products: a comparable category and in
  * stock. When 4 are already selected the action becomes unavailable (aria-disabled; a click explains why).
- * `card`: light text button under a product card (sits above the card's stretched link). ProductCard hides it below
- * 640px, where that slot holds the wishlist toggle; phones add to compare from the product page.
+ * `card`: the product card's secondary "+ Compare" button beside "Add to cart", on every screen size (client card
+ * reference, R5); it sits above the card's stretched link. Selected: Bright Cyan border and tint, "Added".
+ * Adding a product adds only that product (lib/compare-actions toggleCompare).
  * `detail`: outlined full-width button in the product page buy box, with a link to the comparison.
  */
 export function CompareButton({
@@ -35,6 +36,7 @@ export function CompareButton({
   if (!isComparableCategory(product.category) || getStockState(product) === "out") return null;
 
   const label = isSelected ? "Added" : full ? `Compare full (${COMPARE_MAX})` : "Add to compare";
+  const cardLabel = isSelected ? "Added" : full ? "Compare full" : "Compare";
   const Icon = isSelected ? Check : Plus;
   // The accessible name starts with the visible text (WCAG 2.5.3); hidden text adds the product and the reason.
   const fullNote = ". Remove a product from your comparison to add this one";
@@ -51,14 +53,17 @@ export function CompareButton({
       <button
         {...common}
         className={cn(
-          "relative z-10 -ml-1 inline-flex min-h-9 items-center gap-1.5 self-start rounded-pill px-1 text-xs font-semibold transition-colors",
-          isSelected ? "text-olive" : "text-ink hover:text-olive",
-          full && "cursor-not-allowed opacity-50 hover:text-ink",
+          "btn relative z-10 min-w-0 gap-1.5 whitespace-nowrap rounded-xl border px-3 text-[13px] sm:text-sm",
+          isSelected ? "border-accent bg-accent/10 text-ink" : "border-line bg-surface text-ink hover:border-ink/40",
+          full && "cursor-not-allowed opacity-50 hover:border-line",
           className,
         )}
       >
-        <Icon aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2.25} />
-        {label}
+        {/* No plus sign while the comparison is full: nothing can be added. */}
+        {!full && (
+          <Icon aria-hidden="true" className={cn("h-4 w-4 shrink-0", isSelected && "text-accent-fg")} strokeWidth={2.25} />
+        )}
+        {cardLabel}
         <span className="sr-only">
           {isSelected ? ` to compare: ${product.name}` : `: ${product.name}${full ? fullNote : ""}`}
         </span>
@@ -72,11 +77,11 @@ export function CompareButton({
         {...common}
         className={cn(
           "btn relative h-12 w-full border",
-          isSelected ? "border-olive bg-olive/10 text-ink" : "btn-outline",
+          isSelected ? "border-accent bg-accent/10 text-ink" : "btn-outline",
           full && "cursor-not-allowed opacity-50",
         )}
       >
-        <Icon aria-hidden="true" className={cn("h-4.5 w-4.5", isSelected && "text-olive")} strokeWidth={2} />
+        <Icon aria-hidden="true" className={cn("h-4.5 w-4.5", isSelected && "text-link")} strokeWidth={2} />
         {isSelected ? "Added to compare" : label}
         {full && <span className="sr-only">{fullNote}</span>}
       </button>

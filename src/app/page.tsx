@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { WooProduct } from "@/types/woo";
-import { HERO_SLIDES, SETUP_BUNDLE } from "@/config/home";
+import { HERO, HOME_CATEGORY_TILES, SETUP_BUNDLE } from "@/config/home";
 import { getCategories, getDealOfTheWeek, getProduct, getProducts, getReviews } from "@/lib/api";
-import { formatPKR, getPrice } from "@/lib/price";
-import { HeroSlider, type HeroSlide } from "@/components/motion/hero-slider";
+import { HomeHero } from "@/components/home/home-hero";
+import { HomeCategories, categoryTile, type HomeCategoryTile } from "@/components/home/home-categories";
+import { FeaturedProducts } from "@/components/home/featured-products";
 import { ProductRail } from "@/components/product/product-rail";
-import { CategoryTile } from "@/components/shop/category-tile";
 import { DealOfTheWeek } from "@/components/shop/deal-of-the-week";
 import { SetupBundle } from "@/components/shop/setup-bundle";
 import { TrustStrip } from "@/components/layout/trust-strip";
@@ -44,70 +44,51 @@ async function getHomeReviews(): Promise<{ items: CarouselReview[]; average: num
   return { items, average, total: reviews.length };
 }
 
+/** The six home category tiles: real categories with their first listed product's photo, plus the PC components group. */
+async function getHomeCategoryTiles(): Promise<HomeCategoryTile[]> {
+  const categories = await getCategories();
+  const tiles = await Promise.all(
+    HOME_CATEGORY_TILES.map(async (key): Promise<HomeCategoryTile | null> => {
+      if (key === "pc-components") {
+        return { key, label: "PC components", href: "/categories#pc-components", image: null };
+      }
+      const category = categories.find((c) => c.slug === key);
+      if (!category) return null;
+      const { items } = await getProducts({ category: key, sort: "featured", perPage: 1 });
+      return categoryTile(category, items[0]?.images[0]?.src ?? null);
+    }),
+  );
+  return tiles.filter((tile): tile is HomeCategoryTile => tile !== null);
+}
+
+/** Homepage, in the order of the client's homepage reference (R5): hero, trust row, categories, featured products. */
 export default async function HomePage() {
-  const [heroProducts, featured, categories, deal, newest, bundle, reviews] = await Promise.all([
-    Promise.all(HERO_SLIDES.map((s) => getProduct(s.productSlug))),
+  const [heroProducts, featured, categories, tiles, deal, newest, bundle, reviews] = await Promise.all([
+    Promise.all(HERO.productSlugs.map((slug) => getProduct(slug))),
     getProducts({ sort: "featured", perPage: 8 }),
     getCategories(),
+    getHomeCategoryTiles(),
     getDealOfTheWeek(),
     getProducts({ sort: "newest", perPage: 8 }),
     Promise.all(SETUP_BUNDLE.productSlugs.map((slug) => getProduct(slug))),
     getHomeReviews(),
   ]);
   const bundleProducts = bundle.filter((p): p is WooProduct => p !== null);
-
-  const slides: HeroSlide[] = HERO_SLIDES.flatMap((slide, i) => {
-    const product = heroProducts[i];
-    if (!product) return [];
-    return [
-      {
-        ...slide,
-        product: {
-          name: product.name,
-          slug: product.slug,
-          price: formatPKR(getPrice(product)),
-          rating: Number(product.average_rating).toFixed(1),
-          image: { src: product.images[0]?.src ?? "", alt: product.images[0]?.alt ?? product.name },
-          category: product.categories[0]?.slug,
-        },
-      },
-    ];
-  });
+  const featuredProducts = featured.items.filter((p) => p.featured).slice(0, 8);
+  // One chip per category that has a featured product, in the store's category order, at most four.
+  const chips = categories
+    .filter((c) => featuredProducts.some((p) => p.categories.some((pc) => pc.slug === c.slug)))
+    .slice(0, 4)
+    .map((c) => ({ slug: c.slug, name: c.name }));
 
   return (
     <>
-      <HeroSlider slides={slides} />
+      <HomeHero products={heroProducts.filter((p): p is WooProduct => p !== null)} />
       <TrustStrip />
 
-      <ProductRail
-        title="Featured this week"
-        products={featured.items.filter((p) => p.featured).slice(0, 8)}
-        action={
-          <Link href="/shop" className="inline-flex min-h-tap items-center gap-1.5 text-sm font-semibold link-underline">
-            Shop all
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Link>
-        }
-      />
+      <HomeCategories tiles={tiles} />
 
-      <section aria-labelledby="home-categories" className="container-page py-12 lg:py-16" data-anim="reveal">
-        <div className="flex items-end justify-between gap-4">
-          <h2 id="home-categories" className="text-xl lg:text-2xl">
-            Shop by category
-          </h2>
-          <Link href="/categories" className="inline-flex min-h-tap items-center gap-1.5 text-sm font-semibold link-underline">
-            All categories
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Link>
-        </div>
-        <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-3">
-          {categories.slice(0, 6).map((category) => (
-            <li key={category.id}>
-              <CategoryTile category={category} />
-            </li>
-          ))}
-        </ul>
-      </section>
+      <FeaturedProducts products={featuredProducts} chips={chips} />
 
       {deal && (
         <div className="container-page py-12 lg:py-16" data-anim="reveal">
@@ -119,7 +100,7 @@ export default async function HomePage() {
         title="New arrivals"
         products={newest.items}
         action={
-          <Link href="/shop?sort=newest" className="inline-flex min-h-tap items-center gap-1.5 text-sm font-semibold link-underline">
+          <Link href="/shop?sort=newest" className="inline-flex min-h-tap items-center gap-1.5 text-sm font-bold text-link hover:underline">
             See what is new
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>

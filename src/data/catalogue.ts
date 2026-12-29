@@ -147,7 +147,9 @@ export const categories: WooCategory[] = CATEGORY_DEFS.map((def, index) => ({
   slug: def.slug,
   description: def.description,
   image: { id: 900 + index, src: `/categories/${def.slug}.webp`, alt: `${def.name} on a charcoal desk` },
-  count: products.filter((p) => p.categories.some((c) => c.slug === def.slug)).length,
+  // Listed products only: WooCommerce recounts category terms without hidden (sold-out) products when
+  // "Hide out of stock items from the catalog" is on, so the counts match what each category page shows.
+  count: products.filter((p) => p.stock_quantity > 0 && p.categories.some((c) => c.slug === def.slug)).length,
   parent: 0,
 }));
 

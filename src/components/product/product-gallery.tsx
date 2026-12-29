@@ -121,7 +121,7 @@ export function ProductGallery({ images, name, category }: GalleryProps) {
                 aria-current={active === index ? "true" : undefined}
                 className={cn(
                   "relative block size-18 overflow-hidden rounded-[10px] border-2 transition-colors sm:size-20",
-                  active === index ? "border-olive" : "border-transparent hover:border-line",
+                  active === index ? "border-primary dark:border-accent" : "border-transparent hover:border-line",
                 )}
               >
                 <ProductImage

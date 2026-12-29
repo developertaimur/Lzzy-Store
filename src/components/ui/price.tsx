@@ -10,7 +10,7 @@ export function Price({
 }: {
   product: Pick<WooProduct, "regular_price" | "sale_price">;
   className?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "card" | "lg";
 }) {
   const sale = isOnSale(product);
   return (
@@ -20,6 +20,7 @@ export function Price({
           "price",
           size === "sm" && "text-sm",
           size === "md" && "text-base",
+          size === "card" && "text-base sm:text-lg",
           size === "lg" && "text-xl lg:text-2xl",
           sale && "text-sale",
         )}

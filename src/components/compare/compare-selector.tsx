@@ -98,7 +98,7 @@ export function CompareSelector({
             id="compare-category"
             value={category ?? ""}
             onChange={(event) => onSelect(event.target.value)}
-            className="h-tap w-full cursor-pointer appearance-none rounded-pill border border-ink/20 bg-bg pl-4 pr-10 font-display text-sm font-bold text-ink hover:border-ink focus:border-olive"
+            className="h-tap w-full cursor-pointer appearance-none rounded-pill border border-ink/20 bg-bg pl-4 pr-10 font-display text-sm font-bold text-ink hover:border-ink focus:border-primary"
           >
             <option value="" disabled>
               Choose a category
@@ -120,7 +120,7 @@ export function CompareSelector({
       </div>
 
       {pending && (
-        <div role="alert" className="mt-5 max-w-2xl rounded-card border border-olive bg-olive/5 p-4 sm:p-5">
+        <div role="alert" className="mt-5 max-w-2xl rounded-card border border-accent bg-accent/5 p-4 sm:p-5">
           <p className="font-semibold">
             You are comparing {nameOf(selectedCategory)}. Products from different categories cannot be mixed.
           </p>
@@ -226,7 +226,7 @@ function CandidateCard({ product, category }: { product: WooProduct; category: s
         aria-hidden="true"
         className={cn(
           "relative block aspect-square overflow-hidden rounded-card bg-surface ring-2 ring-transparent transition-shadow",
-          isSelected && "ring-olive",
+          isSelected && "ring-primary",
           out && "[&_img]:opacity-60",
         )}
       >
@@ -238,14 +238,14 @@ function CandidateCard({ product, category }: { product: WooProduct; category: s
           sizes="(min-width: 1280px) 300px, (min-width: 768px) 30vw, 50vw"
         />
         {isSelected && (
-          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-pill bg-olive px-2.5 py-1 text-xs font-bold text-olive-ink">
+          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-pill bg-accent px-2.5 py-1 text-xs font-bold text-accent-ink">
             <Check aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2.5} />
             Added
           </span>
         )}
       </Link>
       <h3 className="mt-3 font-sans text-sm font-semibold leading-snug tracking-normal sm:text-base">
-        <Link href={`/product/${product.slug}`} className="line-clamp-2 hover:text-olive">
+        <Link href={`/product/${product.slug}`} className="line-clamp-2 hover:text-link">
           {product.name}
         </Link>
       </h3>
@@ -253,7 +253,7 @@ function CandidateCard({ product, category }: { product: WooProduct; category: s
       <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
         <span
           aria-hidden="true"
-          className={cn("size-2 rounded-pill", out ? "bg-sale" : getStockState(product) === "low" ? "bg-[#C08A3E]" : "bg-success")}
+          className={cn("size-2 rounded-pill", out ? "bg-muted" : getStockState(product) === "low" ? "bg-sale" : "bg-success")}
         />
         {stockLabel(product)}
       </p>
@@ -274,7 +274,7 @@ function CandidateCard({ product, category }: { product: WooProduct; category: s
           }
           className={cn(
             "btn w-full px-3",
-            isSelected ? "border border-olive bg-olive text-olive-ink hover:bg-olive/90" : "btn-outline",
+            isSelected ? "border border-accent bg-primary text-primary-ink hover:bg-primary-hover" : "btn-outline",
           )}
         >
           {isSelected ? (

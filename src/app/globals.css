@@ -4,40 +4,50 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Lzzy Tech design tokens.
- * Theme-dependent colors are CSS variables; the dark theme only swaps them.
- * Light theme follows the client palette (Revision 4): Graphite #252724, Pure White #FFFFFF,
- * Muted Olive #7B8065, Stone Gray #E6E3DB, Secondary Gray #777970. No warm ivory surfaces.
+ * Lzzy Tech design tokens: the client's master palette (Revision 5, "Lzzy Tech Redesign" PDF).
+ *   Off-White #F7F4F1 (page) · Charcoal #15191C (text, footer, dark surfaces) · Bright Cyan #00AEC5 (brand accent,
+ *   icons, selected states) · Electric Blue #2563EB (primary actions, links) · Vivid Purple #7C3AED (secondary
+ *   accent, gradients) · Soft Cool Gray #EEF1F4 (subtle surfaces, dividers).
+ * Theme-dependent colors are CSS variables; the dark theme only swaps them. Where an exact palette colour is too
+ * light or too dark for readable TEXT (WCAG AA 4.5:1), a deeper or lighter tint of the same colour is used for text
+ * only (marked "AA" below); fills, borders and icons keep the exact palette value.
  * WordPress: copy this block into the theme stylesheet (or theme.json); see WORDPRESS-NOTES.md.
  */
 :root {
-  --lz-bg: #ffffff; /* Pure White: page */
-  --lz-surface: #ffffff; /* Pure White: cards, forms, image tiles, light bands */
-  --lz-surface-2: #e6e3db; /* Stone Gray: small fills only (loading shapes, hover, chips, bar tracks) */
-  --lz-ink: #252724; /* Graphite: all main text on white */
-  --lz-muted: #6e7068; /* supporting text only. Secondary Gray #777970 is 4.4:1 on white; this is 5.0:1 (AA) */
-  --lz-line: #e6e3db; /* Stone Gray: borders and dividers */
-  --lz-olive: #74795e; /* Muted Olive #7B8065, darkened a touch for 4.5:1 with white labels and as link text (AA) */
-  --lz-olive-ink: #ffffff;
-  --lz-logo-olive: #686c4d; /* logo only: the logo keeps its colours */
-  --lz-sale: #9a4a3a; /* muted brick */
-  --lz-success: #4f6b45;
+  --lz-bg: #f7f4f1; /* Off-White: page background and large content areas */
+  --lz-surface: #ffffff; /* white: cards, product image areas, form fields and panels only */
+  --lz-surface-2: #eef1f4; /* Soft Cool Gray: subtle surfaces, toolbars, chips, hover fills */
+  --lz-ink: #15191c; /* Charcoal: headings and body text */
+  --lz-muted: #5a626c; /* supporting text (cool gray family), 5.4:1 or more on every light surface (AA) */
+  --lz-line: #dde2e7; /* borders and dividers: Soft Cool Gray, one step deeper so it shows on Off-White */
+  --lz-primary: #2563eb; /* Electric Blue: primary buttons (white label, 5.2:1) */
+  --lz-primary-ink: #ffffff;
+  --lz-primary-hover: #1d4ed8; /* Electric Blue, one step deeper, for hover */
+  --lz-link: #2563eb; /* Electric Blue as text: links and interactive text (4.7:1 on Off-White, AA) */
+  --lz-accent-fg: #00798a; /* Bright Cyan as TEXT (labels, highlighted words): #00AEC5 is 2.4:1 on Off-White (AA) */
+  --lz-purple-fg: #7c3aed; /* Vivid Purple as text (5.2:1 on Off-White, AA) */
+  --lz-sale: #b91c1c; /* status red: errors, low stock, saved heart */
+  --lz-success: #166534; /* status green: in stock, confirmations */
   --lz-header-h: 64px;
   color-scheme: light;
 }
 
+/* Dark Mode (client PDF, theme toggle page): Charcoal surfaces, Off-White text, the same accents. */
 .dark {
-  --lz-bg: #1a1b19;
-  --lz-surface: #232522;
-  --lz-surface-2: #2c2e2a;
-  --lz-ink: #f5f3ee;
-  --lz-muted: #a3a59b;
-  --lz-line: #3a3c37;
-  --lz-olive: #8e9370;
-  --lz-olive-ink: #1a1b19;
-  --lz-logo-olive: #8e9370;
-  --lz-sale: #cc7c69;
-  --lz-success: #8ba57f;
+  --lz-bg: #15191c; /* Charcoal */
+  --lz-surface: #1c2125; /* secondary dark surface: cards, panels, fields */
+  --lz-surface-2: #252b30; /* tertiary dark surface: chips, toolbars, hover fills */
+  --lz-ink: #f7f4f1; /* Off-White */
+  --lz-muted: #a3abb4; /* 6.2:1 or more on every dark surface (AA) */
+  --lz-line: #2f363c;
+  --lz-primary: #2563eb; /* Electric Blue buttons keep white labels (5.2:1) */
+  --lz-primary-ink: #ffffff;
+  --lz-primary-hover: #1d4ed8;
+  --lz-link: #5b9bf8; /* Electric Blue lightened for text on Charcoal: #2563EB is 3.4:1 there (AA) */
+  --lz-accent-fg: #00aec5; /* exact Bright Cyan: 6.6:1 on Charcoal */
+  --lz-purple-fg: #a78bfa; /* Vivid Purple lightened for text on Charcoal: #7C3AED is 3.1:1 there (AA) */
+  --lz-sale: #f87171;
+  --lz-success: #4ade80;
   color-scheme: dark;
 }
 
@@ -45,6 +55,13 @@
   :root {
     --lz-header-h: 72px;
   }
+}
+
+/* Only the master palette: Tailwind's default colours are switched off (before any token below is declared) so no
+   off-palette hue, such as the product-card mockup's #06B6D4 cyan, can creep in. Every colour utility comes from the
+   tokens in this file. */
+@theme {
+  --color-*: initial;
 }
 
 /* Theme-dependent tokens: `inline` so utilities read the live --lz-* variable. */
@@ -55,9 +72,12 @@
   --color-ink: var(--lz-ink);
   --color-muted: var(--lz-muted);
   --color-line: var(--lz-line);
-  --color-olive: var(--lz-olive);
-  --color-olive-ink: var(--lz-olive-ink);
-  --color-logo-olive: var(--lz-logo-olive);
+  --color-primary: var(--lz-primary);
+  --color-primary-ink: var(--lz-primary-ink);
+  --color-primary-hover: var(--lz-primary-hover);
+  --color-link: var(--lz-link);
+  --color-accent-fg: var(--lz-accent-fg);
+  --color-purple-fg: var(--lz-purple-fg);
   --color-sale: var(--lz-sale);
   --color-success: var(--lz-success);
 
@@ -66,14 +86,22 @@
 }
 
 @theme {
-  /* Fixed colors for charcoal (Graphite) sections: hero, footer, setup bundle, reviews, deal banner.
-     Identical in both themes. All text on them is Pure White (text-white). */
-  --color-charcoal: #252724; /* Graphite */
-  --color-charcoal-2: #2e302c; /* slightly lighter Graphite for cards on charcoal sections */
-  --color-charcoal-line: #3a3c37; /* subtle dividers on charcoal */
-  --color-ivory: #f5f3ee; /* logo on charcoal only (the logo keeps its colours); never for text */
-  --color-olive-on-dark: #9a9f7b; /* olive accents (eyebrows, icons) on charcoal; AA on charcoal-2 */
-  --color-olive-fill: #74795e; /* Muted Olive buttons and checkboxes on charcoal, with white text */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Brand accents, identical in both themes. Text in Bright Cyan uses accent-fg instead (see :root). */
+  --color-accent: #00aec5; /* Bright Cyan: icons, markers, selected borders and fills (with charcoal text) */
+  --color-accent-ink: #15191c; /* text on a Bright Cyan fill (6.6:1); white on cyan is only 2.7:1 */
+  --color-blue: #2563eb; /* Electric Blue, fixed: buttons on charcoal sections */
+  --color-purple: #7c3aed; /* Vivid Purple: secondary accent, gradient end, badges (white text 5.7:1) */
+  --color-offwhite: #f7f4f1;
+  --color-cool: #eef1f4; /* Soft Cool Gray, fixed */
+
+  /* Fixed colours for designated dark areas: announcement bar, footer, category banner, compare bar.
+     Identical in both themes. Text on them is white (text-white). */
+  --color-charcoal: #15191c; /* Charcoal */
+  --color-charcoal-2: #1f252a; /* raised surfaces on charcoal (cards, inputs, thumbnails) */
+  --color-charcoal-line: #333b42; /* subtle dividers on charcoal */
 
   /* Type scale from the brand spec: 14 / 16 / 18 / 24 / 32 / 48 / 72 (+12 for micro labels). */
   --text-*: initial;
@@ -99,9 +127,12 @@
   --tracking-eyebrow: 0.14em;
 
   --radius-card: 14px;
+  --radius-card-lg: 18px; /* product, category and support cards */
   --radius-pill: 999px;
 
-  --shadow-soft: 0 10px 30px -12px rgb(37 39 36 / 0.18);
+  --shadow-soft: 0 10px 30px -12px rgb(21 25 28 / 0.18);
+  /* Product and content cards: a soft, low shadow under a 1px line border (client card spec). */
+  --shadow-card: 0 1px 2px rgb(21 25 28 / 0.04), 0 8px 24px -12px rgb(21 25 28 / 0.12);
   --shadow-drawer: 0 0 60px -10px rgb(0 0 0 / 0.35);
 
   --spacing-tap: 44px; /* minimum tap target: min-h-tap, min-w-tap */
@@ -161,13 +192,13 @@
   }
 
   ::selection {
-    background-color: var(--lz-olive);
-    color: var(--lz-olive-ink);
+    background-color: var(--lz-primary);
+    color: var(--lz-primary-ink);
   }
 
-  /* Visible olive focus ring for keyboard users everywhere. */
+  /* Visible Electric Blue focus ring for keyboard users everywhere (3:1 or more on every surface, both themes). */
   :focus-visible {
-    outline: 2px solid var(--lz-olive);
+    outline: 2px solid var(--lz-link);
     outline-offset: 2px;
   }
 
@@ -195,33 +226,56 @@
     @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-10;
   }
 
+  /* Small uppercase label above a heading, in Bright Cyan (the AA text tint on light surfaces). */
   .eyebrow {
-    @apply font-display text-xs font-bold tracking-eyebrow text-olive uppercase;
+    @apply font-display text-xs font-bold tracking-eyebrow text-accent-fg uppercase;
   }
 
   /* Buttons: use `btn` plus one variant. 44px minimum tap target, pill shape. */
   .btn {
     @apply inline-flex min-h-tap items-center justify-center gap-2 rounded-pill px-6 font-display text-sm font-bold transition-[background-color,color,border-color,box-shadow] duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-50;
   }
-  /* Primary actions are Muted Olive with white labels; hover turns Graphite. */
+  /* Primary actions are Electric Blue with white labels (client palette); hover deepens the blue. */
   .btn-primary {
-    @apply bg-olive text-olive-ink hover:bg-ink hover:text-bg;
+    @apply bg-primary text-primary-ink hover:bg-primary-hover;
+  }
+  /* Main buying actions (Add to cart, Place order): the client's blue-to-purple gradient, white label (5.2:1+). */
+  .btn-gradient {
+    @apply bg-linear-to-r from-blue to-purple text-white shadow-[0_8px_20px_-10px_rgb(37_99_235/0.7)] hover:from-primary-hover hover:to-[#6d28d9];
   }
   .btn-outline {
     @apply border border-ink/20 bg-transparent text-ink hover:border-ink;
   }
-  /* Primary action on charcoal sections: the same Muted Olive in both themes; hover turns white. */
+  /* Primary action on charcoal sections: Electric Blue in both themes; hover turns white. */
   .btn-on-dark {
-    @apply bg-olive-fill text-white hover:bg-white hover:text-charcoal;
+    @apply bg-blue text-white hover:bg-white hover:text-charcoal;
   }
 
   .icon-btn {
     @apply relative inline-flex size-tap items-center justify-center rounded-pill text-ink transition-colors duration-200 hover:bg-ink/5;
   }
 
-  /* Text links are Muted Olive (R4). */
+  /* Text links are Electric Blue (client palette). */
   .link-underline {
-    @apply text-olive underline decoration-olive/40 decoration-1 underline-offset-4 transition-colors hover:decoration-olive;
+    @apply text-link underline decoration-link/40 decoration-1 underline-offset-4 transition-colors hover:decoration-link;
+  }
+
+  /* White card on the Off-White page: rounded, 1px line border, soft shadow (product, category and support cards). */
+  .card {
+    @apply rounded-card-lg border border-line bg-surface shadow-card;
+  }
+
+  /* Section heading with the short Bright Cyan bar on its left (homepage and compare references). */
+  .heading-marker {
+    @apply relative pl-4 before:absolute before:inset-y-[0.2em] before:left-0 before:w-1 before:rounded-pill before:bg-accent before:content-[''];
+  }
+
+  /* Small rounded icon container (support pages, trust row): cyan or purple tint, icon in the accent colour. */
+  .icon-tile {
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent-fg;
+  }
+  .icon-tile-purple {
+    @apply bg-purple/10 text-purple-fg;
   }
 
   .price {
@@ -263,7 +317,7 @@
   height: 24px;
   margin-top: 10px; /* (44px track - 24px thumb) / 2 */
   border-radius: 999px;
-  border: 2px solid var(--lz-olive);
+  border: 2px solid var(--lz-primary);
   background: var(--lz-bg);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.18);
   cursor: grab;
@@ -273,17 +327,17 @@
   width: 20px;
   height: 20px;
   border-radius: 999px;
-  border: 2px solid var(--lz-olive);
+  border: 2px solid var(--lz-primary);
   background: var(--lz-bg);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.18);
   cursor: grab;
 }
 .lz-range:focus-visible::-webkit-slider-thumb {
-  outline: 2px solid var(--lz-olive);
+  outline: 2px solid var(--lz-link);
   outline-offset: 2px;
 }
 .lz-range:focus-visible::-moz-range-thumb {
-  outline: 2px solid var(--lz-olive);
+  outline: 2px solid var(--lz-link);
   outline-offset: 2px;
 }
 
@@ -325,18 +379,13 @@
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 999px;
-  background: var(--lz-olive);
+  background: #00aec5; /* Bright Cyan bullet */
 }
 .prose-lz strong {
   font-weight: 700;
 }
 
-/* Order success check mark: circle then tick draw in. */
-.lz-check-circle {
-  stroke-dasharray: 208;
-  stroke-dashoffset: 208;
-  animation: lz-draw 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-}
+/* Order success check mark: the disc pops in, then the tick draws. */
 .lz-check-tick {
   stroke-dasharray: 48;
   stroke-dashoffset: 48;
@@ -357,26 +406,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lz-check-circle,
   .lz-check-tick {
     stroke-dashoffset: 0;
     animation: none;
   }
-}
-
-/* Hero slide progress bar (paused with the slideshow; full width when stopped). */
-@keyframes lz-hero-progress {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 100%;
-  }
-}
-.lz-hero-progress {
-  animation-name: lz-hero-progress;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
 }
 
 /* Long-form pages (privacy, terms, shipping, about). */
@@ -395,15 +428,19 @@
 .prose-lz h3 + * {
   margin-top: 0.6em;
 }
+/* A heading that opens a block (support cards, two-column groups) needs no space above it. */
+.prose-lz > :first-child {
+  margin-top: 0;
+}
 .prose-lz a {
-  color: var(--lz-olive);
+  color: var(--lz-link);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--lz-olive) 40%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--lz-link) 40%, transparent);
   text-underline-offset: 4px;
 }
 .prose-lz a:hover {
-  text-decoration-color: var(--lz-olive);
+  text-decoration-color: var(--lz-link);
 }
 .prose-lz ol {
   list-style: decimal;
@@ -449,7 +486,7 @@
 .lz-stars > span {
   position: absolute;
   inset: 0 auto 0 0;
-  background: var(--lz-olive);
+  background: #00aec5; /* Bright Cyan: the master palette has no separate rating colour */
 }
 @media (forced-colors: active) {
   .lz-stars { background: GrayText; }

@@ -31,7 +31,7 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
   return (
     <button type="button" onClick={copy} className="icon-btn -my-2 -mr-2.5 shrink-0 text-muted hover:text-ink" aria-label={`Copy ${label}`}>
       {copied ? (
-        <Check aria-hidden="true" className="h-4 w-4 text-olive" strokeWidth={2} />
+        <Check aria-hidden="true" className="h-4 w-4 text-link" strokeWidth={2} />
       ) : (
         <Copy aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
       )}

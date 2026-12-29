@@ -43,6 +43,11 @@ export type ProductQuery = {
   attributes?: Record<string, string[]>;
   /** Only these product ids (WooCommerce `include`). */
   include?: number[];
+  /**
+   * Also return sold-out products. Listings never do (see isListed); only tools that need the whole catalogue
+   * (sitemap, demo stock panel) pass this.
+   */
+  includeOutOfStock?: boolean;
   sort?: ProductSort;
   page?: number;
   perPage?: number;
@@ -160,10 +165,21 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /* Products                                                                    */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Catalogue visibility (client card rules, R5: "the store must not list unavailable products"). Sold-out products
+ * are left out of every listing and count: shop, category and deals pages, homepage rails, related products, search,
+ * the compare picker and category counts. Their product page, and the cart, wishlist and compare lists that load
+ * them by id, still work. WooCommerce: Settings → Products → Inventory → "Hide out of stock items from the catalog".
+ */
+export function isListed(product: Pick<WooProduct, "stock_quantity" | "stock_status">): boolean {
+  return product.stock_quantity > 0 && product.stock_status !== "outofstock";
+}
+
 function filterProducts(products: WooProduct[], query: ProductQuery): WooProduct[] {
   const categories = toArray(query.category);
   const brandSlugs = toArray(query.brand);
   return products.map(withLiveStock).filter((p) => {
+    if (!query.includeOutOfStock && !isListed(p)) return false;
     if (query.include && !query.include.includes(p.id)) return false;
     if (categories.length && !p.categories.some((c) => categories.includes(c.slug))) return false;
     if (brandSlugs.length && !p.brands.some((b) => brandSlugs.includes(b.slug))) return false;
@@ -217,7 +233,7 @@ export async function getProductSlugs(): Promise<string[]> {
 }
 
 export async function getRelated(product: WooProduct, limit = 4): Promise<WooProduct[]> {
-  return (await getProductsByIds(product.related_ids)).slice(0, limit);
+  return (await getProductsByIds(product.related_ids)).filter(isListed).slice(0, limit);
 }
 
 /** On-sale products, biggest discount first. */

@@ -8,7 +8,7 @@ import { getCategories, getProducts } from "@/lib/api";
  * brand archives are not customer-facing).
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [{ items: products }, categories] = await Promise.all([getProducts({ perPage: 1000 }), getCategories()]);
+  const [{ items: products }, categories] = await Promise.all([getProducts({ perPage: 1000, includeOutOfStock: true }), getCategories()]);
   const url = (path: string) => new URL(path, SITE.url).toString();
 
   const pages: MetadataRoute.Sitemap = [

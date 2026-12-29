@@ -49,7 +49,7 @@ export function NotifyMeDialog() {
     >
       {done ? (
         <div className="flex flex-col items-center py-4 text-center" role="status">
-          <span className="flex size-14 items-center justify-center rounded-pill bg-surface-2 text-olive">
+          <span className="flex size-14 items-center justify-center rounded-pill bg-surface-2 text-link">
             <BellRing aria-hidden="true" className="h-6 w-6" strokeWidth={1.75} />
           </span>
           <p className="mt-4 font-display text-lg font-bold">You are on the list</p>
@@ -76,7 +76,7 @@ export function NotifyMeDialog() {
             onChange={(event) => setValue(event.target.value)}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "notify-error" : undefined}
-            className="mt-2 h-12 w-full rounded-card border border-line bg-surface px-4 text-base text-ink placeholder:text-muted focus:border-olive aria-invalid:border-sale"
+            className="mt-2 h-12 w-full rounded-card border border-line bg-surface px-4 text-base text-ink placeholder:text-muted focus:border-primary aria-invalid:border-sale"
             placeholder="you@example.com or 03001234567"
           />
           {error && (

@@ -98,15 +98,15 @@ export function CartView() {
           </a>
           <ul className="mt-6 space-y-3 border-t border-line pt-5 text-sm">
             <li className="flex gap-3">
-              <Truck aria-hidden="true" className="h-5 w-5 shrink-0 text-olive" strokeWidth={1.5} />
+              <Truck aria-hidden="true" className="h-5 w-5 shrink-0 text-link" strokeWidth={1.5} />
               Delivery in {SHIPPING.deliveryDays} anywhere in Pakistan.
             </li>
             <li className="flex gap-3">
-              <Landmark aria-hidden="true" className="h-5 w-5 shrink-0 text-olive" strokeWidth={1.5} />
+              <Landmark aria-hidden="true" className="h-5 w-5 shrink-0 text-link" strokeWidth={1.5} />
               Pay by bank transfer, then send your receipt on WhatsApp.
             </li>
             <li className="flex gap-3">
-              <ShieldCheck aria-hidden="true" className="h-5 w-5 shrink-0 text-olive" strokeWidth={1.5} />
+              <ShieldCheck aria-hidden="true" className="h-5 w-5 shrink-0 text-link" strokeWidth={1.5} />
               Local warranty on every product.
             </li>
           </ul>

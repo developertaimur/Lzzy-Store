@@ -11,17 +11,17 @@ export function ProductStory({ product, panels }: { product: WooProduct; panels:
   if (panels.length === 0) return null;
   const image = product.images[1] ?? product.images[0];
   return (
-    <section aria-labelledby="story-heading" className="bg-charcoal text-white" data-anim="story">
+    <section aria-labelledby="story-heading" className="bg-surface text-ink" data-anim="story">
       <div className="container-page py-16 lg:py-24">
-        <p className="eyebrow text-olive-on-dark">Why it works</p>
-        <h2 id="story-heading" className="mt-3 max-w-2xl text-2xl text-white lg:text-3xl">
+        <p className="eyebrow text-accent-fg">Why it works</p>
+        <h2 id="story-heading" className="mt-3 max-w-2xl text-2xl text-ink lg:text-3xl">
           Made for the way you actually sit at your desk
         </h2>
         <div className="mt-10 lg:mt-4 lg:grid lg:grid-cols-2 lg:gap-16">
           <div className="hidden lg:block">
             <div
               data-story-visual
-              className="sticky top-[calc(var(--lz-header-h)+4rem)] mt-12 aspect-square overflow-hidden rounded-card bg-charcoal-2"
+              className="sticky top-[calc(var(--lz-header-h)+4rem)] mt-12 aspect-square overflow-hidden rounded-card bg-surface-2"
             >
               {image && (
                 <ProductImage
@@ -30,7 +30,7 @@ export function ProductStory({ product, panels }: { product: WooProduct; panels:
                   category={product.categories[0]?.slug}
                   variant={1}
                   sizes="45vw"
-                  className="dark:bg-charcoal-2"
+                  className="dark:bg-surface-2"
                 />
               )}
               <p className="absolute bottom-4 left-4 rounded-pill bg-charcoal/85 px-3 py-1.5 font-display text-sm font-bold tabular-nums text-white">
@@ -43,14 +43,14 @@ export function ProductStory({ product, panels }: { product: WooProduct; panels:
               <li
                 key={panel.title}
                 data-story-panel
-                className="rounded-card bg-charcoal-2 p-6 lg:flex lg:min-h-[70vh] lg:items-center lg:bg-transparent lg:p-0"
+                className="rounded-card bg-surface-2 p-6 lg:flex lg:min-h-[70vh] lg:items-center lg:bg-transparent lg:p-0"
               >
                 <div>
-                  <span className="font-display text-sm font-bold tabular-nums text-olive-on-dark">
+                  <span className="font-display text-sm font-bold tabular-nums text-accent-fg">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-2 text-xl text-white lg:text-2xl">{panel.title}</h3>
-                  <p className="mt-3 max-w-md text-white lg:text-lg">{panel.body}</p>
+                  <h3 className="mt-2 text-xl text-ink lg:text-2xl">{panel.title}</h3>
+                  <p className="mt-3 max-w-md text-ink lg:text-lg">{panel.body}</p>
                 </div>
               </li>
             ))}

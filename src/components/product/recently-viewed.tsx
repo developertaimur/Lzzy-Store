@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { WooProduct } from "@/types/woo";
-import { getProductsByIds } from "@/lib/api";
+import { getProductsByIds, isListed } from "@/lib/api";
 import { useRecentlyViewedStore } from "@/store/recently-viewed-store";
 import { ProductRail } from "./product-rail";
 
@@ -19,7 +19,8 @@ export function RecentlyViewed({ currentId }: { currentId: number }) {
       if (cancelled) return;
       const previous = store.getState().ids.filter((id) => id !== currentId).slice(0, 4);
       store.getState().add(currentId);
-      const list = previous.length ? await getProductsByIds(previous) : [];
+      // A rail is a listing, so sold-out products are left out (lib/api isListed).
+      const list = previous.length ? (await getProductsByIds(previous)).filter(isListed) : [];
       if (!cancelled) setProducts(list);
     })();
     return () => {

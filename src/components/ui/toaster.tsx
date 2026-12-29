@@ -22,12 +22,12 @@ export function Toaster() {
         return (
           <div
             key={t.id}
-            className="lz-toast pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-card bg-charcoal py-2 pl-4 pr-2 text-sm text-white shadow-soft"
+            className="lz-toast pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-card border border-charcoal-line bg-charcoal py-2 pl-4 pr-2 text-sm text-white shadow-soft"
           >
             {t.tone !== "default" && (
               <Icon
                 aria-hidden="true"
-                className={cn("h-5 w-5 shrink-0", t.tone === "error" ? "text-[#E0A090]" : "text-olive-on-dark")}
+                className={cn("h-5 w-5 shrink-0", t.tone === "error" ? "text-[#f87171]" : "text-accent")}
                 strokeWidth={1.75}
               />
             )}
@@ -37,7 +37,7 @@ export function Toaster() {
                 <Link
                   href={t.action.href}
                   onClick={() => dismiss(t.id)}
-                  className="inline-flex min-h-tap shrink-0 items-center rounded-pill px-3 font-display font-bold text-olive-on-dark underline-offset-4 hover:underline"
+                  className="inline-flex min-h-tap shrink-0 items-center rounded-pill px-3 font-display font-bold text-accent underline-offset-4 hover:underline"
                 >
                   {t.action.label}
                 </Link>
@@ -48,7 +48,7 @@ export function Toaster() {
                     t.action?.onClick?.();
                     dismiss(t.id);
                   }}
-                  className="inline-flex min-h-tap shrink-0 items-center rounded-pill px-3 font-display font-bold text-olive-on-dark underline-offset-4 hover:underline"
+                  className="inline-flex min-h-tap shrink-0 items-center rounded-pill px-3 font-display font-bold text-accent underline-offset-4 hover:underline"
                 >
                   {t.action.label}
                 </button>

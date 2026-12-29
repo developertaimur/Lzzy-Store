@@ -1,50 +1,23 @@
 /**
- * Home page content the client may want to edit.
- * WordPress: hero slides become a "Hero" ACF repeater (or a Cover block per slide) on the front page.
+ * Home page content the client may want to edit (layout from the client's homepage reference, R5).
+ * WordPress: front-page ACF fields (hero text, buttons, product relationship) or a Cover block.
  */
-export type HeroSlideConfig = {
-  id: string;
-  eyebrow: string;
-  title: string;
-  body: string;
-  cta: { label: string; href: string };
-  secondary: { label: string; href: string };
-  /** Product shown in the visual. */
-  productSlug: string;
-};
+export const HERO = {
+  eyebrow: "Level up your setup",
+  /** The highlighted words are shown in Bright Cyan. */
+  title: { before: "Premium ", highlight: "gaming &", after: " PC gear in Pakistan" },
+  body: "Keyboards, mice, headsets, PC components and more, all in one place.",
+  cta: { label: "Shop now", href: "/shop" },
+  secondary: { label: "Explore PC components", href: "/categories#pc-components" },
+  /** Real product photos in the hero visual: large, top right, bottom right. */
+  productSlugs: ["keychron-k2-pro", "hyperx-cloud-ii", "logitech-g502-x-plus"],
+} as const;
 
-export const HERO_SLIDES: HeroSlideConfig[] = [
-  {
-    id: "setup",
-    eyebrow: "Computer accessories, delivered across Pakistan",
-    title: "Your Setup. Your Standard.",
-    body: "Keyboards, mice and headsets chosen for how they feel after eight hours, not eight minutes.",
-    cta: { label: "Shop all", href: "/shop" },
-    secondary: { label: "Browse categories", href: "/categories" },
-    productSlug: "keychron-k2-pro",
-  },
-  {
-    id: "precision",
-    eyebrow: "Mice",
-    title: "Precision you can feel.",
-    body: "From ultralight esports shapes to sculpted all-day mice. Clean sensors, crisp clicks, local warranty.",
-    cta: { label: "Shop mice", href: "/category/mice" },
-    secondary: { label: "Compare mice", href: "/compare?category=mice" },
-    productSlug: "logitech-g502-x-plus",
-  },
-  {
-    id: "comfort",
-    eyebrow: "Headsets",
-    title: "Comfort for the long sessions.",
-    body: "Soft ear cushions, clear microphones and sound that stays easy on the ears through classes, calls and late games.",
-    cta: { label: "Shop headsets", href: "/category/headsets" },
-    secondary: { label: "Compare headsets", href: "/compare?category=headsets" },
-    productSlug: "hyperx-cloud-ii",
-  },
-];
-
-/** Hero autoplay interval. Paused on hover, focus, the pause button and with reduced motion. */
-export const HERO_INTERVAL_MS = 7000;
+/**
+ * The six "Shop by category" tiles on the home page, in order. A category slug opens that category; "pc-components"
+ * is the PC components group on /categories (the store has nine separate PC component categories).
+ */
+export const HOME_CATEGORY_TILES = ["keyboards", "mice", "headsets", "pc-components", "monitors", "accessories"] as const;
 
 /** Four promises under the hero. WordPress: a Columns block (or ACF repeater) on the front page. */
 export const TRUST_ITEMS = [

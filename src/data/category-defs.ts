@@ -36,3 +36,46 @@ export const CATEGORY_DEFS: CategoryDef[] = [
   { slug: "smart-watches-smart-bands", name: "Smart Watches & Smart Bands", description: "Smart watches and fitness bands that track your day, workouts and sleep." },
   { slug: "wifi-routers", name: "WiFi Routers", description: "Wi-Fi routers for fast, stable internet in every room of your home or office." },
 ];
+
+/**
+ * Groups on the Shop by category page (client page reference, R5: peripherals, PC components and accessories).
+ * Presentation only: the categories stay flat in WooCommerce. A category missing from every group (a new one added
+ * later) is shown in the last group. The "pc-components" id is the anchor the footer and homepage link to.
+ */
+export const CATEGORY_GROUPS: { id: string; title: string; slugs: CategorySlug[] }[] = [
+  {
+    id: "peripherals",
+    title: "Peripherals",
+    slugs: ["keyboards", "mice", "headsets", "monitors", "webcams", "mousepads", "microphones", "controllers"],
+  },
+  {
+    id: "pc-components",
+    title: "PC components",
+    slugs: [
+      "processors-cpu",
+      "motherboards",
+      "graphics-cards-gpu",
+      "ram-memory",
+      "storage-ssd-hdd",
+      "power-supplies-psu",
+      "pc-cases",
+      "cpu-coolers",
+      "case-fans",
+    ],
+  },
+  {
+    id: "accessories-and-more",
+    title: "Accessories and more",
+    slugs: [
+      "accessories",
+      "ps5",
+      "steering-wheels",
+      "speakers",
+      "power-banks",
+      "chargers",
+      "earbuds-earphones",
+      "smart-watches-smart-bands",
+      "wifi-routers",
+    ],
+  },
+];

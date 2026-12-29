@@ -295,7 +295,7 @@ function flyToCart(event: Event) {
     borderRadius: "999px",
     zIndex: "90",
     pointerEvents: "none",
-    background: img ? `center / cover no-repeat url("${img.currentSrc || img.src}")` : "var(--lz-olive)",
+    background: img ? `center / cover no-repeat url("${img.currentSrc || img.src}")` : "#00aec5",
     boxShadow: "0 10px 30px -10px rgb(0 0 0 / 0.45)",
     border: "2px solid var(--lz-bg)",
   });

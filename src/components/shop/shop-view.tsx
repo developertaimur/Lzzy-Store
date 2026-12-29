@@ -168,7 +168,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
                 placeholder="Search products"
                 autoComplete="off"
                 enterKeyHint="search"
-                className="h-tap w-full rounded-pill border border-line bg-surface pl-11 pr-4 text-sm text-ink placeholder:text-muted focus:border-olive"
+                className="h-tap w-full rounded-pill border border-line bg-surface pl-11 pr-4 text-sm text-ink placeholder:text-muted focus:border-primary"
               />
             </div>
           )}
@@ -181,7 +181,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
             <SlidersHorizontal aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
             Filters
             {activeCount > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-pill bg-olive px-1.5 text-xs text-olive-ink tabular-nums">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-pill bg-primary px-1.5 text-xs text-primary-ink tabular-nums">
                 {activeCount}
               </span>
             )}
@@ -194,7 +194,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
               id="shop-sort"
               value={filters.sort}
               onChange={(event) => change({ sort: event.target.value as ProductSort })}
-              className="h-tap w-full cursor-pointer appearance-none rounded-pill border border-ink/20 bg-bg pl-4 pr-10 font-display text-sm font-bold text-ink hover:border-ink focus:border-olive"
+              className="h-tap w-full cursor-pointer appearance-none rounded-pill border border-ink/20 bg-bg pl-4 pr-10 font-display text-sm font-bold text-ink hover:border-ink focus:border-primary"
             >
               {SORT_OPTIONS.filter(
                 // "Biggest discount" means nothing while no product here is on sale.
@@ -282,7 +282,7 @@ export function ShopView({ initialFilters, initialPage, facets, scope = NO_SCOPE
             aria-busy={loading}
             data-anim="flip-grid"
             className={cn(
-              "mt-6 grid grid-cols-2 gap-x-3 gap-y-8 transition-opacity duration-200 sm:gap-x-5 md:grid-cols-3 2xl:grid-cols-4",
+              "mt-6 grid grid-cols-2 gap-3 transition-opacity duration-200 sm:gap-5 md:grid-cols-3 2xl:grid-cols-4",
               loading && "opacity-60",
             )}
           >

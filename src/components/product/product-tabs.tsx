@@ -98,14 +98,14 @@ export function ProductTabs({ productId, productName, descriptionHtml, specs, re
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
               "relative min-h-tap shrink-0 whitespace-nowrap px-4 font-display text-sm font-bold transition-colors sm:text-base",
-              tab === t.id ? "text-olive" : "text-ink hover:text-olive",
+              tab === t.id ? "text-link dark:text-ink" : "text-ink hover:text-link",
             )}
           >
             {t.label}
             <span
               aria-hidden="true"
               className={cn(
-                "absolute inset-x-3 -bottom-px h-0.5 rounded-pill bg-olive transition-opacity",
+                "absolute inset-x-3 -bottom-px h-0.5 rounded-pill bg-primary transition-opacity dark:bg-accent",
                 tab === t.id ? "opacity-100" : "opacity-0",
               )}
             />
@@ -209,7 +209,7 @@ function Reviews({
                   <li key={b.stars} className="flex items-center gap-3 text-sm">
                     <span className="w-12 shrink-0 tabular-nums text-muted">{b.stars} star</span>
                     <span className="h-2 flex-1 overflow-hidden rounded-pill bg-surface-2" aria-hidden="true">
-                      <span className="block h-full rounded-pill bg-olive" style={{ width: `${pct}%` }} />
+                      <span className="block h-full rounded-pill bg-primary" style={{ width: `${pct}%` }} />
                     </span>
                     <span className="w-10 shrink-0 text-right tabular-nums text-muted">{pct}%</span>
                     <span className="sr-only">
@@ -323,7 +323,7 @@ function ReviewForm({
   }
 
   const field =
-    "mt-1.5 w-full rounded-card border border-line bg-bg px-4 text-base text-ink placeholder:text-muted focus:border-olive aria-invalid:border-sale";
+    "mt-1.5 w-full rounded-card border border-line bg-bg px-4 text-base text-ink placeholder:text-muted focus:border-primary aria-invalid:border-sale";
 
   return (
     <form onSubmit={onSubmit} noValidate className="mt-6 rounded-card border border-line p-4 sm:p-5">
@@ -368,8 +368,8 @@ function ReviewForm({
                 aria-hidden="true"
                 strokeWidth={1.5}
                 className={cn(
-                  "h-6 w-6 rounded-sm transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-olive",
-                  n <= rating ? "fill-olive text-olive" : "fill-transparent text-muted",
+                  "h-6 w-6 rounded-sm transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-link",
+                  n <= rating ? "fill-accent text-accent-fg dark:text-accent" : "fill-transparent text-muted",
                 )}
               />
             </label>

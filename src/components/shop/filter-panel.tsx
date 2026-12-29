@@ -186,12 +186,12 @@ function Checkbox({
           type="checkbox"
           checked={checked}
           onChange={onChange}
-          className="peer size-5 cursor-pointer appearance-none rounded-[5px] border border-ink/30 bg-bg transition-colors checked:border-olive checked:bg-olive"
+          className="peer size-5 cursor-pointer appearance-none rounded-[5px] border border-ink/30 bg-bg transition-colors checked:border-primary checked:bg-primary"
         />
         <Check
           aria-hidden="true"
           strokeWidth={3}
-          className="pointer-events-none absolute inset-0 m-auto h-3.5 w-3.5 text-olive-ink opacity-0 peer-checked:opacity-100"
+          className="pointer-events-none absolute inset-0 m-auto h-3.5 w-3.5 text-primary-ink opacity-0 peer-checked:opacity-100"
         />
       </span>
       {swatch && (

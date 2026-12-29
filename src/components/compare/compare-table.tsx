@@ -97,8 +97,8 @@ export function CompareTable() {
   return (
     <div>
       {/* Phones: the count in its own bar, the two controls under it. Desktop: one bar. */}
-      <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-6 lg:rounded-card lg:border lg:border-line lg:bg-surface lg:px-5 lg:py-1">
-        <p className="rounded-card border border-line bg-surface px-4 py-3 font-display font-bold lg:mr-auto lg:border-0 lg:bg-transparent lg:px-0 lg:py-2">
+      <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-6 lg:rounded-card lg:border lg:border-line lg:bg-surface-2 lg:px-5 lg:py-1">
+        <p className="rounded-card border border-line bg-surface-2 px-4 py-3 font-display font-bold lg:mr-auto lg:border-0 lg:bg-transparent lg:px-0 lg:py-2">
           <span className="tabular-nums">{products.length}</span> products
           <span className="font-sans font-medium text-muted"> · {settings.name}</span>
         </p>
@@ -119,7 +119,7 @@ export function CompareTable() {
 
       <section aria-labelledby={headingId} className="mt-10 lg:mt-12">
         <h2 id={headingId} className="flex items-center gap-3 text-xl">
-          <span aria-hidden="true" className="h-7 w-1 shrink-0 rounded-pill bg-olive" />
+          <span aria-hidden="true" className="h-7 w-1 shrink-0 rounded-pill bg-accent" />
           Specifications
         </h2>
         {activeRow ? (
@@ -133,11 +133,15 @@ export function CompareTable() {
 
       {/* Side by side when both fit, otherwise stacked at full width: the labels never wrap or clip. */}
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href={`/category/${category}`} className="btn btn-outline flex-auto whitespace-nowrap px-5 sm:flex-none">
+        <Link href={`/category/${category}`} className="btn flex-auto whitespace-nowrap bg-surface-2 px-5 text-ink hover:bg-line sm:flex-none">
           <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
           Back to shopping
         </Link>
-        <Link href={selectionHref} className="btn btn-outline flex-auto whitespace-nowrap px-5 sm:flex-none">
+        <Link
+          href={selectionHref}
+          className="btn flex-auto whitespace-nowrap border border-accent/50 bg-accent/12 px-5 text-ink hover:bg-accent/20 sm:flex-none"
+        >
+          <ArrowLeftRight aria-hidden="true" className="h-4 w-4 shrink-0 text-accent-fg" />
           Change selection
         </Link>
       </div>
@@ -159,12 +163,12 @@ function DiffToggle({ checked, onChange }: { checked: boolean; onChange: (next: 
         aria-hidden="true"
         className={cn(
           "relative inline-flex h-6 w-11 shrink-0 items-center rounded-pill transition-colors duration-200",
-          checked ? "bg-olive" : "bg-muted",
+          checked ? "bg-accent" : "bg-muted",
         )}
       >
         <span
           className={cn(
-            "absolute left-0.5 size-5 rounded-pill bg-bg shadow-soft transition-[translate] duration-200",
+            "absolute left-0.5 size-5 rounded-pill bg-white shadow-soft transition-[translate] duration-200",
             checked && "translate-x-5",
           )}
         />
@@ -238,7 +242,7 @@ function ProductRow({
             {index === 0 ? (
               <Link
                 href={addHref}
-                className="flex h-full min-h-64 flex-col items-center justify-center gap-3 rounded-card border border-dashed border-ink/20 px-4 text-sm font-semibold text-ink transition-colors hover:border-olive hover:text-ink"
+                className="flex h-full min-h-64 flex-col items-center justify-center gap-3 rounded-card border border-dashed border-ink/20 px-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-ink"
               >
                 <span className="inline-flex size-11 items-center justify-center rounded-pill bg-surface-2 text-ink">
                   <Plus aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
@@ -256,7 +260,7 @@ function ProductRow({
           {products.map((product, index) => (
             <span
               key={product.id}
-              className={cn("size-2 rounded-pill transition-colors", index === dots.active ? "bg-olive" : "bg-ink/20")}
+              className={cn("size-2 rounded-pill transition-colors", index === dots.active ? "bg-accent" : "bg-ink/20")}
             />
           ))}
         </div>
@@ -276,12 +280,14 @@ function CompareCard({ product, lowest, onRemove }: { product: WooProduct; lowes
     <li data-compare-card className="w-[44%] min-w-38 shrink-0 snap-start sm:w-[30%] lg:w-auto lg:min-w-0">
       <div
         className={cn(
-          "relative flex h-full flex-col rounded-card border p-2.5 sm:p-3",
-          lowest ? "border-olive bg-olive/10" : "border-line",
+          // White cards as in the client mockup; the lowest price gets a 2px Bright Cyan border, no tint (the blue
+          // "View product" link would drop below 4.5:1 on a cyan tint).
+          "relative flex h-full flex-col rounded-card border bg-surface p-2.5 sm:p-3",
+          lowest ? "border-accent ring-1 ring-accent" : "border-line",
         )}
       >
         {lowest && (
-          <span className="absolute -top-3 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-pill bg-olive px-2.5 py-1 text-xs font-bold text-olive-ink">
+          <span className="absolute -top-3 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-pill bg-accent px-2.5 py-1 text-xs font-bold text-accent-ink">
             <Crown aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
             Lowest price
           </span>
@@ -308,7 +314,7 @@ function CompareCard({ product, lowest, onRemove }: { product: WooProduct; lowes
             aria-label={`Remove ${product.name} from compare`}
             className="group/remove absolute left-0 top-0 z-10 inline-flex size-tap items-center justify-center rounded-pill"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-pill bg-bg/90 text-ink shadow-soft transition-colors group-hover/remove:bg-bg">
+            <span className="inline-flex size-8 items-center justify-center rounded-pill bg-surface text-ink shadow-soft transition-colors group-hover/remove:text-sale">
               <X aria-hidden="true" className="h-4 w-4" />
             </span>
           </button>
@@ -321,7 +327,7 @@ function CompareCard({ product, lowest, onRemove }: { product: WooProduct; lowes
         </div>
         <Link
           href={href}
-          className="mt-3 line-clamp-4 text-sm font-semibold leading-snug text-ink hover:text-olive sm:line-clamp-3 lg:line-clamp-2 lg:text-base"
+          className="mt-3 line-clamp-4 text-sm font-semibold leading-snug text-ink hover:text-link sm:line-clamp-3 lg:line-clamp-2 lg:text-base"
         >
           {product.name}
         </Link>
@@ -330,10 +336,10 @@ function CompareCard({ product, lowest, onRemove }: { product: WooProduct; lowes
             aria-hidden="true"
             className={cn(
               "size-2 shrink-0 rounded-pill",
-              state === "out" ? "bg-sale" : state === "low" ? "bg-[#C08A3E]" : "bg-success",
+              state === "out" ? "bg-muted" : state === "low" ? "bg-sale" : "bg-success",
             )}
           />
-          <span className={state === "out" ? "text-sale" : state === "in" ? "text-success" : "text-ink"}>
+          <span className={state === "out" ? "text-muted" : state === "in" ? "text-success" : "text-sale"}>
             {stockLabel(product)}
           </span>
         </p>
@@ -371,13 +377,9 @@ function CompareCard({ product, lowest, onRemove }: { product: WooProduct; lowes
               <span className="sr-only">: {product.name}</span>
             </button>
           )}
-          {/* Olive link text only passes AA on pure white, so the tinted lowest-price card keeps it Graphite. */}
           <Link
             href={href}
-            className={cn(
-              "mt-1 hidden min-h-tap items-center justify-center text-sm font-semibold link-underline lg:flex",
-              lowest && "text-ink",
-            )}
+            className="mt-1 hidden min-h-tap items-center justify-center text-sm font-semibold link-underline lg:flex"
           >
             View product
             <span className="sr-only">: {product.name}</span>
@@ -390,7 +392,7 @@ function CompareCard({ product, lowest, onRemove }: { product: WooProduct; lowes
 
 /**
  * Specification tabs (WAI-ARIA tabs: arrow keys, Home and End move and select) and the selected specification.
- * The tab row scrolls sideways when it does not fit (always on phones); the selected tab is muted olive.
+ * The tab row scrolls sideways when it does not fit (always on phones); the selected tab is Bright Cyan.
  */
 function SpecTabs({
   rows,
@@ -443,7 +445,7 @@ function SpecTabs({
         role="tablist"
         aria-label="Specifications"
         onKeyDown={onKeyDown}
-        className="relative -mx-4 mt-4 flex gap-2 overflow-x-auto overscroll-x-contain px-4 py-1 scrollbar-none sm:-mx-6 sm:px-6 lg:mx-0 lg:gap-1 lg:rounded-card lg:border lg:border-line lg:bg-surface lg:p-1"
+        className="relative -mx-4 mt-4 flex gap-2 overflow-x-auto overscroll-x-contain px-4 py-1 scrollbar-none sm:-mx-6 sm:px-6 lg:mx-0 lg:gap-1 lg:rounded-card lg:border lg:border-line lg:bg-surface-2 lg:p-1"
       >
         {rows.map((row, index) => {
           const Icon = specIcon(row.label, category);
@@ -461,8 +463,8 @@ function SpecTabs({
               className={cn(
                 "inline-flex min-h-tap shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border px-4 text-sm font-semibold transition-colors lg:grow",
                 selected
-                  ? "border-olive bg-olive text-olive-ink"
-                  : "border-line bg-surface text-ink hover:border-ink/30 lg:border-transparent lg:bg-transparent lg:hover:border-transparent lg:hover:bg-surface-2",
+                  ? "border-accent bg-accent text-accent-ink"
+                  : "border-line bg-surface text-ink hover:border-ink/30 lg:border-transparent lg:bg-transparent lg:hover:border-transparent lg:hover:bg-surface",
               )}
             >
               <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -485,12 +487,12 @@ function SpecTabs({
 
 /**
  * One product's value for the selected specification. Phones: image left, name and value right (the specification
- * name is read out but not shown; the tab shows it). Desktop: image and name, a light olive bar with the
+ * name is read out but not shown; the tab shows it). Desktop: image and name, a Soft Cool Gray bar with the
  * specification name, then the value.
  */
 function SpecCard({ product, label, value }: { product: WooProduct; label: string; value: string }) {
   return (
-    <li className="relative flex items-center gap-3 rounded-card border border-line p-3 lg:flex-col lg:items-stretch">
+    <li className="relative flex items-center gap-3 rounded-card border border-line bg-surface p-3 lg:flex-col lg:items-stretch">
       <div className="flex shrink-0 items-center gap-3">
         <span
           aria-hidden="true"
@@ -502,7 +504,7 @@ function SpecCard({ product, label, value }: { product: WooProduct; label: strin
       </div>
       <div className="min-w-0 flex-1">
         <p className="line-clamp-3 text-sm font-bold leading-snug text-ink lg:hidden">{product.name}</p>
-        <p className="text-sm font-semibold text-ink max-lg:sr-only lg:rounded-lg lg:bg-olive/10 lg:px-3 lg:py-1.5">
+        <p className="text-sm font-semibold text-ink max-lg:sr-only lg:rounded-lg lg:bg-surface-2 lg:px-3 lg:py-1.5">
           {label}
         </p>
         <p

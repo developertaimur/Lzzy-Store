@@ -15,7 +15,7 @@ export default async function NotFound() {
   return (
     <>
       <section className="container-page flex flex-col items-center py-16 text-center lg:py-24">
-        <p className="font-display text-4xl font-bold tracking-tightest text-olive tabular-nums" aria-hidden="true">
+        <p className="font-display text-4xl font-bold tracking-tightest text-link tabular-nums" aria-hidden="true">
           404
         </p>
         <h1 className="mt-4 text-2xl sm:text-3xl">This page is not on our shelves</h1>

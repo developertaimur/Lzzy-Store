@@ -19,12 +19,12 @@ export function ProductRail({
   return (
     <section aria-labelledby={headingId} className="py-12 lg:py-16" data-anim="reveal">
       <div className="container-page flex items-end justify-between gap-4">
-        <h2 id={headingId} className="text-xl lg:text-2xl">
+        <h2 id={headingId} className="heading-marker text-xl lg:text-2xl">
           {title}
         </h2>
         {action}
       </div>
-      <ul className="container-page mt-6 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto pb-2 scrollbar-none sm:scroll-px-6 sm:gap-5 lg:grid lg:grid-cols-4 lg:overflow-visible">
+      <ul className="container-page mt-5 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto pb-3 pt-1 scrollbar-none sm:scroll-px-6 sm:gap-5 lg:grid lg:grid-cols-4 lg:overflow-visible">
         {products.map((product) => (
           <li key={product.id} className="w-[46%] shrink-0 snap-start sm:w-[31%] lg:w-auto" data-anim-item>
             <ProductCard product={product} />

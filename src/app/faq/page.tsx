@@ -32,7 +32,7 @@ export default function FaqPage() {
               <li key={group.id}>
                 <a
                   href={`#${group.id}`}
-                  className="inline-flex min-h-tap items-center rounded-pill border border-line px-4 text-sm font-semibold transition-colors hover:border-ink/40 lg:border-0 lg:px-0 lg:hover:text-olive"
+                  className="inline-flex min-h-tap items-center rounded-pill border border-line px-4 text-sm font-semibold transition-colors hover:border-ink/40 lg:border-0 lg:px-0 lg:hover:text-link"
                 >
                   {group.title}
                 </a>

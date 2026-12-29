@@ -44,17 +44,17 @@ export function BuyBox({ product, warranty, category }: { product: BuyBoxProduct
           className={cn(
             "size-2 rounded-pill",
             state === "in" && "bg-success",
-            state === "low" && "bg-[#C08A3E]",
-            state === "out" && "bg-sale",
+            state === "low" && "bg-sale",
+            state === "out" && "bg-muted",
           )}
         />
         {state === "in" && <span className="text-success">In stock, ready to ship</span>}
         {state === "low" && (
-          <span className="text-ink">
+          <span className="text-sale">
             Only {live.stock_quantity} left. Order soon.
           </span>
         )}
-        {state === "out" && <span className="text-sale">Out of stock</span>}
+        {state === "out" && <span className="text-muted">Out of stock</span>}
       </p>
 
       {state !== "out" ? (
@@ -65,7 +65,7 @@ export function BuyBox({ product, warranty, category }: { product: BuyBoxProduct
               ref={addRef}
               type="button"
               onClick={() => addToCart(stocked, quantity, addRef.current)}
-              className="btn btn-primary h-12 flex-1 basis-48"
+              className="btn btn-gradient h-12 flex-1 basis-48"
               data-magnetic
             >
               <ShoppingBag aria-hidden="true" className="h-4.5 w-4.5" strokeWidth={1.75} />
@@ -119,7 +119,7 @@ export function BuyBox({ product, warranty, category }: { product: BuyBoxProduct
 function InfoRow({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
     <li className="flex gap-3 p-4">
-      <span aria-hidden="true" className="mt-0.5 shrink-0 text-olive">
+      <span aria-hidden="true" className="icon-tile size-9 rounded-lg">
         {icon}
       </span>
       <span>

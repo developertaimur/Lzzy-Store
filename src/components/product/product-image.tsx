@@ -85,6 +85,8 @@ type ProductImageProps = {
   priority?: boolean;
   className?: string;
   imageClassName?: string;
+  /** How the photo fills the box: "cover" (default) or "contain" (product cards show the whole product). */
+  fit?: "cover" | "contain";
 };
 
 /**
@@ -102,6 +104,7 @@ export function ProductImage({
   priority = false,
   className,
   imageClassName,
+  fit = "cover",
 }: ProductImageProps) {
   if (imageExists(src)) {
     return (
@@ -112,7 +115,7 @@ export function ProductImage({
           fill
           sizes={sizes}
           priority={priority}
-          className={cn("object-cover", imageClassName)}
+          className={cn(fit === "contain" ? "object-contain" : "object-cover", imageClassName)}
         />
       </div>
     );
@@ -134,7 +137,7 @@ export function ProductImage({
         strokeWidth={variant === 0 ? 0.9 : 0.7}
         className={cn(
           "text-muted/70",
-          variant === 0 ? "size-[34%]" : "size-[46%] translate-x-[8%] -rotate-12 text-olive/60",
+          variant === 0 ? "size-[34%]" : "size-[46%] translate-x-[8%] -rotate-12 text-accent/60",
         )}
       />
       {label && variant === 0 && (
@@ -146,7 +149,7 @@ export function ProductImage({
   );
 }
 
-/** 4:3 category cover. Without a photo it shows a Graphite tile (the cover photos are dark) with an olive icon. */
+/** Category cover. Without a photo it shows a soft cyan-to-purple tile with the category's line icon in Bright Cyan. */
 export function CategoryImage({
   src,
   alt,
@@ -171,8 +174,12 @@ export function CategoryImage({
   }
   const Icon = categoryIcon(category);
   return (
-    <div role="img" aria-label={alt} className={cn("absolute inset-0 flex items-center justify-center bg-charcoal", className)}>
-      <Icon aria-hidden="true" strokeWidth={0.8} className="size-[38%] text-olive-on-dark" />
+    <div
+      role="img"
+      aria-label={alt}
+      className={cn("absolute inset-0 flex items-center justify-center bg-linear-to-br from-accent/12 to-purple/12", className)}
+    >
+      <Icon aria-hidden="true" strokeWidth={1} className="size-[38%] text-accent-fg" />
     </div>
   );
 }

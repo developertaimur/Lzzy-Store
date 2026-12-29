@@ -49,7 +49,7 @@ export function CartLineRow({ line, compact = false, onNavigate }: { line: Line;
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs text-muted">{product.brands[0]?.name}</p>
-            <Link href={href} onClick={onNavigate} className="line-clamp-2 text-sm font-semibold leading-snug hover:text-olive">
+            <Link href={href} onClick={onNavigate} className="line-clamp-2 text-sm font-semibold leading-snug hover:text-link">
               {product.name}
             </Link>
           </div>

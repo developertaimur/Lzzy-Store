@@ -123,7 +123,7 @@ export function SearchOverlay() {
                 autoComplete="off"
                 enterKeyHint="search"
                 aria-describedby="search-status"
-                className="h-12 w-full rounded-pill border border-line bg-surface pl-12 pr-4 text-base text-ink placeholder:text-muted focus:border-olive lg:h-14 lg:text-lg"
+                className="h-12 w-full rounded-pill border border-line bg-surface pl-12 pr-4 text-base text-ink placeholder:text-muted focus:border-primary lg:h-14 lg:text-lg"
               />
             </div>
             <button type="button" className="icon-btn shrink-0" onClick={close} aria-label="Close search">

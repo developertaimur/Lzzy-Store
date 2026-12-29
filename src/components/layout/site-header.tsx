@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from "react";
-import { ArrowLeftRight, ChevronDown, Heart, Menu, Search, ShoppingBag } from "lucide-react";
+import { ArrowLeftRight, ChevronDown, Heart, Menu, ShoppingBag } from "lucide-react";
 import { MAIN_NAV, type NavLink } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { useHydrated } from "@/lib/hooks";
@@ -39,7 +39,7 @@ function CartButton() {
       {shown > 0 && (
         <span
           data-cart-count
-          className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-pill bg-olive px-1 text-[11px] font-bold leading-none text-olive-ink tabular-nums"
+          className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-pill bg-purple px-1 text-[11px] font-bold leading-none text-white tabular-nums"
         >
           {shown > 99 ? "99+" : shown}
         </span>
@@ -48,7 +48,7 @@ function CartButton() {
   );
 }
 
-/** Nav items: Graphite, semibold; the current page is Muted Olive with an olive underline (R4). */
+/** Nav items: Charcoal, semibold; the current page is Electric Blue with a blue underline (R5 header reference). */
 const navItemClass = "relative inline-flex min-h-tap items-center rounded-pill px-4 text-sm font-semibold transition-colors";
 
 /**
@@ -115,7 +115,7 @@ function NavDropdown({ label, links, pathname }: { label: string; links: NavLink
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setState(mode === "click" ? null : { mode: "click", path: pathname })}
-        className={cn(navItemClass, "gap-1", active ? "text-olive" : "text-ink hover:text-olive")}
+        className={cn(navItemClass, "gap-1", active ? "text-link" : "text-ink hover:text-link")}
       >
         {label}
         <ChevronDown
@@ -123,7 +123,7 @@ function NavDropdown({ label, links, pathname }: { label: string; links: NavLink
           className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")}
           strokeWidth={1.75}
         />
-        {active && <span aria-hidden="true" className="absolute inset-x-4 bottom-2 h-0.5 rounded-pill bg-olive" />}
+        {active && <span aria-hidden="true" className="absolute inset-x-4 bottom-2 h-0.5 rounded-pill bg-primary" />}
       </button>
       {/* pt-2 bridges the gap so the pointer can travel from the button to the list. */}
       <div
@@ -144,7 +144,7 @@ function NavDropdown({ label, links, pathname }: { label: string; links: NavLink
                   onClick={() => setState(null)}
                   className={cn(
                     "flex min-h-tap items-center rounded-[10px] px-3 text-sm font-semibold transition-colors hover:bg-surface-2",
-                    current ? "text-olive" : "text-ink",
+                    current ? "text-link" : "text-ink",
                   )}
                 >
                   {link.label}
@@ -239,7 +239,7 @@ export function SiteHeader() {
         </button>
 
         <Link href="/" className="flex min-h-tap items-center rounded-card" aria-label="Lzzy Tech home">
-          <Logo markClassName="h-7 w-7 lg:h-8 lg:w-8" />
+          <Logo priority className="h-7 lg:h-8" />
         </Link>
 
         <nav aria-label="Main" className="mx-auto hidden lg:block">
@@ -254,12 +254,12 @@ export function SiteHeader() {
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={cn(navItemClass, active ? "text-olive" : "text-ink hover:text-olive")}
+                    className={cn(navItemClass, active ? "text-link" : "text-ink hover:text-link")}
                   >
                     {link.label}
                     {link.href === "/compare" && <CompareCount />}
                     {active && (
-                      <span aria-hidden="true" className="absolute inset-x-4 bottom-2 h-0.5 rounded-pill bg-olive" />
+                      <span aria-hidden="true" className="absolute inset-x-4 bottom-2 h-0.5 rounded-pill bg-primary" />
                     )}
                   </Link>
                 </li>
@@ -268,16 +268,8 @@ export function SiteHeader() {
           </ul>
         </nav>
 
+        {/* Search lives in the announcement bar above (client header reference), so there is no search icon here. */}
         <div className="-mr-2.5 ml-auto flex items-center lg:ml-0">
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={() => open("search")}
-            aria-label="Search products"
-            aria-haspopup="dialog"
-          >
-            <Search className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-          </button>
           <ThemeToggle />
           <CompareIconLink active={pathname.startsWith("/compare")} />
           <WishlistLink active={pathname === "/wishlist"} />

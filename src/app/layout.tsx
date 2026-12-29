@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { CompareTray } from "@/components/compare/compare-tray";
+import { backgroundSrc } from "@/lib/backgrounds";
 import { ThemeScript } from "@/components/layout/theme-script";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { StockSimulatorPanel } from "@/components/cart/stock-simulator-panel";
@@ -52,8 +53,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#1A1B19" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F4F1" },
+    { media: "(prefers-color-scheme: dark)", color: "#15191C" },
   ],
 };
 
@@ -78,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SiteFooter />
         <WhatsAppFloat />
-        <CompareTray />
+        <CompareTray background={backgroundSrc("compareBar")} />
         <MobileMenu />
         <SearchOverlay />
         <CartDrawer />

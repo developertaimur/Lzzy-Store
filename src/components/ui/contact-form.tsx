@@ -43,7 +43,7 @@ const contactSchema = z
 type ContactValues = z.infer<typeof contactSchema>;
 
 const input =
-  "w-full rounded-card border border-line bg-bg px-4 text-base text-ink placeholder:text-muted focus:border-olive aria-invalid:border-sale";
+  "w-full rounded-card border border-line bg-bg px-4 text-base text-ink placeholder:text-muted focus:border-primary aria-invalid:border-sale";
 
 /**
  * Contact form. Demo: validates and shows a confirmation; nothing is sent. The confirmation offers to send
@@ -83,7 +83,7 @@ export function ContactForm() {
       .filter((line, i, all) => line !== "" || all[i - 1] !== "")
       .join("\n");
     return (
-      <div ref={doneRef} tabIndex={-1} role="status" className="rounded-card border border-line p-5 outline-none sm:p-8">
+      <div ref={doneRef} tabIndex={-1} role="status" className="outline-none">
         <CheckCircle2 aria-hidden="true" className="h-8 w-8 text-success" strokeWidth={1.5} />
         <h2 className="mt-4 text-xl">Thanks, {sent.name.split(" ")[0]}. Message received.</h2>
         <p className="mt-2">
@@ -164,7 +164,7 @@ export function ContactForm() {
           className={cn(input, "h-12 appearance-none bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10")}
           style={{
             backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888a80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a828c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
           }}
           {...register("topic")}
         >

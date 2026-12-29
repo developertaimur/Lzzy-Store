@@ -34,7 +34,7 @@ export function StockSimulatorPanel() {
   }, [pathname]);
 
   const load = useCallback(async () => {
-    const page = await getProducts({ perPage: 100, sort: "newest" });
+    const page = await getProducts({ perPage: 100, sort: "newest", includeOutOfStock: true });
     setProducts([...page.items].sort((a, b) => a.name.localeCompare(b.name)));
     setOverrides(getStockOverrides());
   }, []);
@@ -63,7 +63,7 @@ export function StockSimulatorPanel() {
       className="fixed bottom-4 left-4 z-50 w-[min(calc(100vw-2rem),360px)] rounded-card border border-line bg-bg text-sm shadow-drawer"
     >
       <div className="flex items-center gap-2 border-b border-line py-1 pl-4 pr-1">
-        <FlaskConical aria-hidden="true" className="h-4 w-4 text-olive" strokeWidth={1.75} />
+        <FlaskConical aria-hidden="true" className="h-4 w-4 text-link" strokeWidth={1.75} />
         <p className="flex-1 font-display font-bold">Stock simulator</p>
         <span className="rounded-pill bg-surface-2 px-2 py-0.5 text-xs text-ink">demo</span>
         <button
@@ -159,7 +159,7 @@ export function StockSimulatorPanel() {
         <button
           type="button"
           onClick={() => clearStockOverrides()}
-          className="mt-4 inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-olive link-underline"
+          className="mt-4 inline-flex min-h-9 items-center gap-1.5 text-xs font-medium text-link link-underline"
         >
           <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
           Reset all stock ({Object.keys(overrides).length} simulated)

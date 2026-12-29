@@ -1,54 +1,54 @@
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 
-/**
- * The Lzzy Tech "LZ" mark, inlined so it follows the theme.
- * Charcoal parts use `currentColor` (ink in light theme, ivory in dark theme);
- * olive parts use the logo olive token (kept as it was when the site accent changed in R4). Same paths as /public/brand/lzzy-mark.svg — never redraw.
- *
- * `onDark` locks colors for charcoal sections (footer, hero) that are dark in both themes.
+/*
+ * The client's Lzzy Tech logo (Revision 5), used exactly as supplied in `requirment/`:
+ *   public/logo/lzzy-tech-logo.png         charcoal + cyan, for light backgrounds ("LzzyTech Cyan and Charcoal Logo.png")
+ *   public/logo/lzzy-tech-logo-white.png   white + cyan, for dark backgrounds ("LzzyTech Cyan and White Logo.png")
+ * Both files are 2172 × 724 with a transparent margin around the artwork. The box below is the artwork's own bounding
+ * box (plus a few pixels of clear space), so only transparent pixels fall outside it: the artwork itself is never
+ * cropped, stretched, redrawn or recoloured, and there is no solid box behind it. If transparent replacement files
+ * arrive with a different canvas, update ART below. The files live in public/logo, not public/brand: `/brand/…` addresses
+ * redirect to /shop (old brand pages, next.config.ts).
  */
-type LogoProps = {
+const FILE = { width: 2172, height: 724 };
+const ART = { left: 208, top: 138, width: 1771, height: 426 };
+const imageStyle = {
+  width: `${(FILE.width / ART.width) * 100}%`,
+  left: `${(-ART.left / ART.width) * 100}%`,
+  top: `${(-ART.top / ART.height) * 100}%`,
+  height: "auto",
+} as const;
+
+/**
+ * Light theme shows the charcoal logo and dark theme the white one. `onDark` always shows the white logo, for
+ * sections that are charcoal in both themes (footer). Size it with a height class (default h-8); the width follows.
+ */
+export function Logo({
+  className,
+  onDark = false,
+  priority = false,
+}: {
   className?: string;
-  /** Show the "Lzzy Tech" wordmark next to the mark. */
-  withWordmark?: boolean;
   onDark?: boolean;
-  markClassName?: string;
-};
-
-export function LogoMark({ className, onDark = false }: { className?: string; onDark?: boolean }) {
-  const olive = onDark ? "fill-olive-on-dark" : "fill-logo-olive";
+  priority?: boolean;
+}) {
+  // Only one of the two images is displayed at a time, so screen readers hear "Lzzy Tech" once.
+  const common = { width: FILE.width, height: FILE.height, sizes: "260px", priority, style: imageStyle };
   return (
-    <svg
-      viewBox="460 170 660 680"
-      className={cn("shrink-0", onDark ? "text-ivory" : "text-ink", className)}
-      aria-hidden="true"
-      focusable="false"
+    <span
+      className={cn("relative block h-8 shrink-0 overflow-hidden", className)}
+      style={{ aspectRatio: `${ART.width} / ${ART.height}` }}
     >
-      <path
-        fill="currentColor"
-        d="M761 188 L648 696 L707 696 L594 831 C560 815 500 760 486 700 C482 680 484 668 488 652 L578 322 C588 290 610 265 640 251 Z"
-      />
-      <path className={olive} d="M751 433 L1098 433 L1019 531 L722 531 Z" />
-      <path fill="currentColor" d="M868 532 L1018 532 L794 829 L635 829 Z" />
-      <path className={olive} d="M918 721 L1053 721 L977 829 L837 829 Z" />
-    </svg>
-  );
-}
-
-export function Logo({ className, withWordmark = true, onDark = false, markClassName }: LogoProps) {
-  return (
-    <span className={cn("inline-flex items-center gap-2", className)}>
-      <LogoMark onDark={onDark} className={cn("h-8 w-8", markClassName)} />
-      {withWordmark && (
-        <span
-          className={cn(
-            "font-display text-[1.375rem] font-extrabold leading-none tracking-tightest",
-            onDark ? "text-ivory" : "text-ink",
-          )}
-        >
-          Lzzy <span className={onDark ? "text-olive-on-dark" : "text-logo-olive"}>Tech</span>
-        </span>
+      {!onDark && (
+        <Image {...common} alt="Lzzy Tech" src="/logo/lzzy-tech-logo.png" className="absolute max-w-none dark:hidden" />
       )}
+      <Image
+        {...common}
+        alt="Lzzy Tech"
+        src="/logo/lzzy-tech-logo-white.png"
+        className={cn("absolute max-w-none", !onDark && "hidden dark:block")}
+      />
     </span>
   );
 }

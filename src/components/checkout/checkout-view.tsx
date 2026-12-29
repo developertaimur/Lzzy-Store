@@ -25,12 +25,12 @@ import { CHECKOUT_DEFAULTS, checkoutSchema, type CheckoutValues } from "./checko
 import { CityCombobox } from "./city-combobox";
 
 const input =
-  "w-full rounded-card border border-line bg-bg px-4 text-base text-ink placeholder:text-muted focus:border-olive aria-invalid:border-sale";
+  "w-full rounded-card border border-line bg-bg px-4 text-base text-ink placeholder:text-muted focus:border-primary aria-invalid:border-sale";
 
 /** Same chevron as the contact form's topic select. */
 const selectChevron = {
   backgroundImage:
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888a80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a828c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
 };
 
 /**
@@ -138,7 +138,7 @@ export function CheckoutView() {
       className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14"
       aria-label="Checkout"
     >
-      <div className="min-w-0 space-y-10">
+      <div className="min-w-0 space-y-5 lg:space-y-6">
         <Section title="Contact" step={1}>
           <Field id="fullName" label="Full name" error={errors.fullName?.message}>
             <input
@@ -273,7 +273,7 @@ export function CheckoutView() {
         </Section>
 
         <Section title="Payment" step={3}>
-          <div className="flex items-start gap-3 rounded-card border-2 border-olive bg-olive/5 p-4">
+          <div className="flex items-start gap-3 rounded-card border-2 border-accent bg-accent/5 p-4">
             <input
               type="radio"
               id="payment-bacs"
@@ -281,11 +281,11 @@ export function CheckoutView() {
               value={PAYMENT.method}
               checked
               readOnly
-              className="mt-1 size-4 accent-olive"
+              className="mt-1 size-4 accent-primary"
             />
             <label htmlFor="payment-bacs" className="flex-1">
               <span className="flex items-center gap-2 font-display font-bold">
-                <Landmark aria-hidden="true" className="h-5 w-5 text-olive" strokeWidth={1.5} />
+                <Landmark aria-hidden="true" className="h-5 w-5 text-link" strokeWidth={1.5} />
                 {PAYMENT.title}
               </span>
               <span className="mt-1 block text-sm">{PAYMENT.description}</span>
@@ -302,7 +302,7 @@ export function CheckoutView() {
       <div className="contents lg:sticky lg:top-[calc(var(--lz-header-h)+1.5rem)] lg:block lg:self-start">
         {/* Order summary: collapsible and shown first on mobile. */}
         <aside aria-labelledby={`${summaryId}-heading`} className="order-first lg:order-none">
-          <div className="rounded-card border border-line bg-surface/60 lg:bg-transparent">
+          <div className="card">
             <button
               type="button"
               onClick={() => setSummaryOpen((v) => !v)}
@@ -356,14 +356,14 @@ export function CheckoutView() {
             htmlFor="bankTransferAck"
             className={cn(
               "flex cursor-pointer items-start gap-3 rounded-card border p-4 text-sm leading-relaxed transition-colors",
-              acknowledged ? "border-olive bg-olive/5" : "border-sale/50 bg-sale/5",
+              acknowledged ? "border-accent bg-accent/5" : "border-sale/50 bg-sale/5",
             )}
           >
             <input
               type="checkbox"
               id="bankTransferAck"
               aria-describedby="place-order-help"
-              className="mt-1 size-4.5 shrink-0 cursor-pointer accent-olive"
+              className="mt-1 size-4.5 shrink-0 cursor-pointer accent-primary"
               {...register("bankTransferAck")}
             />
             <span>
@@ -376,7 +376,7 @@ export function CheckoutView() {
             type="submit"
             disabled={placing || issues.length > 0 || !acknowledged}
             aria-describedby="place-order-help"
-            className="btn btn-primary h-14 w-full text-base"
+            className="btn btn-gradient h-14 w-full text-base"
           >
             <Lock aria-hidden="true" className="h-4.5 w-4.5" strokeWidth={1.75} />
             {placing ? "Placing your order…" : "Place order · Bank transfer"}
@@ -412,20 +412,23 @@ export function CheckoutView() {
   );
 }
 
+/** One checkout step in a white card (PDF checkout reference): the step number sits in a Vivid Purple square. */
 function Section({ title, step, children }: { title: string; step: number; children: ReactNode }) {
   return (
-    <fieldset className="space-y-5">
-      <legend className="mb-5 flex items-center gap-3 font-display text-lg font-bold">
-        <span
-          aria-hidden="true"
-          className="flex size-7 items-center justify-center rounded-pill bg-ink text-xs font-bold text-bg tabular-nums"
-        >
-          {step}
-        </span>
-        {title}
-      </legend>
-      {children}
-    </fieldset>
+    <div className="card p-5 sm:p-6">
+      <fieldset className="space-y-5">
+        <legend className="mb-5 flex items-center gap-3 font-display text-lg font-bold">
+          <span
+            aria-hidden="true"
+            className="flex size-8 items-center justify-center rounded-lg bg-purple text-sm font-bold text-white tabular-nums"
+          >
+            {step}
+          </span>
+          {title}
+        </legend>
+        {children}
+      </fieldset>
+    </div>
   );
 }
 

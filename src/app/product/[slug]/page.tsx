@@ -111,7 +111,7 @@ export default async function ProductPage({ params }: Props) {
 
             <a href="#reviews" className="mt-3 inline-flex min-h-tap items-center gap-2 rounded-sm text-sm hover:underline">
               <RatingSummary average={Number(product.average_rating)} count={product.rating_count} size="md" />
-              {product.rating_count > 0 && <span className="font-semibold text-olive">Read reviews</span>}
+              {product.rating_count > 0 && <span className="font-semibold text-link">Read reviews</span>}
             </a>
 
             <div className="mt-3 flex flex-wrap items-center gap-3">

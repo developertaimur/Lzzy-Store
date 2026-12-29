@@ -42,7 +42,7 @@ export function NewsletterForm() {
 
   return (
     <section aria-labelledby={`${id}-title`} className="container-page py-12 lg:py-20" data-anim="reveal">
-      <div className="mx-auto max-w-2xl text-center">
+      <div className="card mx-auto max-w-3xl px-5 py-10 text-center sm:px-10 lg:py-14">
         <p className="eyebrow">Newsletter</p>
         <h2 id={`${id}-title`} className="mt-2 text-xl lg:text-2xl">
           {NEWSLETTER.title}
@@ -80,7 +80,7 @@ export function NewsletterForm() {
                 }}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? `${id}-error` : undefined}
-                className="h-12 min-w-0 flex-1 rounded-pill border border-line bg-bg px-5 text-base text-ink placeholder:text-muted focus:border-olive aria-invalid:border-sale"
+                className="h-12 min-w-0 flex-1 rounded-pill border border-line bg-surface px-5 text-base text-ink placeholder:text-muted focus:border-primary aria-invalid:border-sale"
               />
               <button type="submit" className="btn btn-primary h-12 shrink-0">
                 Subscribe

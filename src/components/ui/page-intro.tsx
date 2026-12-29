@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Breadcrumbs, type Crumb } from "./breadcrumbs";
 
-/** White header band for content pages (about, contact, FAQ and the policy pages): Graphite text, Stone Gray divider. */
+/**
+ * Header band for content pages (about, FAQ): Off-White fading to Soft Cool Gray, Charcoal text, light divider.
+ * The five support pages use SupportIntro instead (components/support).
+ */
 export function PageIntro({
   eyebrow,
   title,
@@ -22,7 +25,7 @@ export function PageIntro({
   children?: ReactNode;
 }) {
   return (
-    <section className={cn("border-b border-line bg-surface", className)}>
+    <section className={cn("border-b border-line bg-linear-to-br from-bg via-bg to-surface-2", className)}>
       <div className="container-page py-8 lg:py-14">
         <Breadcrumbs items={crumbs} />
         {eyebrow && <p className="eyebrow mt-6 lg:mt-10">{eyebrow}</p>}

@@ -23,7 +23,7 @@ export function Breadcrumbs({ items, className, onDark = false }: { items: Crumb
                     className={cn(
                       // The ::after extends the tap area to 44px tall without changing the layout.
                       "relative rounded-sm py-1 transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-2",
-                      onDark ? "text-white decoration-olive-on-dark underline-offset-4 hover:underline" : "text-muted hover:text-ink",
+                      onDark ? "text-white decoration-accent underline-offset-4 hover:underline" : "text-muted hover:text-ink",
                     )}
                   >
                     {crumb.label}

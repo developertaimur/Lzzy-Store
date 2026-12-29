@@ -1,33 +1,45 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import type { ReactNode } from "react";
 
 /**
- * Shared pieces for the Open Graph images (next/og). Social previews are always the charcoal brand card,
- * whatever the visitor's theme. WordPress: Rank Math / Yoast "default social image" + product featured image.
+ * Shared pieces for the Open Graph images (next/og). Social previews are always the Charcoal brand card with the
+ * client's white and cyan logo, whatever the visitor's theme. WordPress: Rank Math / Yoast "default social image"
+ * + product featured image.
  */
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const OG_ALT = "Lzzy Tech — Your Setup. Your Standard.";
 
 const COLORS = {
-  charcoal: "#252724",
-  line: "#3a3c37",
-  white: "#FFFFFF", // all text on the Graphite card (R4)
-  ivory: "#F5F3EE", // logo only: the dark logo keeps its colours
-  olive: "#8E9370",
+  charcoal: "#15191C",
+  line: "#333B42",
+  white: "#FFFFFF",
+  cyan: "#00AEC5", // 6.6:1 on Charcoal
+  purple: "#7C3AED",
 };
 
-/** The brand mark for dark backgrounds (same paths as public/brand/lzzy-mark-dark.svg). */
-function Mark({ size }: { size: number }) {
+/** The client's logo for dark backgrounds (public/logo), unchanged, as a data URL for the image renderer. */
+const LOGO_WHITE = `data:image/png;base64,${readFileSync(
+  path.join(process.cwd(), "public/logo/lzzy-tech-logo-white.png"),
+).toString("base64")}`;
+/** The PNG is 2172 × 724 with a transparent margin round the artwork (artwork starts at 214, 146). */
+const LOGO = { width: 2172, height: 724, left: 214, top: 146 };
+
+function Logo({ width }: { width: number }) {
+  const scale = width / LOGO.width;
   return (
-    <svg width={size} height={(size * 680) / 660} viewBox="460 170 660 680">
-      <path fill={COLORS.ivory} d="M761 188 L648 696 L707 696 L594 831 C560 815 500 760 486 700 C482 680 484 668 488 652 L578 322 C588 290 610 265 640 251 Z" />
-      <path fill={COLORS.olive} d="M751 433 L1098 433 L1019 531 L722 531 Z" />
-      <path fill={COLORS.ivory} d="M868 532 L1018 532 L794 829 L635 829 Z" />
-      <path fill={COLORS.olive} d="M918 721 L1053 721 L977 829 L837 829 Z" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element -- next/og renders plain <img> only
+    <img
+      src={LOGO_WHITE}
+      alt=""
+      width={width}
+      height={Math.round(LOGO.height * scale)}
+      style={{ marginLeft: -Math.round(LOGO.left * scale), marginTop: -Math.round(LOGO.top * scale) }}
+    />
   );
 }
 
-/** Charcoal card: logo top left, content, footer line. A large faint mark sits on the right. */
+/** Charcoal card: logo top left, content, footer line; a thin cyan-to-purple accent along the top. */
 export function OgFrame({ children, footer }: { children: ReactNode; footer: string }) {
   return (
     <div
@@ -44,17 +56,22 @@ export function OgFrame({ children, footer }: { children: ReactNode; footer: str
         fontFamily: "sans-serif",
       }}
     >
-      <div style={{ position: "absolute", right: -40, top: 90, display: "flex", opacity: 0.07 }}>
-        <Mark size={520} />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          // An explicit width: in satori "100%" resolves against the padded content box and stops short of the edge.
+          width: OG_SIZE.width,
+          height: 8,
+          display: "flex",
+          backgroundImage: `linear-gradient(90deg, ${COLORS.cyan}, ${COLORS.purple})`,
+        }}
+      />
+      <div style={{ display: "flex", height: 60, overflow: "hidden" }}>
+        <Logo width={300} />
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-        <Mark size={56} />
-        <div style={{ display: "flex", fontSize: 34, letterSpacing: -1, color: COLORS.ivory }}>
-          <span>Lzzy</span>
-          <span style={{ color: COLORS.olive, marginLeft: 8 }}>Tech</span>
-        </div>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", maxWidth: 860 }}>{children}</div>
+      <div style={{ display: "flex", flexDirection: "column", maxWidth: 900 }}>{children}</div>
       <div
         style={{
           display: "flex",

@@ -13,15 +13,21 @@ import { toast } from "@/store/toast-store";
 import { ProductImage } from "@/components/product/product-image";
 import { useCompareProducts } from "./use-compare-products";
 
-/** The comparison page has its own controls; the purchase flow stays uncluttered. */
-const HIDDEN_ON = ["/compare/view", "/cart", "/checkout", "/order-success"];
+/** The purchase flow stays uncluttered. The comparison page keeps the bar (client compare reference). */
+const HIDDEN_ON = ["/cart", "/checkout", "/order-success"];
+
+/** Bright purple Compare action on the charcoal bar (client compare reference), white label 5.7:1. */
+const compareAction = "btn shrink-0 bg-purple px-5 text-white hover:bg-[#6d28d9]";
 
 /**
  * Sticky bottom selection tray, shown while at least one product is picked (client recommendation: sticky bottom
  * tray on desktop, compact bottom bar on mobile that expands to show the products). Its height is published as
  * --lz-tray-h so the page, the WhatsApp button and toasts move up instead of hiding behind it.
+ * Charcoal in both themes with white text, Bright Cyan icon and a purple Compare action (client compare reference,
+ * R5). `background`: the client's compare bar image (slot "compareBar", lib/backgrounds.ts), resolved on the server;
+ * decorative only, under the content. Until the file is supplied the bar is plain Charcoal.
  */
-export function CompareTray() {
+export function CompareTray({ background = null }: { background?: string | null }) {
   const pathname = usePathname();
   const ready = useCompareReady();
   const ids = useCompareStore((s) => s.ids);
@@ -34,6 +40,7 @@ export function CompareTray() {
   const listId = useId();
 
   const visible = ready && ids.length > 0 && !HIDDEN_ON.some((path) => pathname.startsWith(path));
+  const onComparePage = pathname.startsWith("/compare/view");
 
   useEffect(() => {
     const root = document.documentElement;
@@ -63,11 +70,12 @@ export function CompareTray() {
       ref={ref}
       aria-label="Compare products"
       data-compare-tray
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-charcoal-line bg-charcoal pb-[env(safe-area-inset-bottom)] text-white shadow-drawer"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-charcoal-line bg-charcoal bg-cover bg-center pb-[env(safe-area-inset-bottom)] text-white shadow-drawer"
+      style={background ? { backgroundImage: `url("${background}")` } : undefined}
     >
       <div className="container-page flex flex-wrap items-center gap-x-3 gap-y-3 py-2.5 lg:flex-nowrap lg:gap-x-5 lg:py-3.5">
         <div className="order-1 flex min-w-0 flex-1 items-center gap-3 lg:w-52 lg:flex-none">
-          <span aria-hidden="true" className="hidden size-10 shrink-0 items-center justify-center rounded-pill bg-charcoal-2 text-olive-on-dark sm:inline-flex">
+          <span aria-hidden="true" className="hidden size-10 shrink-0 items-center justify-center rounded-pill bg-charcoal-2 text-accent sm:inline-flex">
             <ArrowLeftRight className="h-5 w-5" strokeWidth={1.75} />
           </span>
           <div className="min-w-0">
@@ -150,13 +158,17 @@ export function CompareTray() {
         </button>
 
         {canCompare ? (
-          <Link href="/compare/view" className="btn btn-on-dark order-3 shrink-0 px-5 lg:order-4">
+          // On the comparison page itself the action jumps back to the top of the comparison.
+          <Link
+            href={onComparePage ? "#comparison" : "/compare/view"}
+            className={cn(compareAction, "order-3 lg:order-4")}
+          >
             Compare ({count})
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            <ArrowRight aria-hidden="true" className={cn("h-4 w-4", onComparePage && "-rotate-90")} />
           </Link>
         ) : (
           <span className="order-3 flex shrink-0 flex-col items-end lg:order-4">
-            <span aria-disabled="true" className="btn btn-on-dark cursor-not-allowed px-5 opacity-50">
+            <span aria-disabled="true" className={cn(compareAction, "cursor-not-allowed opacity-50 hover:bg-purple")}>
               Compare ({count})
             </span>
             <span className="mt-0.5 text-[11px] text-white">Add 1 more to compare</span>
