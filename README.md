@@ -45,7 +45,7 @@ npm run dev        # http://localhost:3000
 | `src/data`, `src/types` | Demo catalogue (30 products, 26 categories of which the 9 PC component ones and the 8 Revision 3 ones are still empty, reviews) and WooCommerce-shaped types. Brands stay in the data for product names and search only; there is no brand browsing |
 | `scripts` | Image manifest generator, `image-prompts.md` (photo brief and AI prompts for every product image) |
 | `public/logo` | The client's logo (charcoal and white versions), favicon and 512px site icon (not `public/brand`: `/brand/…` redirects to `/shop`) |
-| `public/backgrounds` | Not created yet: the drop-in place for the five background images named in the client's redesign PDF (`announcement-bar`, `airy-gradient`, `category-banner`, `footer`, `compare-bar`; .webp, .avif, .jpg or .png). Add the file and rebuild: `src/lib/backgrounds.ts` finds it, no code change. Until then those areas use the palette colours alone |
+| `public/backgrounds` | Not created yet: the drop-in place for the five background images named in the client's redesign PDF (`announcement-bar`, `airy-gradient`, `category-banner`, `footer`, `compare-bar`; .webp, .avif, .jpg or .png). Add the file and rebuild (or restart `npm run dev`): `next.config.ts` lists the files at build time, no code change. Until then those areas use the palette colours alone |
 
 ## Design system
 

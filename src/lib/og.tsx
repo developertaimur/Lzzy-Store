@@ -18,19 +18,38 @@ const COLORS = {
   purple: "#7C3AED",
 };
 
-/** The client's logo for dark backgrounds (public/logo), unchanged, as a data URL for the image renderer. */
-const LOGO_WHITE = `data:image/png;base64,${readFileSync(
-  path.join(process.cwd(), "public/logo/lzzy-tech-logo-white.png"),
-).toString("base64")}`;
+const LOGO_FILE = "public/logo/lzzy-tech-logo-white.png";
+let logoWhite: string | null | undefined;
+
+/**
+ * The client's logo for dark backgrounds (public/logo), unchanged, as a data URL for the image renderer.
+ * Read on first use, never when this module loads: every page imports this module through the opengraph-image
+ * metadata, and on Vercel the server functions of dynamic pages (/shop, /deals) have no public/ folder. The two
+ * image routes are prerendered at build time, and next.config.ts adds the file to them for on-demand renders.
+ * If the file is still missing the card is drawn without the logo instead of failing.
+ */
+function logoWhiteSrc(): string | null {
+  if (logoWhite === undefined) {
+    try {
+      logoWhite = `data:image/png;base64,${readFileSync(path.join(process.cwd(), LOGO_FILE)).toString("base64")}`;
+    } catch (error) {
+      console.error(`Open Graph image: ${LOGO_FILE} could not be read; drawing the card without the logo.`, error);
+      logoWhite = null;
+    }
+  }
+  return logoWhite;
+}
 /** The PNG is 2172 × 724 with a transparent margin round the artwork (artwork starts at 214, 146). */
 const LOGO = { width: 2172, height: 724, left: 214, top: 146 };
 
 function Logo({ width }: { width: number }) {
+  const src = logoWhiteSrc();
+  if (!src) return null;
   const scale = width / LOGO.width;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- next/og renders plain <img> only
     <img
-      src={LOGO_WHITE}
+      src={src}
       alt=""
       width={width}
       height={Math.round(LOGO.height * scale)}
